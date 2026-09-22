@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blog Vault Workflow"
+  short_description: "Turn vault notes into reviewed public posts"
+  default_prompt: "Use $blog with Hooni to adapt selected source-vault notes into reviewed publication-vault drafts, update the index, and stop before publishing."

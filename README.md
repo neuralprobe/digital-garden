@@ -18,6 +18,33 @@ only notes marked `visibility: public` are exported, links to non-public notes
 fail validation, Obsidian wikilinks become site URLs, and embedded assets are
 copied into the generated public directory.
 
+## Codex blog skill
+
+This repository includes a reusable [`$blog`](skills/blog/SKILL.md) skill for
+turning private Obsidian notes into reviewed public posts. It is designed to
+work with the [Hooni Codex plugin](https://github.com/neuralprobe/hooni-codex-plugin),
+which provides bounded vault search, link validation, and privacy-gated export.
+
+Install Hooni first, then copy the skill into your personal Codex skills
+directory from a clone of this repository:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R skills/blog ~/.codex/skills/blog
+```
+
+Register a private source vault and an editorial/publication vault with Hooni.
+Their IDs are user-defined; the skill resolves them by role instead of assuming
+the example names `myVault` and `blogVault`. Invoke it with a request such as:
+
+```text
+Use $blog to turn my source note about cache coherence into a reviewed blog
+series, update the publication index, and stop before publishing.
+```
+
+The skill keeps drafting and publication separate. It will not export or deploy
+content until the user explicitly asks to publish it.
+
 `generated/` is the public Hooni export snapshot used by the site build. It may
 be committed because it contains only public content; never put the private
 source vault or Hooni runtime state in this repository. `dist/` is build output
