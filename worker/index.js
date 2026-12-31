@@ -1,3 +1,4 @@
+import { sharedMarks } from './shared.js';
 const slugPattern = /^[a-z0-9](?:[a-z0-9-]{0,158}[a-z0-9])?$/;
 const voterPattern = /^[a-zA-Z0-9_-]{16,80}$/;
 
@@ -110,6 +111,8 @@ async function handleLikes(request, env, url, slug) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const note = url.pathname.match(/^\/api\/highlights\/([a-z0-9-]{1,160})$/);
+    if (note && slugPattern.test(note[1])) return sharedMarks(request, env, note[1], json);
     const match = url.pathname.match(/^\/api\/likes\/([^/]+)$/);
     if (match) {
       const slug = decodeURIComponent(match[1]);

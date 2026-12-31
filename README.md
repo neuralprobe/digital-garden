@@ -6,7 +6,7 @@ Run `npm ci` and `npm run dev` to build and preview. Restart after edits.
 `npm run build` regenerates dist and checks the public pages, diagrams, assets and links.
 `npm run deploy` additionally checks live routes before deploying the Worker.
 Use Wrangler versions upload and versions deploy for staged releases.
-No D1 migration is needed for the reading UI.
+Reader highlights initialize their own tables on first use. See moderation below.
 
 * `baseline/` preserves the public HTML, graph data, fonts, scripts and images from
   the September 2026 deployment. The earlier Markdown export contains just ten
@@ -187,3 +187,39 @@ binding when developing locally.
 The first migrated WordPress URL is retained as a local legacy redirect page.
 Production migration should also add a Cloudflare 301 redirect and preserve a
 complete URL map before DNS is changed.
+
+## Shared reader highlights
+
+The production build assigns content-based paragraph anchors. Changes to a paragraph
+retire its previous anchor rather than applying an old mark to different wording.
+The Worker installs the garden tables, view and audit triggers on the bound D1
+database on first use. Reader marks never edit published HTML. Only positions,
+timestamps and a hash of a random browser cookie are recorded. The cookie lasts
+one year. Loss of that cookie loses individual removal rights. Readers refresh
+on focus or every minute while visible. Selection requires CSS Custom Highlights.
+
+### Moderation
+
+Use the authenticated Cloudflare D1 console for jonghoon-blog-likes. There is no
+public admin route. Inspect the latest events in UTC.
+
+```sql
+SELECT datetime(h.at,'unixepoch') AS utc,h.action,m.slug,m.owner,m.block,m.lo,m.hi
+FROM garden_history h JOIN garden_marks m ON m.id=h.mark_id
+ORDER BY h.rowid DESC LIMIT 100;
+```
+
+Generate two SQL statements with an inclusive start and exclusive end. Always
+supply an explicit timezone. Optional third and fourth arguments restrict by slug
+and full owner hash respectively. Use '*' to match all notes or all owners.
+
+```sh
+node scripts/highlight-rollback.mjs 2027-01-01T12:00:00+09:00 2027-01-01T13:00:00+09:00
+```
+
+Run the SELECT first, inspect the affected groups, then run the UPDATE to cancel
+additions and restore removals in that interval. The operation retains the audit
+trail. Later independent highlights are retained, including any overlaps.
+To pause reader changes while investigating, run
+`INSERT OR IGNORE INTO garden_pause VALUES(1);` and resume with
+`DELETE FROM garden_pause WHERE id=1;`. Existing highlights remain readable.
