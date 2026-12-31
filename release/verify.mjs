@@ -46,7 +46,7 @@ for(const slug of [map,...Object.keys(edits)]){
  assert.equal(first[2].includes('aria-current'),slug===map);
 }
 const library=file('dist/library/index.html'),routine=file('dist/routine/index.html');
-assert(library.includes('Sustainable Engineering: Health &amp; Routines'));
+assert(library.includes('A Sustainable Engineering Life'));
 assert(library.includes('href="/routine/" >Overview'));
 const cards=[...routine.matchAll(/data-routine-target="([^"]+)"/g)];
 assert.equal(cards.length,8);
