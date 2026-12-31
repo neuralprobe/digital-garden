@@ -8,22 +8,23 @@ export function anchorNotes(html) {
     if (['svg','script','style','pre','figure','nav','header','footer','form','button'].includes(node.tagName)) return;
     if (node.attrs?.some(a=>a.name==='class' && /\b(diagram-figure|note-actions|katex)\b/.test(a.value))) return;
     if (['p','li','td','dd','blockquote'].includes(node.tagName)) {
-      let text='',skip=false;
-      const protectedRanges=[];
+      let text='',skip=false,math=false;
+      const editorial=[];
       function collect(n) {
         if (n.nodeName==='#text') text+=n.value;
-        if (n!==node && ['p','li','ol','ul','pre','svg','button','script','math','figure','img','table'].includes(n.tagName)) skip=true;
+        if (n.tagName==='math') math=true;
+        if (n!==node && ['p','li','ol','ul','pre','svg','button','script','figure','img','table'].includes(n.tagName)) skip=true;
         const start=text.length;
         n.childNodes?.forEach(collect);
-        if (n.tagName==='mark') protectedRanges.push([start,text.length]);
+        if (n.tagName==='mark') editorial.push([start,text.length]);
       }
       collect(node);
-      if(!skip && text.trim().length>=2 && node.sourceCodeLocation?.startTag){
+      if(!skip && (!math||editorial.length) && text.trim().length>=2 && node.sourceCodeLocation?.startTag){
         const hash=createHash('sha256').update(text).digest('hex').slice(0,24);
         const index=occurrences.get(hash)||0;
         occurrences.set(hash,index+1);
         const key=hash+'-'+index;
-        blocks[key]=[text.length,protectedRanges];
+        blocks[key]=[text.length,editorial];
         inserts.push([node.sourceCodeLocation.startTag.endOffset-1,key]);
         return;
       }

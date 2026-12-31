@@ -32,6 +32,29 @@ const schema=[
   `CREATE VIEW IF NOT EXISTS garden_active AS SELECT * FROM garden_marks
     WHERE cancelled IS NULL AND (removed IS NULL OR restored IS NOT NULL)`
 ];
+// Each community edit belongs to its actor, independently of the original author.
+schema.push(
+  `CREATE TABLE IF NOT EXISTS garden_edits (
+    seq INTEGER PRIMARY KEY, slug TEXT NOT NULL, mark_id TEXT NOT NULL,
+    actor TEXT NOT NULL, action TEXT NOT NULL, at INTEGER DEFAULT(unixepoch()), reverted INTEGER
+  )`,
+  'CREATE INDEX IF NOT EXISTS ge_target ON garden_edits(slug,mark_id,seq)',
+  'CREATE INDEX IF NOT EXISTS ge_actor ON garden_edits(actor,at)',
+  'CREATE INDEX IF NOT EXISTS ge_time ON garden_edits(at)'
+);
+// Editorial marks are defaults, never inserted as reader activity.
+const current=`WITH originals AS (
+  SELECT value->>'id' AS id,value->>'block' AS block,value->>'lo' AS lo,value->>'hi' AS hi,'mint' AS tint
+  FROM json_each(?1)
+  UNION ALL
+  SELECT id,block,lo,hi,coalesce((SELECT style FROM garden_styles
+    WHERE mark_id=m.id AND reverted IS NULL ORDER BY seq DESC LIMIT 1),'mint')
+  FROM garden_active m WHERE slug=?2
+), visible AS (
+  SELECT id,block,lo,hi,coalesce((SELECT action FROM garden_edits e
+    WHERE e.slug=?2 AND e.mark_id=o.id AND e.reverted IS NULL ORDER BY seq DESC LIMIT 1),tint) AS style
+  FROM originals o
+)`;
 let ready;
 async function identity(token){
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
@@ -52,51 +75,47 @@ export async function sharedMarks(req,env,slug,json){
     await ready;
     const cookie=req.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-garden=([0-9a-f-]{36})(?:;|$)/)?.[1];
     const token=cookie||crypto.randomUUID(),owner=await identity(token);
-    const visible=m=>Object.hasOwn(blocks,m.block) && m.hi<=blocks[m.block][0] &&
-      !blocks[m.block][1].some(([a,b])=>m.lo<b&&a<m.hi);
+    const defaults=JSON.stringify(Object.entries(blocks).flatMap(([block,[,ranges]])=>
+      ranges.map(([lo,hi])=>({id:'base:'+block+':'+lo+':'+hi,block,lo,hi}))));
+    const visible=m=>Object.hasOwn(blocks,m.block) && m.hi<=blocks[m.block][0];
     if(!write){
-      const {results}=await db.prepare(`SELECT id,block,lo,hi,owner=? AS mine,
-        coalesce((SELECT style FROM garden_styles WHERE mark_id=m.id AND reverted IS NULL ORDER BY seq DESC LIMIT 1),'mint') AS style
-        FROM garden_active m WHERE slug=? ORDER BY created,id LIMIT 300`).bind(owner,slug).all();
+      const {results}=await db.prepare(current+` SELECT * FROM visible WHERE style!='remove' ORDER BY block,lo`)
+        .bind(defaults,slug).all();
       return json(results.filter(visible));
     }
+    const headers=cookie?{}:{'Set-Cookie':'__Host-garden='+token+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000'};
     let m;
     try{m=await req.json()}catch{return json({},400)}
     const style=m?.style??'mint';
     if(!styles.includes(style))return json({},400);
-    if(m?.edit){
-      if(!cookie)return json({},403);
-      if(typeof m.edit!=='string'||m.edit.length!==36)return json({},400);
-      const row=await db.prepare(`INSERT INTO garden_styles(mark_id,style)
-        SELECT id,? FROM garden_active WHERE slug=? AND id=? AND owner=?
+    if(m?.edit||m?.remove){
+      const target=m.edit||m.remove;
+      if(typeof target!=='string'||target.length>96||m.edit&&m.remove)return json({},400);
+      const row=await db.prepare(current+` INSERT INTO garden_edits(slug,mark_id,actor,action)
+        SELECT ?2,id,?3,?4 FROM visible WHERE id=?5 AND style!='remove'
         AND NOT EXISTS(SELECT 1 FROM garden_pause)
-        AND (SELECT count(*) FROM garden_styles WHERE mark_id=? AND at>unixepoch()-60)<12
-        RETURNING mark_id AS id,style`).bind(style,slug,m.edit,owner,m.edit).first();
-      return row?json(row):json({},403);
-    }
-    if(m?.remove){
-      if(!cookie)return json({},403);
-      if(typeof m.remove!=='string'||m.remove.length!==36)return json({},400);
-      const row=await db.prepare(`UPDATE garden_marks SET removed=unixepoch(), restored=NULL
-        WHERE slug=? AND id=? AND owner=? AND cancelled IS NULL AND (removed IS NULL OR restored IS NOT NULL)
-        AND NOT EXISTS(SELECT 1 FROM garden_pause) RETURNING id`).bind(slug,m.remove,owner).first();
-      return row?json(row):json({},403);
+        AND (SELECT count(*) FROM garden_edits WHERE actor=?3 AND at>unixepoch()-3600)<60
+        AND (SELECT count(*) FROM garden_edits WHERE at>unixepoch()-60)<60
+        AND (SELECT count(*) FROM garden_edits WHERE slug=?2 AND at>unixepoch()-60)<20
+        RETURNING mark_id AS id,action AS style`)
+        .bind(defaults,slug,owner,m.remove?'remove':style,target).first();
+      return row?json(row,200,headers):json({},409);
     }
     if(typeof m?.block!=='string'||!Number.isInteger(m.lo)||!Number.isInteger(m.hi)||
        m.lo<0||m.hi-m.lo<2||m.hi-m.lo>180||!visible(m))return json({},400);
     // A single conditional insert serializes duplicate checks and quotas in SQLite.
     const id=crypto.randomUUID();
-    const insert=db.prepare(`INSERT INTO garden_marks(id,slug,block,lo,hi,owner)
-      SELECT ?1,?2,?3,?4,?5,?6 WHERE NOT EXISTS(SELECT 1 FROM garden_pause)
-      AND NOT EXISTS(SELECT 1 FROM garden_active WHERE slug=?2 AND block=?3 AND lo<?5 AND hi>?4)
-      AND (SELECT count(*) FROM garden_marks WHERE owner=?6 AND created>unixepoch()-3600)<40
+    const insert=db.prepare(current+` INSERT INTO garden_marks(id,slug,block,lo,hi,owner)
+      SELECT ?3,?2,?4,?5,?6,?7 WHERE NOT EXISTS(SELECT 1 FROM garden_pause)
+      AND NOT EXISTS(SELECT 1 FROM visible WHERE style!='remove' AND block=?4 AND lo<?6 AND hi>?5)
+      AND (SELECT count(*) FROM garden_marks WHERE owner=?7 AND created>unixepoch()-3600)<40
       AND (SELECT count(*) FROM garden_marks WHERE created>unixepoch()-60)<60
       AND (SELECT count(*) FROM garden_marks WHERE slug=?2 AND created>unixepoch()-60)<12
-      AND (SELECT count(*) FROM garden_active WHERE slug=?2)<300 RETURNING id`)
-      .bind(id,slug,m.block,m.lo,m.hi,owner);
+      AND (SELECT count(*) FROM visible WHERE style!='remove')<300 RETURNING id`)
+      .bind(defaults,slug,id,m.block,m.lo,m.hi,owner);
     const tint=db.prepare('INSERT INTO garden_styles(mark_id,style) SELECT id,? FROM garden_marks WHERE id=?').bind(style,id);
     const row=(await db.batch([insert,tint]))[0].results[0];
     if(!row)return json({error:'Already marked or temporarily limited.'},409);
-    return json(row,201,cookie?{}:{'Set-Cookie':'__Host-garden='+token+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000'});
+    return json(row,201,headers);
   }catch{return json({error:'Highlights unavailable.'},503)}
 }

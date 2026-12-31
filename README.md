@@ -195,7 +195,8 @@ retire its previous anchor rather than applying an old mark to different wording
 The Worker installs the garden tables, view and audit triggers on the bound D1
 database on first use. Reader marks never edit published HTML. Only positions,
 timestamps and a hash of a random browser cookie are recorded. The cookie lasts
-one year. Loss of that cookie loses individual removal rights. Readers refresh
+one year. Anyone can restyle or remove any highlight, including editorial defaults.
+Edits are recorded against the acting browser, separately from the original creator. Readers refresh
 on focus or every minute while visible. Reader and editorial highlights share the same inline mark styling.
 
 ### Moderation
@@ -204,6 +205,9 @@ Use the authenticated Cloudflare D1 console for jonghoon-blog-likes. There is no
 public admin route. Inspect the latest events in UTC.
 
 ```sql
+SELECT datetime(at,'unixepoch') AS utc,slug,mark_id,actor,action,reverted
+FROM garden_edits ORDER BY seq DESC LIMIT 100;
+
 SELECT datetime(h.at,'unixepoch') AS utc,h.action,m.slug,m.owner,m.block,m.lo,m.hi
 FROM garden_history h JOIN garden_marks m ON m.id=h.mark_id
 ORDER BY h.rowid DESC LIMIT 100;
@@ -217,7 +221,7 @@ and full owner hash respectively. Use '*' to match all notes or all owners.
 node scripts/highlight-rollback.mjs 2027-01-01T12:00:00+09:00 2027-01-01T13:00:00+09:00
 ```
 
-Run both SELECTs first, inspect the affected groups, then run both UPDATEs to revert style changes, cancel
+Run all SELECTs first, inspect the affected groups, then run all UPDATEs to revert style changes, cancel
 additions and restore removals in that interval. The operation retains the audit
 trail. Later independent highlights are retained, including any overlaps.
 To pause reader changes while investigating, run

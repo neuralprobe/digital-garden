@@ -19,17 +19,19 @@
  button.textContent='Remove';button.setAttribute('aria-label','Remove highlight');
  palette.append(button);
  menu.append(palette,hint);document.body.append(menu);
- let items=[],action,busy=false,ready=false,version=0,timeout;
+ let items=[],menuY,action,busy=false,ready=false,version=0,timeout;
  // Use the same inline boxes as editorial marks, keeping links and emphasis intact.
  function paint(rows){
   const changed=new Set();
+  // Leave static marks in place until the first successful shared snapshot.
+  if(!ready)for(const [key,el] of blocks)if(el.querySelector('mark'))changed.add(key);
   const before=new Map(items.map(m=>[m.id,m.style])),after=new Set(rows.map(m=>m.id));
   for(const m of items)if(!after.has(m.id))changed.add(m.block);
   for(const m of rows)if(!before.has(m.id)||before.get(m.id)!==m.style)changed.add(m.block);
   items=rows;
   for(const block of changed){
    const el=blocks.get(block);if(!el)continue;
-   for(const mark of el.querySelectorAll('mark[data-reader-id]'))mark.replaceWith(...mark.childNodes);
+   for(const mark of el.querySelectorAll('mark'))mark.replaceWith(...mark.childNodes);
    el.normalize();
    const spans=rows.filter(m=>m.block===block).sort((a,b)=>b.lo-a.lo);
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
@@ -64,7 +66,7 @@
  }
  function hide(){if(!busy){menu.hidden=true;action=null;clearTimeout(timeout)}}
  function offer(rect,message,next){
-  clearTimeout(timeout);action=next;palette.hidden=!next;button.hidden=!next?.edit;
+  menuY=scrollY;clearTimeout(timeout);action=next;palette.hidden=!next;button.hidden=!next?.edit;
   for(const option of palette.querySelectorAll('[data-tint]')){
    option.setAttribute('aria-pressed',String(option.dataset.tint===next?.style));
   }
@@ -74,7 +76,7 @@
   if(!next)timeout=setTimeout(hide,2600);
  }
  function existing(m,rect){
-  offer(rect,m.mine?'':'Shared by another reader',m.mine?{edit:m.id,style:m.style}:null);
+  offer(rect,'Changes apply to everyone',{edit:m.id,style:m.style});
  }
  function selection(){
   if(busy)return;
@@ -91,7 +93,6 @@
   if(!ready)return offer(rect,'Highlights unavailable');
   const other=items.find(m=>m.block===block&&lo<m.hi&&m.lo<hi);
   if(other)return existing(other,rect);
-  if([...el.querySelectorAll('mark:not([data-reader-id])')].some(mark=>r.intersectsNode(mark)))return offer(rect,'Author highlight');
   if(trim.length>180)return offer(rect,'Select up to 180 characters');
   offer(rect,'Visible to everyone',{block,lo,hi});
  }
@@ -107,7 +108,7 @@
    if(!res.ok)throw Error(res.status===409?'Already marked or temporarily limited':'Could not save the change');
    const {id}=await res.json();
    if(data.edit)paint(items.map(m=>m.id===id?{...m,style}:m));
-   else paint(data.remove?items.filter(m=>m.id!==id):items.concat({...data,id,mine:true}));
+   else paint(data.remove?items.filter(m=>m.id!==id):items.concat({...data,id}));
    getSelection().removeAllRanges();menu.hidden=true;action=null;
   }catch(err){offer(rect,err.message)}
   finally{busy=false;button.disabled=false;load()}
@@ -126,7 +127,7 @@
   if(hit)existing(hit,mark.getBoundingClientRect());
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
- addEventListener('scroll',hide,{passive:true});
+ addEventListener('scroll',()=>{if(scrollY!==menuY)hide()},{passive:true});
  addEventListener('resize',hide);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)load()});
  setInterval(()=>{if(!document.hidden&&!busy)load()},60000);
