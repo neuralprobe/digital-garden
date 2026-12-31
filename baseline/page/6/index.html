@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Page 6 of notes on computer architecture, AI systems, and connected thinking."><link rel="canonical" href="https://jonghoon.blog/page/6/"><meta property="og:type" content="website"><meta property="og:title" content="Posts — Page 6 · Jong Hoon"><meta property="og:description" content="Page 6 of notes on computer architecture, AI systems, and connected thinking."><meta property="og:url" content="https://jonghoon.blog/page/6/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Posts — Page 6 · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><section class="post-section home-posts" id="recent"><div class="post-grid"><article class="post-card"><a href="/posts/compiler-scheduling-and-loop-unrolling/" aria-label="Read Compiler Scheduling and Loop Unrolling"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/compiler-scheduling-and-loop-unrolling.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Compiler Scheduling and Loop Unrolling</h2><p>How compilers expose ILP while controlling stalls, branches, code size, and register pressure.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>compiler</li></ul></div></a></article><article class="post-card"><a href="/posts/finding-instruction-level-parallelism/" aria-label="Read Finding Parallelism Between Instructions"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/finding-instruction-level-parallelism.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Finding Parallelism Between Instructions</h2><p>How dependencies and hazards determine the ILP a processor can safely exploit.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>finding</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-chapter-3/" aria-label="Read Computer Architecture Chapter 3: Instruction-Level Parallelism and Its Exploitation"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-chapter-3.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Computer Architecture Chapter 3: Instruction-Level Parallelism and Its Exploitation</h2><p>A six-part guide to dependencies, prediction, scheduling, speculation, and multiple issue.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>hennessy-patterson</li></ul></div></a></article><article class="post-card"><a href="/posts/memory-hierarchies-complete-system/" aria-label="Read Memory Hierarchies as a Complete System"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/memory-hierarchies-complete-system.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Memory Hierarchies as a Complete System</h2><p>How speculation, coherence, and processor constraints connect memory levels.</p><ul aria-label="Tags"><li>computer-architecture</li><li>memory</li><li>systems</li></ul></div></a></article><article class="post-card"><a href="/posts/virtual-machines-nested-translation/" aria-label="Read Virtual Machines and Nested Translation"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/virtual-machines-nested-translation.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 6, 2026</p><h2>Virtual Machines and Nested Translation</h2><p>How hypervisors isolate guests and translate memory through two controlled layers.</p><ul aria-label="Tags"><li>computer-architecture</li><li>virtualization</li><li>virtual-memory</li></ul></div></a></article><article class="post-card"><a href="/posts/virtual-memory-as-protection/" aria-label="Read Virtual Memory as Protection"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/virtual-memory-as-protection.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 6, 2026</p><h2>Virtual Memory as Protection</h2><p>How translation gives each process a protected and efficient address space.</p><ul aria-label="Tags"><li>computer-architecture</li><li>virtual-memory</li><li>security</li></ul></div></a></article><article class="post-card"><a href="/posts/reducing-cache-miss-cost/" aria-label="Read Reducing Cache Miss Cost"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/reducing-cache-miss-cost.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 6, 2026</p><h2>Reducing Cache Miss Cost</h2><p>How restart, buffering, locality, and prefetching reduce cache-miss cost.</p><ul aria-label="Tags"><li>computer-architecture</li><li>cache</li><li>locality</li></ul></div></a></article><article class="post-card"><a href="/posts/designing-caches-fast-hits-high-bandwidth/" aria-label="Read Designing Caches for Fast Hits and High Bandwidth"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/designing-caches-fast-hits-high-bandwidth.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 6, 2026</p><h2>Designing Caches for Fast Hits and High Bandwidth</h2><p>How cache structure improves hit time, bandwidth, and overlap with misses.</p><ul aria-label="Tags"><li>computer-architecture</li><li>cache</li><li>performance</li></ul></div></a></article><article class="post-card"><a href="/posts/memory-technologies-sram-dram-hbm/" aria-label="Read From SRAM and DRAM to HBM"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/memory-technologies-sram-dram-hbm.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 6, 2026</p><h2>From SRAM and DRAM to HBM</h2><p>How memory technologies trade latency, bandwidth, capacity, and reliability.</p><ul aria-label="Tags"><li>computer-architecture</li><li>memory</li><li>hardware</li></ul></div></a></article></div><nav class="post-pagination" aria-label="Post pages"><a href="/page/5/#recent">Previous</a><ol><li><a href="/#recent">1</a></li><li><a href="/page/2/#recent">2</a></li><li><a href="/page/3/#recent">3</a></li><li><a href="/page/4/#recent">4</a></li><li><a href="/page/5/#recent">5</a></li><li><a href="/page/6/#recent" aria-current="page">6</a></li><li><a href="/page/7/#recent">7</a></li><li><a href="/page/8/#recent">8</a></li></ol><a href="/page/7/#recent">Next</a></nav></section></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

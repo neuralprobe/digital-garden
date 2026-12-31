@@ -565,12 +565,64 @@ a {
   letter-spacing: 0.04em;
 }
 
-.article-like {
-  min-height: 42px;
-  margin-top: 28px;
+.note-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
+  margin: 36px 0 0;
+}
+
+.note-actions .article-like {
+  display: contents;
+}
+
+.note-actions .like-status {
+  order: 1;
+}
+
+.note-actions .like-status:empty,
+.note-share summary::-webkit-details-marker {
+  display: none;
+}
+
+.note-share {
+  position: relative;
+}
+
+.note-share summary {
+  list-style: none;
+}
+
+.share-links {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 156px;
+  padding: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px #0002;
+}
+
+.note-share .share-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--forest);
+  font: 600 13px system-ui;
+  text-decoration: none;
+  border-radius: 9px;
+}
+
+.share-links a:hover,
+.share-links a:focus-visible {
+  background: var(--line);
 }
 
 .like-button {
@@ -1714,6 +1766,15 @@ a {
 }
 
 @media (min-width: 851px) {
+  .article-rail {
+    max-height: calc(100dvh - max(28px, var(--shell-top, 28px)) - 28px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    padding-right: 10px;
+    overflow-wrap: anywhere;
+  }
+
   .about-intro .lead,
   .career-detail > p:last-child,
   .article-shell > .prose > p {
@@ -2033,4 +2094,13 @@ a {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+.prose mark {
+  background: #a8ffe0da;
+  color: rgb(36, 36, 36);
+  padding: 0.05em 0.05em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

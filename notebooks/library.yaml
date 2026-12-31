@@ -1,0 +1,83 @@
+- Computer Architecture:
+    - 01 · Foundations:
+        - computer-architecture-chapter-1
+        - what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson
+        - classes-of-computers-and-parallelism
+        - isa-microarchitecture-and-hardware
+        - quantitative-computer-design
+    - 02 · Memory Hierarchy:
+        - computer-architecture-chapter-2
+        - Principles & hardware:
+            - why-memory-hierarchies-work
+            - memory-technologies-sram-dram-hbm
+        - Cache design:
+            - designing-caches-fast-hits-high-bandwidth
+            - reducing-cache-miss-cost
+        - Virtual memory:
+            - virtual-memory-as-protection
+            - virtual-machines-nested-translation
+        - memory-hierarchies-complete-system
+    - 03 · Instruction-Level Parallelism:
+        - computer-architecture-chapter-3
+        - finding-instruction-level-parallelism
+        - compiler-scheduling-and-loop-unrolling
+        - branch-prediction-as-history-compression
+        - tomasulo-dynamic-scheduling
+        - precise-speculation-and-reorder-buffer
+        - multiple-issue-instruction-delivery-and-smt
+    - 04 · Vectors, SIMD & GPUs:
+        - computer-architecture-chapter-4
+        - vector-architecture-one-instruction-many-elements
+        - vector-memory-banks-stride-gather-scatter
+        - simd-extensions-and-roofline-model
+        - gpu-execution-model
+        - gpu-divergence-and-memory-hierarchy
+        - choosing-vector-simd-gpu-scalar
+    - 05 · Multiprocessors:
+        - computer-architecture-chapter-5
+        - why-parallel-programs-stop-scaling
+        - snooping-cache-coherence
+        - directory-coherence-distributed-memory
+        - atomic-operations-and-scalable-locks
+        - memory-consistency-models
+        - numa-multicore-performance-energy
+    - 06 · Warehouse-Scale Computing:
+        - computer-architecture-chapter-6
+        - warehouse-scale-computer-one-machine
+        - mapreduce-stragglers-tail-latency
+        - wsc-network-storage-hierarchy
+        - wsc-energy-pue-total-cost
+        - cloud-computing-utility-model
+        - inside-google-warehouse-scale-computer
+    - 07 · Domain-Specific Architecture:
+        - computer-architecture-chapter-7
+        - why-domain-specific-architectures-work
+        - neural-networks-architecture-domain
+        - tpu-systolic-dataflow
+        - catapult-reconfigurable-acceleration
+        - training-accelerators-and-pixel-visual-core
+        - evaluating-heterogeneous-systems
+    - Appendices:
+        - computer-architecture-appendices
+        - A–E · Foundations:
+            - computer-architecture-appendix-a-instruction-set-principles
+            - computer-architecture-appendix-b-memory-hierarchy
+            - computer-architecture-appendix-c-pipelining
+            - computer-architecture-appendix-d-storage-systems
+            - computer-architecture-appendix-e-embedded-systems
+        - F–I · Parallel architectures:
+            - computer-architecture-appendix-f-interconnection-networks
+            - computer-architecture-appendix-g-vector-processors
+            - computer-architecture-appendix-h-vliw-epic
+            - computer-architecture-appendix-i-large-scale-multiprocessors
+        - J–M · Further reference:
+            - computer-architecture-appendix-j-computer-arithmetic
+            - computer-architecture-appendix-k-isa-survey
+            - computer-architecture-appendix-l-address-translation
+            - computer-architecture-appendix-m-history
+- Knowledge Systems:
+    - knowledge-systems
+    - zettelkasten-as-a-writing-engine
+    - building-my-digital-garden
+    - what-is-a-zettelkasten
+    - hooni-codex-plugin

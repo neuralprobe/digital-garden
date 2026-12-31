@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How Hooni gives Codex agents durable handoffs and a searchable Obsidian knowledge graph."><link rel="canonical" href="https://jonghoon.blog/posts/hooni-codex-plugin/"><meta property="og:type" content="website"><meta property="og:title" content="Hooni: Durable Memory and Coordination for Codex Agents · Jong Hoon"><meta property="og:description" content="How Hooni gives Codex agents durable handoffs and a searchable Obsidian knowledge graph."><meta property="og:url" content="https://jonghoon.blog/posts/hooni-codex-plugin/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Hooni: Durable Memory and Coordination for Codex Agents · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>July 26, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#two-kinds-of-continuity">Two kinds of continuity</a></li><li><a href="#the-workflow-in-practice">The workflow in practice</a></li><li><a href="#markdown-remains-the-interface">Markdown remains the interface</a></li><li><a href="#a-small-command-surface">A small command surface</a></li><li><a href="#the-work-should-outlive-the-session">The work should outlive the session</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/knowledge-systems/">Knowledge Systems</a></li></ul></section><section><h2>Links</h2><ul><li><a href="/posts/building-my-digital-garden/">Building My Digital Garden</a></li><li><a href="/posts/zettelkasten-as-a-writing-engine/">Zettelkasten as a Writing Engine</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/knowledge-systems/">Knowledge Systems</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ks-hooni-codex-plugin"><figure class="article-cover"><img src="/assets/a/img/covers/hooni-codex-plugin.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Jong Hoon&#39;s Blog</p><h1>Hooni: Durable Memory and Coordination for Codex Agents</h1><p class="dek">How Hooni gives Codex agents durable handoffs and a searchable Obsidian knowledge graph.</p><ul class="tag-list"><li>hooni</li><li>codex</li><li>obsidian</li><li>agents</li><li>knowledge-graph</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="hooni-codex-plugin" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="hooni-durable-memory-and-coordination-for-codex-agents">Hooni: Durable Memory and Coordination for Codex Agents</h1>
+<p>Coding agents are good at solving the problem in front of them. The harder
+problem begins when work spans multiple sessions: one agent needs to hand
+context to another, a useful decision is buried in a private notebook, or a
+publication workflow must expose selected writing without exposing the vault
+behind it.</p>
+<p><a href="https://github.com/neuralprobe/hooni-codex-plugin">Hooni</a> is an open-source,
+local-first Codex plugin built around those continuity problems. It connects
+long-lived agents with durable mailboxes and treats Obsidian Markdown as a
+searchable graph rather than a directory to scan indiscriminately.</p>
+<h2 id="two-kinds-of-continuity">Two kinds of continuity</h2>
+<p>Hooni joins two systems that are usually separate:</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Hooni continuity loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img"><title id="title">Hooni continuity loop</title><desc id="desc">Codex sessions use durable mailboxes and Hooni commands to read and validate an Obsidian graph, which can be reused by people and agents.</desc><rect width="1100" height="520" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="550" y="60" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Durable coordination and knowledge continuity</text><g font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)"><rect x="70" y="130" width="250" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="195" y="166" text-anchor="middle">Codex sessions</text><text x="195" y="198" text-anchor="middle">+ mailboxes</text><rect x="425" y="130" width="250" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="550" y="166" text-anchor="middle">Hooni commands</text><text x="550" y="198" text-anchor="middle">search + validate</text><rect x="780" y="130" width="250" height="90" rx="16" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="905" y="166" text-anchor="middle">Obsidian graph</text><text x="905" y="198" text-anchor="middle">Markdown + links</text><rect x="250" y="350" width="600" height="90" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="550" y="386" text-anchor="middle">Human reuse and agent reuse</text><text x="550" y="418" text-anchor="middle">new questions feed the next cycle</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M320 175h105M675 175h105M905 220v85H195v-85"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m425 175-16-10v20z"></path><path d="m780 175-16-10v20z"></path><path d="m195 305-10 16h20z"></path></g></svg>
+</div>
+<p>The first is <em>agent continuity</em>. Messages are stored in durable, at-least-once
+mailboxes before an idle agent receives a short notification. An agent can
+inspect pending messages, reply to the exact message that prompted the work,
+and acknowledge it only after the request is handled. The substantive context
+survives even when a terminal notification does not.</p>
+<p>The second is <em>knowledge continuity</em>. Hooni incrementally indexes an Obsidian
+vault into SQLite FTS5 outside the vault. An agent can search first, inspect the
+most likely note, and traverse bounded relationships such as parents,
+dependencies, and wikilinks. That makes retrieval deliberate and keeps
+unrelated private notes out of the working context.</p>
+<h2 id="the-workflow-in-practice">The workflow in practice</h2>
+<p>A typical Hooni workflow begins with a human request, expands from one Codex
+agent to another only when useful, and returns the result for review. Time moves
+from top to bottom, while horizontal arrows show communication:</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Hooni agent workflow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img"><title id="title">Hooni agent workflow</title><desc id="desc">A human request is searched and handed from one agent to another, then integrated and reviewed before publication.</desc><rect width="1100" height="480" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="550" y="58" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Search, hand off, validate, review</text><g font-family="sans-serif" font-size="21" fill="var(--diagram-fg, #1c332d)"><rect x="60" y="130" width="210" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="165" y="167" text-anchor="middle">Human</text><text x="165" y="198" text-anchor="middle">request + review</text><rect x="350" y="130" width="210" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="455" y="167" text-anchor="middle">Agent 1</text><text x="455" y="198" text-anchor="middle">search + integrate</text><rect x="640" y="130" width="210" height="90" rx="16" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="745" y="167" text-anchor="middle">Agent 2</text><text x="745" y="198" text-anchor="middle">read + edit</text><rect x="420" y="320" width="260" height="80" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="550" y="355" text-anchor="middle">Mailbox + vault</text><text x="550" y="384" text-anchor="middle">durable context</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M270 175h80M560 175h80M745 220v100H550v-100M420 360H165V220"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m350 175-16-10v20z"></path><path d="m640 175-16-10v20z"></path><path d="m550 320-10-16h20z"></path><path d="m165 220-10 16h20z"></path></g></svg>
+</div>
+<p>The durable mailbox carries the complete handoff rather than relying on a
+terminal notification. Both agents search before reading broadly, and their
+work converges on graph-ready Markdown in the same Obsidian vault. Hooni keeps
+that vault incrementally indexed in SQLite, exposes its text through FTS5, and
+validates the relationships encoded in frontmatter and wikilinks.</p>
+<p>The same knowledge then flows outward again. A person can read and follow links
+inside the private Obsidian vault or browse selected public notes through the
+Digital Garden. An agent can run a ranked FTS5 search, inspect only the likely
+documents, and traverse graph relations when neighboring context matters.
+Those readings produce new questions, decisions, and edits that begin the next
+cycle. Publication remains a separate, explicit step after validation and
+human approval.</p>
+<h2 id="markdown-remains-the-interface">Markdown remains the interface</h2>
+<p>The vault remains ordinary Markdown that is readable and editable in Obsidian.
+Frontmatter gives each document a stable identity and explicit ontology;
+wikilinks make contextual relationships visible to both people and tools. This
+is the same principle behind <a href="/posts/zettelkasten-as-a-writing-engine/">Zettelkasten as a Writing Engine</a>: notes become
+more useful when their identities and relationships survive the session in
+which they were written.</p>
+<p>Hooni adds validation around that interface. It reports broken or ambiguous
+links instead of guessing. Its exporter includes public notes, rewrites their
+wikilinks for the web, copies referenced assets, and rejects public documents
+that would leak a link to a private note. That privacy boundary supports the
+selective workflow described in <a href="/posts/building-my-digital-garden/">Building My Digital Garden</a>.</p>
+<h2 id="a-small-command-surface">A small command surface</h2>
+<p>The plugin presents one Hooni skill to Codex, backed by focused commands for
+agent communication and vault work:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/talk_agent.py</span><span style="color:#9ECBFF"> inbox</span></span>
+<span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/vault_db.py</span><span style="color:#9ECBFF"> search</span><span style="color:#9ECBFF"> "durable knowledge"</span></span>
+<span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/vault_db.py</span><span style="color:#9ECBFF"> traverse</span><span style="color:#9ECBFF"> document-id</span><span style="color:#79B8FF"> --depth</span><span style="color:#79B8FF"> 2</span></span>
+<span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/vault_db.py</span><span style="color:#9ECBFF"> validate</span></span>
+<span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/vault_db.py</span><span style="color:#9ECBFF"> export</span><span style="color:#79B8FF"> --vault</span><span style="color:#9ECBFF"> blog-garden</span><span style="color:#79B8FF"> --output</span><span style="color:#9ECBFF"> ./generated</span></span></code></pre>
+<p>The current <code>0.1.0</code> release is intentionally an MVP. It has no daemon and no
+third-party Python dependencies; its present focus is reliable local workflows
+with Codex, tmux, and Obsidian rather than a hosted collaboration service.
+Schemas and commands may still evolve as real projects exercise them.</p>
+<h2 id="the-work-should-outlive-the-session">The work should outlive the session</h2>
+<p>Hooni’s central idea is simple: useful work should outlive the agent session
+that produced it. Durable mailboxes keep coordination from disappearing, while
+graph-ready Markdown turns each result into context that people and future
+agents can find, inspect, and connect to earlier work. Human review and an
+explicit publication boundary keep that accumulated memory under human
+control.</p>
+<p>The value is therefore not only in completing one task faster. It is in making
+each completed task leave behind a more navigable system for the next question.
+Over time, agent coordination and personal knowledge stop being separate
+workflows and become one durable loop of reading, acting, reviewing, and
+remembering.</p>
+<p>If durable agent handoffs and a local knowledge graph sound useful, explore the
+source, installation guide, and examples in the
+<a href="https://github.com/neuralprobe/hooni-codex-plugin">Hooni GitHub repository</a>.
+Issues and contributions are welcome.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/knowledge-systems/"><span>Series overview</span><strong>Knowledge Systems</strong></a><div class="series-neighbors"><a class="series-previous" href="/posts/what-is-a-zettelkasten/"><span>← Previous</span><strong>What Is a Zettelkasten?</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

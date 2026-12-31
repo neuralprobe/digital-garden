@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+}
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const { title } = Astro.props;
+const destinations = [
+  ["Threads", "https://www.threads.com/intent/post?" + new URLSearchParams({ text: title + "\n" + url })],
+  ["X", "https://twitter.com/intent/tweet?" + new URLSearchParams({ text: title, url })],
+  ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?" + new URLSearchParams({ url })]
+];
+---
+
+<details class="note-share">
+  <summary class="like-button">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/>
+    </svg>
+    Share
+  </summary>
+  <div class="share-links">
+    {destinations.map(([name, href]) => (
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name} (new tab)`}>
+        {name}<span aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+</details>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>(".note-share[open]")) {
+      if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const menu = document.querySelector<HTMLDetailsElement>(".note-share[open]");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>

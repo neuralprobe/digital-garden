@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Notes on computer architecture, AI systems, and connected thinking."><link rel="canonical" href="https://jonghoon.blog/"><meta property="og:type" content="website"><meta property="og:title" content="Jong Hoon's Blog"><meta property="og:description" content="Notes on computer architecture, AI systems, and connected thinking."><meta property="og:url" content="https://jonghoon.blog/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Jong Hoon&#39;s Blog</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><section class="post-section home-posts" id="recent"><article class="post-card featured"><a href="/posts/computer-architecture-appendix-m-history/" aria-label="Read Historical Perspectives and References"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-m-history.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Historical Perspectives and References</h2><p>A connected history of quantitative design, memory, ISAs, ILP, vectors, multiprocessors, and WSCs.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-m</li><li>reference</li></ul></div></a></article><div class="post-grid"><article class="post-card"><a href="/posts/computer-architecture-appendix-l-address-translation/" aria-label="Read Advanced Concepts on Address Translation"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-l-address-translation.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Advanced Concepts on Address Translation</h2><p>A reference for multi-level TLBs, page sizes, page walks, MMU caches, and translation prefetching.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-l</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-k-isa-survey/" aria-label="Read Survey of Instruction Set Architectures"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-k-isa-survey.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Survey of Instruction Set Architectures</h2><p>A comparative reference for RISC-V, ARM, MIPS, SPARC, Power, x86, VAX, and System/360.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-k</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-j-computer-arithmetic/" aria-label="Read Computer Arithmetic"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-j-computer-arithmetic.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Computer Arithmetic</h2><p>A reference for integer and floating-point addition, multiplication, division, rounding, and FMA.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-j</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-i-large-scale-multiprocessors/" aria-label="Read Large-Scale Multiprocessors and Scientific Applications"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-i-large-scale-multiprocessors.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Large-Scale Multiprocessors and Scientific Applications</h2><p>A reference for scientific communication, barriers, shared memory, directories, and scaling.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-i</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-h-vliw-epic/" aria-label="Read Hardware and Software for VLIW and EPIC"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-h-vliw-epic.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Hardware and Software for VLIW and EPIC</h2><p>A reference for software pipelining, global scheduling, predication, speculation, and IA-64.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-h</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-g-vector-processors/" aria-label="Read Vector Processors in More Depth"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-g-vector-processors.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Vector Processors in More Depth</h2><p>A deeper reference for vector timing, memory systems, chaining, sparse data, and performance.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-g</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-f-interconnection-networks/" aria-label="Read Interconnection Networks"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-f-interconnection-networks.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Interconnection Networks</h2><p>A reference for topology, routing, flow control, switching, buffering, and network performance.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-f</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-e-embedded-systems/" aria-label="Read Embedded Systems"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-e-embedded-systems.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Embedded Systems</h2><p>A reference for real-time constraints, DSPs, media extensions, energy, and embedded SoCs.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-e</li><li>reference</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-appendix-d-storage-systems/" aria-label="Read Storage Systems"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-appendix-d-storage-systems.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Storage Systems</h2><p>A reference for disks, RAID, reliability, I/O benchmarks, queues, and storage-system design.</p><ul aria-label="Tags"><li>computer-architecture</li><li>appendix-d</li><li>reference</li></ul></div></a></article></div><nav class="post-pagination" aria-label="Post pages"><a href="/#recent" aria-disabled="true" tabindex="-1">Previous</a><ol><li><a href="/#recent" aria-current="page">1</a></li><li><a href="/page/2/#recent">2</a></li><li><a href="/page/3/#recent">3</a></li><li><a href="/page/4/#recent">4</a></li><li><a href="/page/5/#recent">5</a></li><li><a href="/page/6/#recent">6</a></li><li><a href="/page/7/#recent">7</a></li><li><a href="/page/8/#recent">8</a></li></ol><a href="/page/2/#recent">Next</a></nav></section></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How translation gives each process a protected and efficient address space."><link rel="canonical" href="https://jonghoon.blog/posts/virtual-memory-as-protection/"><meta property="og:type" content="website"><meta property="og:title" content="Virtual Memory as Protection · Jong Hoon"><meta property="og:description" content="How translation gives each process a protected and efficient address space."><meta property="og:url" content="https://jonghoon.blog/posts/virtual-memory-as-protection/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Virtual Memory as Protection · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>September 6, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#a-tlb-hit-performs-translation-and-permission-checking-together">A TLB hit performs translation and permission checking together</a></li><li><a href="#page-table-walks-are-memory-reference-chains">Page-table walks are memory reference chains</a></li><li><a href="#vipt-caches-overlap-lookup-with-translation">VIPT caches overlap lookup with translation</a></li><li><a href="#copy-on-write-uses-a-protection-fault-as-control-flow">Copy-on-write uses a protection fault as control flow</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-ch2-virtual-memory-protection"><figure class="article-cover"><img src="/assets/a/img/covers/virtual-memory-as-protection.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Computer Architecture Chapter 2 · Part 5</p><h1>Virtual Memory as Protection</h1><p class="dek">How translation gives each process a protected and efficient address space.</p><ul class="tag-list"><li>computer-architecture</li><li>virtual-memory</li><li>security</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="virtual-memory-as-protection" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="virtual-memory-as-protection">Virtual Memory as Protection</h1>
+<p>Virtual memory is often introduced as a way to make a small physical memory look larger, but its first architectural job is protection. A process uses virtual addresses; the memory-management unit translates pages to physical frames and checks permission bits before the access reaches the cache or DRAM.</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Virtual to physical address translation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img">
+<title id="title">Virtual address translation</title><desc id="desc">The TLB checks a virtual page translation before a page table walk produces a physical frame.</desc>
+<rect width="1200" height="470" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="60" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Virtual address to physical address</text>
+<g font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)"><rect x="70" y="170" width="180" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="160" y="205" text-anchor="middle">Virtual</text><text x="160" y="235" text-anchor="middle">page + offset</text><rect x="350" y="170" width="180" height="90" rx="16" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="440" y="205" text-anchor="middle">TLB</text><text x="440" y="235" text-anchor="middle">fast lookup</text><rect x="630" y="170" width="210" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="735" y="205" text-anchor="middle">Page table</text><text x="735" y="235" text-anchor="middle">on a TLB miss</text><rect x="940" y="170" width="190" height="90" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="1035" y="205" text-anchor="middle">Physical</text><text x="1035" y="235" text-anchor="middle">frame + offset</text></g>
+<g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M250 215h90"></path><path d="M530 215h90"></path><path d="M840 215h90"></path><path d="M440 260v80h295v-80"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m340 215-16-10v20z"></path><path d="m620 215-16-10v20z"></path><path d="m930 215-16-10v20z"></path><path d="m735 340-10-16h20z"></path></g><text x="585" y="390" font-family="sans-serif" font-size="20" fill="var(--diagram-fg, #1c332d)">The offset is preserved; only the frame changes.</text>
+</svg>
+</div>
+<p>The offset is unchanged; only the page number is translated. A translation lookaside buffer (TLB) caches recent page-table entries because programs revisit nearby pages. A TLB miss is not automatically a page fault: the mapping may exist in memory and only need a page-table walk.</p>
+<p>Each entry can carry valid, read, write, execute, user, accessed, and dirty state. A user-mode store to a read-only page, or an instruction fetch from a no-execute page, raises a precise fault. The operating system can then map a page, copy-on-write, terminate the process, or report an error.</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Page permissions form a protection boundary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img">
+<title id="title">Virtual-memory protection boundary</title><desc id="desc">Page-table permission bits separate user pages from kernel pages and turn illegal access into a fault.</desc>
+<rect width="1200" height="520" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="60" y="68" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Protection is encoded beside the translation</text>
+<rect x="90" y="140" width="430" height="260" rx="20" fill="var(--diagram-green, #dcefe5)"></rect><text x="305" y="185" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="var(--diagram-fg, #1c332d)">User pages</text><text x="145" y="245" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">R/W: data</text><text x="145" y="290" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">R-X: code</text><text x="145" y="335" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">NX: no instruction fetch</text>
+<rect x="680" y="140" width="430" height="260" rx="20" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="895" y="185" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="var(--diagram-fg, #1c332d)">Kernel pages</text><text x="735" y="245" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">privileged mappings</text><text x="735" y="290" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">shared device memory</text><text x="735" y="335" font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)">fault if user mode crosses</text><path fill="none" d="M520 270h160" stroke="var(--diagram-fg, #1c332d)" stroke-width="8"></path><path d="m665 270-18-12v24z" fill="var(--diagram-fg, #1c332d)"></path><text x="600" y="240" text-anchor="middle" font-family="sans-serif" font-size="20" fill="var(--diagram-fg, #1c332d)">mode check</text>
+</svg>
+</div>
+<p>Virtual memory also decouples process layout from physical placement. Shared libraries, memory-mapped files, and copy-on-write pages can reuse frames while retaining separate permissions. The cost is translation storage, page-table memory, TLB misses, and page-fault latency when a mapping is absent.</p>
+<p>Thinking of virtual memory as a cache for backing storage is useful, but incomplete: unlike an ordinary data cache, its translation and permission metadata define what a program is allowed to observe or modify.</p>
+<h2 id="a-tlb-hit-performs-translation-and-permission-checking-together">A TLB hit performs translation and permission checking together</h2>
+<p>The virtual page number, usually combined with an address-space identifier, selects a TLB entry. The entry returns a physical page number plus read, write, execute, user, accessed, and dirty permissions. The page offset passes through unchanged. An ASID allows translations from several processes to coexist without flushing the entire TLB at every context switch.</p>
+<p>A TLB miss means only that translation is not cached. Hardware or privileged software walks the page-table levels in memory. If it finds a valid leaf entry, the translation is installed and the original access restarts. A page fault occurs when the mapping is absent, not resident, or disallowed; the operating system then decides whether to allocate, fetch, copy, or reject the page.</p>
+<h2 id="page-table-walks-are-memory-reference-chains">Page-table walks are memory reference chains</h2>
+<p>A multilevel table avoids allocating entries for unused virtual regions, but a cold walk may read one entry at each level before the data access begins. Those entries are ordinary memory and can hit or miss in the cache hierarchy. Page-walk caches retain upper-level entries, and large pages reduce both table depth and TLB pressure at the cost of coarser allocation and possible fragmentation.</p>
+<p>If a four-level walk requires four dependent DRAM accesses at 80 ns each, the translation alone can approach 320 ns before the requested data. Caches and walk buffers usually make the average far smaller, which is precisely why TLB miss rate and walk locality must be measured separately.</p>
+<h2 id="vipt-caches-overlap-lookup-with-translation">VIPT caches overlap lookup with translation</h2>
+<p>A virtually indexed, physically tagged L1 can use page-offset bits to select the cache set while the TLB translates the virtual page number. The physical tag is compared after translation, preserving alias correctness. To keep indexing within the unchanged page offset, the number of sets times block size is constrained; associativity permits a larger total cache without adding index bits.</p>
+<h2 id="copy-on-write-uses-a-protection-fault-as-control-flow">Copy-on-write uses a protection fault as control flow</h2>
+<p>After <code>fork</code>, parent and child page tables can point to the same physical frames with write permission removed. Reads share the data. The first write faults; the kernel copies the page, changes the writer’s mapping, and resumes the instruction. The precise exception mechanism turns page permissions into lazy memory allocation while keeping processes isolated.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/computer-architecture-chapter-2/"><span>Series overview</span><strong>Computer Architecture Chapter 2: Memory Hierarchy Design</strong></a><div class="series-neighbors"><a class="series-previous" href="/posts/reducing-cache-miss-cost/"><span>← Previous</span><strong>Reducing Cache Miss Cost</strong></a><a class="series-next" href="/posts/virtual-machines-nested-translation/"><span>Next →</span><strong>Virtual Machines and Nested Translation</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

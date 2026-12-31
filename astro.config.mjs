@@ -1,3 +1,4 @@
+import highlights from "./scripts/highlights.mjs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
@@ -11,7 +12,7 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, highlights],
       rehypePlugins: [rehypeKatex]
     }),
     shikiConfig: {

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="A chapter-by-chapter path through quantitative computer architecture."><link rel="canonical" href="https://jonghoon.blog/posts/computer-architecture-reading-map/"><meta property="og:type" content="website"><meta property="og:title" content="Computer Architecture: A Quantitative Approach — Reading Map · Jong Hoon"><meta property="og:description" content="A chapter-by-chapter path through quantitative computer architecture."><meta property="og:url" content="https://jonghoon.blog/posts/computer-architecture-reading-map/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Computer Architecture: A Quantitative Approach — Reading Map · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>July 24, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#chapters">Chapters</a></li><li><a href="#reference-appendices">Reference appendices</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Links</h2><ul><li><a href="/posts/computer-architecture-appendices/">Computer Architecture Appendices: Reference Map</a></li><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li><li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a></li><li><a href="/posts/computer-architecture-chapter-3/">Computer Architecture Chapter 3: Instruction-Level Parallelism and Its Exploitation</a></li><li><a href="/posts/computer-architecture-chapter-4/">Computer Architecture Chapter 4: Data-Level Parallelism in Vector, SIMD, and GPU Architectures</a></li><li><a href="/posts/computer-architecture-chapter-5/">Computer Architecture Chapter 5: Multiprocessors and Thread-Level Parallelism</a></li><li><a href="/posts/computer-architecture-chapter-6/">Computer Architecture Chapter 6: Warehouse-Scale Computers to Exploit Request-Level and Data-Level Parallelism</a></li><li><a href="/posts/computer-architecture-chapter-7/">Computer Architecture Chapter 7: Domain-Specific Architectures</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-quantitative-approach-reading-map"><figure class="article-cover"><img src="/assets/a/img/covers/computer-architecture-reading-map.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Jong Hoon&#39;s Blog</p><h1>Computer Architecture: A Quantitative Approach — Reading Map</h1><p class="dek">A chapter-by-chapter path through quantitative computer architecture.</p><ul class="tag-list"><li>computer-architecture</li><li>hennessy-patterson</li><li>reading-map</li><li>index</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="computer-architecture-reading-map" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><p><em>Computer Architecture: A Quantitative Approach</em> is best read as a connected argument, not a bag of independent techniques. Quantitative design establishes how to reason about trade-offs; memory hierarchy design then applies that discipline to one of the most consequential boundaries in a computer.</p>
+<p>This page is the stable map for my chapter-by-chapter notes. Every chapter and appendix below links to a published guide, so the table of contents and the graph describe the same reading path.</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="A reading path through the seven chapters" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img">
+  <title id="title">A complete reading path through seven computer architecture chapters and their appendices</title>
+  <desc id="description">Quantitative foundations lead through memory, three forms of parallelism, warehouse-scale systems, domain-specific design, and a reference appendix collection.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--diagram-accent, #bd6b2f)"></path>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="18" fill="var(--diagram-bg, #fbf7ef)" stroke="var(--diagram-border, #c9c3b6)" stroke-width="2"></rect>
+  <text x="48" y="48" fill="var(--diagram-muted, #667067)" font-family="system-ui, sans-serif" font-size="14" letter-spacing="1.8">READING PATH</text>
+  <path d="M 148 137 H 252 M 362 137 H 456 M 566 137 H 652 M 782 137 H 842" fill="none" stroke="var(--diagram-accent, #bd6b2f)" stroke-width="3" marker-end="url(#arrow)"></path>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="42" y="82" width="106" height="110" rx="14" fill="var(--diagram-surface, #eee7d8)" stroke="var(--diagram-strong, #29493b)" stroke-width="2.5"></rect>
+      <circle cx="95" cy="112" r="15" fill="var(--diagram-accent, #bd6b2f)"></circle>
+      <text x="95" y="117" fill="var(--diagram-bg, #fbf7ef)" font-size="15" font-weight="700">1</text>
+      <text x="95" y="151" fill="var(--diagram-text, #20382f)" font-size="15" font-weight="650">Quantitative</text>
+      <text x="95" y="171" fill="var(--diagram-text, #20382f)" font-size="15">foundations</text>
+    </g>
+    <g>
+      <rect x="252" y="82" width="110" height="110" rx="14" fill="var(--diagram-surface, #eee7d8)" stroke="var(--diagram-strong, #29493b)" stroke-width="2.5"></rect>
+      <circle cx="307" cy="112" r="15" fill="var(--diagram-accent, #bd6b2f)"></circle>
+      <text x="307" y="117" fill="var(--diagram-bg, #fbf7ef)" font-size="15" font-weight="700">2</text>
+      <text x="307" y="151" fill="var(--diagram-text, #20382f)" font-size="15" font-weight="650">Memory</text>
+      <text x="307" y="171" fill="var(--diagram-text, #20382f)" font-size="15">hierarchy</text>
+    </g>
+    <g>
+      <rect x="456" y="82" width="110" height="110" rx="14" fill="var(--diagram-surface, #eee7d8)" stroke="var(--diagram-strong, #29493b)" stroke-width="2.5"></rect>
+      <text x="511" y="123" fill="var(--diagram-muted, #667067)" font-size="13">CHAPTERS 3-5</text>
+      <text x="511" y="153" fill="var(--diagram-text, #20382f)" font-size="15" font-weight="650">Parallelism</text>
+      <text x="511" y="173" fill="var(--diagram-muted, #667067)" font-size="13">ILP / DLP / TLP</text>
+    </g>
+    <g>
+      <rect x="652" y="82" width="130" height="110" rx="14" fill="var(--diagram-surface, #eee7d8)" stroke="var(--diagram-strong, #29493b)" stroke-width="2.5"></rect>
+      <text x="717" y="123" fill="var(--diagram-muted, #667067)" font-size="13">CHAPTERS 6-7</text>
+      <text x="717" y="151" fill="var(--diagram-text, #20382f)" font-size="14" font-weight="650">Scale +</text>
+      <text x="717" y="171" fill="var(--diagram-text, #20382f)" font-size="14" font-weight="650">specialization</text>
+    </g>
+    <g>
+      <rect x="842" y="82" width="76" height="110" rx="14" fill="var(--diagram-surface, #eee7d8)" stroke="var(--diagram-strong, #29493b)" stroke-width="2.5"></rect>
+      <text x="880" y="127" fill="var(--diagram-text, #20382f)" font-size="14" font-weight="650">Appendix</text>
+      <text x="880" y="151" fill="var(--diagram-muted, #667067)" font-size="13">A-M</text>
+      <text x="880" y="173" fill="var(--diagram-muted, #667067)" font-size="12">reference</text>
+    </g>
+  </g>
+  <text x="48" y="245" fill="var(--diagram-muted, #667067)" font-family="system-ui, sans-serif" font-size="13">All stages are published and linked in the graph.</text>
+</svg>
+</div>
+<h2 id="chapters">Chapters</h2>
+<ol>
+<li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a> — the metrics, abstractions, and laws used to evaluate designs.</li>
+<li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a> — locality, caches, memory technologies, translation, and virtualization.</li>
+<li><a href="/posts/computer-architecture-chapter-3/">Computer Architecture Chapter 3: Instruction-Level Parallelism and Its Exploitation</a> — dependencies, prediction, dynamic scheduling, speculation, multiple issue, and SMT.</li>
+<li><a href="/posts/computer-architecture-chapter-4/">Computer Architecture Chapter 4: Data-Level Parallelism in Vector, SIMD, and GPU Architectures</a> — vector machines, SIMD, GPUs, memory behavior, and Roofline analysis.</li>
+<li><a href="/posts/computer-architecture-chapter-5/">Computer Architecture Chapter 5: Multiprocessors and Thread-Level Parallelism</a> — scaling, coherence, synchronization, consistency, NUMA, and multicore energy.</li>
+<li><a href="/posts/computer-architecture-chapter-6/">Computer Architecture Chapter 6: Warehouse-Scale Computers to Exploit Request-Level and Data-Level Parallelism</a> — fleet-scale workloads, tail latency, networks, storage, power, cost, and cloud economics.</li>
+<li><a href="/posts/computer-architecture-chapter-7/">Computer Architecture Chapter 7: Domain-Specific Architectures</a> — specialization principles, neural networks, TPU, reconfigurable logic, imaging, and heterogeneous evaluation.</li>
+</ol>
+<h2 id="reference-appendices">Reference appendices</h2>
+<p><a href="/posts/computer-architecture-appendices/">Computer Architecture Appendices: Reference Map</a> connects Appendix A through M to the chapter series. Use it when a chapter depends on a mechanism—such as pipelining, interconnects, arithmetic, or address translation—that deserves a deeper reference treatment.</p>
+<p>The notes are original explanations based on personal study of John L. Hennessy and David A. Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition.</p></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

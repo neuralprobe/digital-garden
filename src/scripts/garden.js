@@ -316,6 +316,7 @@ async function selectNode(id, { updateGraph = true } = {}) {
     const article = documentFragment.querySelector("[data-article]");
     if (!article) throw new Error("Article fragment missing");
     article.querySelector(".article-header")?.remove();
+    article.querySelector(".note-actions")?.remove();
     readerBody.replaceChildren(article);
   } catch (error) {
     readerBody.innerHTML = `

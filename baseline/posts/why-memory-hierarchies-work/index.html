@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How locality and layered storage turn slow, affordable memory into a fast working system."><link rel="canonical" href="https://jonghoon.blog/posts/why-memory-hierarchies-work/"><meta property="og:type" content="website"><meta property="og:title" content="Why Memory Hierarchies Work · Jong Hoon"><meta property="og:description" content="How locality and layered storage turn slow, affordable memory into a fast working system."><meta property="og:url" content="https://jonghoon.blog/posts/why-memory-hierarchies-work/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Why Memory Hierarchies Work · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>September 6, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#locality-is-the-prediction-mechanism">Locality is the prediction mechanism</a></li><li><a href="#a-hierarchy-is-a-chain-of-caches">A hierarchy is a chain of caches</a></li><li><a href="#misses-have-different-causes">Misses have different causes</a></li><li><a href="#amat-turns-the-hierarchy-into-an-equation">AMAT turns the hierarchy into an equation</a></li><li><a href="#the-processor-memory-gap-has-two-dimensions">The processor-memory gap has two dimensions</a></li><li><a href="#the-useful-illusion">The useful illusion</a></li><li><a href="#reference">Reference</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/computer-architecture-chapter-2/">Computer Architecture Chapter 2: Memory Hierarchy Design</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-ch2-why-memory-hierarchies-work"><figure class="article-cover"><img src="/assets/a/img/covers/why-memory-hierarchies-work.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Computer Architecture Chapter 2 · Part 1</p><h1>Why Memory Hierarchies Work</h1><p class="dek">How locality and layered storage turn slow, affordable memory into a fast working system.</p><ul class="tag-list"><li>computer-architecture</li><li>memory-hierarchy</li><li>locality</li><li>cache</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="why-memory-hierarchies-work" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="why-memory-hierarchies-work">Why Memory Hierarchies Work</h1>
+<p>An ideal memory would be unlimited, instant, cheap, and nearly free to power. No single technology satisfies those demands. Fast storage cells consume valuable chip area; dense storage takes longer to reach; persistent storage is denser still but slower by orders of magnitude.</p>
+<p>A memory hierarchy turns that physical mismatch into a useful abstraction. It places a small amount of fast storage near the processor and progressively larger, slower, and cheaper storage farther away. If the upper levels hold the data that a program is most likely to use next, most accesses experience upper-level latency even though the complete working set lives below.</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="The memory hierarchy trades latency for capacity and cost per byte." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img">
+  <title id="title">The memory hierarchy trades latency for capacity</title>
+  <desc id="desc">Registers and caches are small and fast near the processor, while DRAM and storage are larger and slower.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--diagram-panel, #f8f4ec)"></stop><stop offset="1" stop-color="var(--diagram-border, #e8e2d5)"></stop></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="var(--diagram-fg, #243128)" flood-opacity=".13"></feDropShadow></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--diagram-accent, #c96f3d)"></path></marker>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"></rect>
+  <text x="72" y="76" fill="var(--diagram-fg, #26332c)" font-family="system-ui, sans-serif" font-size="30" font-weight="700">One address space, many physical levels</text>
+  <text x="72" y="112" fill="var(--diagram-muted, #677169)" font-family="system-ui, sans-serif" font-size="18">The common access should feel fast; the complete working set should stay affordable.</text>
+  <g filter="url(#shadow)" font-family="system-ui, sans-serif" text-anchor="middle">
+    <path d="M460 158H740L786 230H414Z" fill="var(--diagram-accent, #d66d3f)"></path><text x="600" y="198" fill="var(--diagram-panel, #fffaf3)" font-size="22" font-weight="700">Registers</text><text x="600" y="221" fill="var(--diagram-coral, #ffe3d2)" font-size="14">bytes to kilobytes</text>
+    <path d="M370 247H830L876 332H324Z" fill="var(--diagram-green-strong, #44725d)"></path><text x="600" y="289" fill="var(--diagram-panel, #f8fbf9)" font-size="23" font-weight="700">L1 / L2 / L3 caches</text><text x="600" y="316" fill="var(--diagram-green, #d7e7df)" font-size="14">kilobytes to megabytes</text>
+    <path d="M274 349H926L974 448H226Z" fill="var(--diagram-slate, #3e5260)"></path><text x="600" y="398" fill="var(--diagram-panel, #f8fbfc)" font-size="24" font-weight="700">Main memory (DRAM)</text><text x="600" y="426" fill="var(--diagram-blue, #dbe5ea)" font-size="14">gigabytes</text>
+    <path d="M174 465H1026L1078 582H122Z" fill="var(--diagram-fg, #33363d)"></path><text x="600" y="519" fill="var(--diagram-panel, #f8f8f8)" font-size="25" font-weight="700">Persistent storage</text><text x="600" y="550" fill="var(--diagram-slate, #d9d9dc)" font-size="14">terabytes and beyond</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="var(--diagram-fg, #39463f)">
+    <path d="M1050 535V190" fill="none" stroke="var(--diagram-accent, #c96f3d)" stroke-width="4" marker-end="url(#arrow)"></path><text x="1080" y="375" transform="rotate(-90 1080 375)" text-anchor="middle" font-weight="700">lower latency, higher cost per byte</text>
+    <path d="M150 190V535" fill="none" stroke="var(--diagram-green-strong, #44725d)" stroke-width="4" marker-end="url(#arrow)"></path><text x="112" y="370" transform="rotate(-90 112 370)" text-anchor="middle" font-weight="700">greater capacity, lower cost per byte</text>
+  </g>
+  <g transform="translate(250 625)" font-family="system-ui, sans-serif"><rect width="700" height="58" rx="18" fill="var(--diagram-panel, #fffaf2)" stroke="var(--diagram-border, #cfc5b5)"></rect><circle cx="34" cy="29" r="10" fill="var(--diagram-accent, #c96f3d)"></circle><text x="58" y="25" fill="var(--diagram-fg, #26332c)" font-size="16" font-weight="700">Design target</text><text x="58" y="45" fill="var(--diagram-muted, #677169)" font-size="14">Serve most references above; pay lower-level latency only on a miss.</text></g>
+</svg>
+</div>
+<p>The hierarchy succeeds because programs are not random streams of addresses. They repeatedly use a comparatively small working set, and their next access is often related to a recent one.</p>
+<h2 id="locality-is-the-prediction-mechanism">Locality is the prediction mechanism</h2>
+<p><strong>Temporal locality</strong> means that recently accessed data is likely to be accessed again. Loop counters, stack variables, instructions inside a loop, and frequently used objects all exhibit temporal locality. Keeping a recently used block close to the processor exploits this recurrence.</p>
+<p><strong>Spatial locality</strong> means that an access makes nearby addresses more likely to be accessed soon. Sequential instruction fetch, array traversal, and fields stored together in an object are common examples. Moving a block rather than a single byte lets one miss prepare several later hits.</p>
+<p>These are statistical properties rather than guarantees. A cache cannot know the future, but recent time and nearby space provide useful evidence. Hardware uses that evidence to decide what to copy upward, what to retain, and what to replace.</p>
+<h2 id="a-hierarchy-is-a-chain-of-caches">A hierarchy is a chain of caches</h2>
+<p>Each level can be viewed as a cache for the level below it. Registers hold values drawn from the cache hierarchy. An L1 cache holds a subset of L2; L2 usually holds a subset of a last-level cache; main memory holds the active subset of persistent storage. The inclusion relation is common but not universal: real systems may use inclusive, exclusive, or non-inclusive policies.</p>
+<p>On a <strong>hit</strong>, the requested block is present at the current level. On a <strong>miss</strong>, the system searches a lower level and transfers a block upward. Three questions define much of cache organization:</p>
+<ol>
+<li>Where may a new block be placed?</li>
+<li>Which resident block should be replaced?</li>
+<li>When and where should a write become visible?</li>
+</ol>
+<p>A direct-mapped cache gives each memory block one possible location. Set-associative caches provide several candidates within a set. A fully associative structure allows placement anywhere. More freedom can reduce conflict misses, but it requires more tag comparisons and selection logic on the hit path.</p>
+<p>Writes introduce another choice. A write-through cache propagates every store to the next level, usually with a write buffer to keep the processor from waiting. A write-back cache modifies the cached copy and writes the whole block to the next level when it is evicted. Write-back reduces lower-level traffic but needs dirty state and more involved replacement handling.</p>
+<h2 id="misses-have-different-causes">Misses have different causes</h2>
+<p>The classic Three Cs model separates cache misses by cause:</p>
+<ul>
+<li><strong>Compulsory misses</strong> occur on the first access to a block.</li>
+<li><strong>Capacity misses</strong> occur because the active data does not fit in the cache.</li>
+<li><strong>Conflict misses</strong> occur because placement restrictions force blocks to compete even when total capacity would have been sufficient.</li>
+</ul>
+<p>Multiprocessors add coherence misses when another agent’s write invalidates or displaces a local copy. That fourth category depends on sharing behavior, not only on one thread’s address stream.</p>
+<p>The distinction matters because each cause suggests different remedies. Larger blocks may amortize compulsory misses through spatial locality. Larger caches target capacity misses. More associativity targets conflicts. Coherence misses require protocols and data-placement choices across cores.</p>
+<h2 id="amat-turns-the-hierarchy-into-an-equation">AMAT turns the hierarchy into an equation</h2>
+<p>Hit rate alone is not a complete performance measure. A tiny cache with a very short hit time can beat a larger cache with fewer misses, and a rare miss to a distant level can dominate many fast hits. Average Memory Access Time (AMAT) captures all three terms:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>M</mi><mi>A</mi><mi>T</mi><mo>=</mo><mi>H</mi><mi>i</mi><mi>t</mi><mtext> </mtext><mi>T</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo>+</mo><mi>M</mi><mi>i</mi><mi>s</mi><mi>s</mi><mtext> </mtext><mi>R</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo>×</mo><mi>M</mi><mi>i</mi><mi>s</mi><mi>s</mi><mtext> </mtext><mi>P</mi><mi>e</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>t</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">AMAT = Hit\ Time + Miss\ Rate \times Miss\ Penalty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">im</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ss</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ss</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">e</span><span class="mord mathnormal">na</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Numerical AMAT example showing equal average contributions from common hits and rare expensive misses" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img"><title id="title">Average memory access time example</title><desc id="description">One-cycle hits and a one-hundred-cycle miss penalty at one percent misses.</desc><style>path[stroke]:not([fill]){fill:none}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--diagram-accent, #bd6b2f)"></path></marker><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#10251d" flood-opacity=".14"></feDropShadow></filter></defs><rect x="1" y="1" width="1198" height="608" rx="26" fill="var(--diagram-bg, #fbf7ef)" stroke="var(--diagram-border, #c9c3b6)" stroke-width="2"></rect><text x="48" y="57" text-anchor="start" fill="var(--diagram-text, #20382f)" font-family="system-ui, sans-serif" font-size="29" font-weight="760" letter-spacing="0">AMAT Weights Rare Paths by Their Probability</text><text x="48" y="88" text-anchor="start" fill="var(--diagram-muted, #667067)" font-family="system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="0">A 1% miss rate can still dominate when the miss penalty is two orders of magnitude larger than a hit</text><rect x="70" y="150" width="1060" height="90" rx="20" fill="var(--diagram-panel, #f4f0e8)" stroke="var(--diagram-border, #c9c3b6)"></rect><text x="600" y="190" text-anchor="middle" fill="var(--diagram-text, #20382f)" font-family="system-ui, sans-serif" font-size="25" font-weight="840" letter-spacing="0">AMAT = 1 cycle + 0.01 x 100 cycles = 2 cycles</text><text x="600" y="220" text-anchor="middle" fill="var(--diagram-text, #20382f)" font-family="system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="0">the rare miss contributes as much average time as every L1 hit</text><rect x="90" y="330" width="900" height="70" rx="14" fill="var(--diagram-strong, #29493b)"></rect><text x="120" y="373" text-anchor="start" fill="var(--diagram-bg, #fbf7ef)" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0">99% L1 hits · 0.99 average cycles</text><rect x="90" y="450" width="900" height="70" rx="14" fill="var(--diagram-accent, #bd6b2f)"></rect><text x="120" y="493" text-anchor="start" fill="var(--diagram-bg, #fbf7ef)" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0">1% misses x 100 cycles · 1.00 average cycle</text><path fill="none" d="M1010 365H1100M1010 485H1100" stroke="var(--diagram-accent, #bd6b2f)" stroke-width="4" marker-end="url(#arrow)"></path><text x="1090" y="425" text-anchor="middle" fill="var(--diagram-accent, #bd6b2f)" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="0">equal</text></svg>
+</div>
+<p>For multiple levels, the miss penalty of one level is itself the access time of the hierarchy below it. This recursive view makes the design problem clear: an optimization that improves one term may hurt another. Larger blocks can reduce compulsory misses but increase transfer time and pollution. Higher associativity can reduce conflicts but lengthen the tag-and-select path. Another cache level can reduce the cost of going to DRAM but adds area, energy, and design complexity.</p>
+<h2 id="the-processor-memory-gap-has-two-dimensions">The processor-memory gap has two dimensions</h2>
+<p>Latency is only half the problem. A multicore processor can generate several instruction and data references every cycle. Even if each individual reference completes quickly, the hierarchy must sustain enough aggregate bandwidth to serve many cores and outstanding misses.</p>
+<p>Designers therefore pursue two related goals:</p>
+<ul>
+<li>reduce the time seen by a dependent access;</li>
+<li>increase the number of independent accesses completed per unit time.</li>
+</ul>
+<p>Small L1 caches, prediction, and early restart target latency. Banking, pipelining, nonblocking caches, and prefetching target bandwidth or overlap. The rest of this series follows those choices from physical memory cells through cache organization and virtual memory.</p>
+<h2 id="the-useful-illusion">The useful illusion</h2>
+<p>A hierarchy does not make slow memory physically fast. It makes slow accesses uncommon, overlaps some of them with useful work, and spreads traffic across structures that can operate in parallel. Its success depends on locality, but also on careful handling of misses, writes, address translation, protection, and sharing.</p>
+<p>That is the central illusion of memory-system design: a program sees one address space, while the machine continuously predicts which pieces deserve to be closest to the processor.</p>
+<h2 id="reference">Reference</h2>
+<p>John L. Hennessy and David A. Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition, Chapter 2.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/computer-architecture-chapter-2/"><span>Series overview</span><strong>Computer Architecture Chapter 2: Memory Hierarchy Design</strong></a><div class="series-neighbors"><a class="series-next" href="/posts/memory-technologies-sram-dram-hbm/"><span>Next →</span><strong>From SRAM and DRAM to HBM</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

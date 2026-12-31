@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="A practical weekly library for strength, running, mobility, recovery, and evening reset."><link rel="canonical" href="https://jonghoon.blog/routine/"><meta property="og:type" content="website"><meta property="og:title" content="Routine · Jong Hoon"><meta property="og:description" content="A practical weekly library for strength, running, mobility, recovery, and evening reset."><meta property="og:url" content="https://jonghoon.blog/routine/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Routine · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class="routine-page-shell"><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><section class="routine-page"><header class="routine-intro"><p class="eyebrow">A practical reference shelf</p><h1>Routine</h1><p class="routine-motivation">Build strength, improve posture, boost endurance, and calm your nervous system—morning and night. Use a barbell, pull-up bar, rings, foam roller, and massage ball to move better, feel better, and recover deeper.</p><p class="routine-instructions">Seven morning sessions and one evening reset. Choose a card, keep the full routine open while you move, then scroll for technique, pacing, and adjustment notes.</p></header><div class="routine-picker" role="tablist" aria-label="Routine cards"><button id="tab-routine-monday-strength-a" type="button" class="routine-choice active" role="tab" aria-selected="true" aria-controls="panel-routine-monday-strength-a" data-routine-target="routine-monday-strength-a"><img src="/assets/a/img/routine/thumbnails/monday.webp" alt="" width="800" height="800" loading="eager"><span><small>Day 1</small><strong>Monday — Full-Body Strength A</strong><em>A balanced squat, pull, push, hinge, and core session with posture work.</em></span></button><button id="tab-routine-tuesday-zone-2-run" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-tuesday-zone-2-run" data-routine-target="routine-tuesday-zone-2-run"><img src="/assets/a/img/routine/thumbnails/tuesday.webp" alt="" width="800" height="800" loading="eager"><span><small>Day 2</small><strong>Tuesday — Zone 2 Run</strong><em>An easy conversational run that builds aerobic capacity without excessive strain.</em></span></button><button id="tab-routine-wednesday-strength-b" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-wednesday-strength-b" data-routine-target="routine-wednesday-strength-b"><img src="/assets/a/img/routine/thumbnails/wednesday.webp" alt="" width="800" height="800" loading="eager"><span><small>Day 3</small><strong>Wednesday — Full-Body Strength B</strong><em>A deadlift-led strength session with overhead work, unilateral legs, and pulling.</em></span></button><button id="tab-routine-thursday-recovery-mobility" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-thursday-recovery-mobility" data-routine-target="routine-thursday-recovery-mobility"><img src="/assets/a/img/routine/thumbnails/thursday.webp" alt="" width="800" height="800" loading="eager"><span><small>Day 4</small><strong>Thursday — Recovery and Mobility</strong><em>Easy cardio and a deliberate mobility flow for active recovery.</em></span></button><button id="tab-routine-friday-strength-c" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-friday-strength-c" data-routine-target="routine-friday-strength-c"><img src="/assets/a/img/routine/thumbnails/friday.webp" alt="" width="800" height="800" loading="lazy"><span><small>Day 5</small><strong>Friday — Full-Body Strength C</strong><em>A third full-body session emphasizing rows, hinges, squats, and trunk control.</em></span></button><button id="tab-routine-saturday-run-light-speed" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-saturday-run-light-speed" data-routine-target="routine-saturday-run-light-speed"><img src="/assets/a/img/routine/thumbnails/saturday.webp" alt="" width="800" height="800" loading="lazy"><span><small>Day 6</small><strong>Saturday — Run and Light Speed</strong><em>Easy running with four controlled pickups and complete recovery between efforts.</em></span></button><button id="tab-routine-sunday-recovery-day" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-sunday-recovery-day" data-routine-target="routine-sunday-recovery-day"><img src="/assets/a/img/routine/thumbnails/sunday.webp" alt="" width="800" height="800" loading="lazy"><span><small>Day 7</small><strong>Sunday — Recovery Day</strong><em>A relaxed walk, gentle mobility, and slow breathing to support recovery.</em></span></button><button id="tab-routine-night-reset" type="button" class="routine-choice" role="tab" aria-selected="false" aria-controls="panel-routine-night-reset" data-routine-target="routine-night-reset"><img src="/assets/a/img/routine/thumbnails/night-reset.webp" alt="" width="800" height="800" loading="lazy"><span><small>Every evening</small><strong>Night Reset — Full-Body Release</strong><em>A calming sequence of rolling, mobility, posture reset, and slow breathing.</em></span></button></div><div class="routine-detail" data-routine-detail><article id="panel-routine-monday-strength-a" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-monday-strength-a" data-routine-panel="routine-monday-strength-a"><h1 id="monday--full-body-strength-a">Monday — Full-Body Strength A</h1>
+<p><img src="/assets/a/img/routine/cards/monday.webp" alt="Monday Full-Body Strength A workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Begin with one minute of marching or jogging in place, arm circles for 30 seconds in each direction, hip circles for 30 seconds each way, 10 bodyweight good mornings, and 10 air squats. The goal is warmer joints and a rehearsed hinge and squat—not fatigue.</p>
+<p>The posture block is two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch on each side, 15 glute bridges, and six dead bugs per side. Keep these repetitions controlled. They prepare shoulder elevation, rib-cage position, hip extension, and trunk stability for the loaded work.</p>
+<p>Complete three rounds of:</p>
+<ol>
+<li>Barbell squat — 8 repetitions</li>
+<li>Pull-up or ring row — 6–8 repetitions</li>
+<li>Push-up — 8–12 repetitions</li>
+<li>Romanian deadlift — 8 repetitions</li>
+<li>Plank — 30–45 seconds</li>
+</ol>
+<p>Rest 60–90 seconds as needed. Finish with an easy five-minute walk, three minutes of gentle stretching, then five minutes of quiet nasal breathing: approximately four seconds in and six seconds out.</p>
+<h2 id="squat-hinge-and-trunk-position">Squat, hinge, and trunk position</h2>
+<p>For the squat, brace before unracking, keep the bar balanced over the middle of the foot, and allow the knees and hips to bend together. Descend only as far as you can keep the whole foot planted and the trunk controlled. Drive the floor away rather than lifting the chest independently of the hips.</p>
+<p>The Romanian deadlift is a hip hinge, not a squat. Soften the knees, push the hips backward, and keep the bar close to the legs. Stop when the hamstrings limit further motion or the back position begins to change. Stand by extending the hips; do not lean backward at the top.</p>
+<p>During the plank, keep ribs and pelvis stacked. A shorter hold with steady breathing is more useful than a long hold with a sagging lower back.</p>
+<h2 id="pulling-and-pushing">Pulling and pushing</h2>
+<p>Start each pull-up by setting the shoulder blades without shrugging. Use a ring row when full pull-ups reduce the available range or cause swinging; make the row easier by standing more upright. For push-ups, keep the body in one line and let the shoulder blades move naturally around the rib cage. Elevate the hands if the last repetitions lose trunk position.</p>
+<p>Choose loads that leave roughly two or three technically sound repetitions in reserve. The session should establish the week, not exhaust it.</p></article><article id="panel-routine-tuesday-zone-2-run" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-tuesday-zone-2-run" data-routine-panel="routine-tuesday-zone-2-run" hidden><h1 id="tuesday--zone-2-run">Tuesday — Zone 2 Run</h1>
+<p><img src="/assets/a/img/routine/cards/tuesday.webp" alt="Tuesday Zone 2 Run workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Walk easily for two minutes, roll each ankle through 10 controlled circles, perform 10 leg swings per side, then jog lightly for two minutes. The warm-up should make the first running minutes feel ordinary rather than abrupt.</p>
+<p>Complete the same posture reset used on strength days: two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Run easily for 30–35 minutes. Use a conversational pace and a perceived exertion of about 4–5 out of 10. Nasal breathing can be a useful cue when comfortable, but it is not a rule; slow down or breathe through the mouth when the effort requires it. Walk slowly for eight minutes afterward, then finish with relaxed breathing—roughly four seconds in and six seconds out.</p>
+<h2 id="finding-the-intended-intensity">Finding the intended intensity</h2>
+<p>This is steady aerobic work, not a time trial. You should be able to speak a short sentence without gasping, maintain a repeatable stride, and finish feeling that more running was possible. Heart-rate zones differ across devices and individuals, so the talk test and perceived effort are often more practical than chasing a single watch number.</p>
+<p>On hills, shorten the stride and accept a slower pace. Walking a steep section can preserve the intended effort better than forcing a run. On hot days or after poor sleep, the same pace may produce a higher physiological load; let effort govern pace.</p>
+<h2 id="running-mechanics-that-remain-relaxed">Running mechanics that remain relaxed</h2>
+<p>Keep the head balanced over the torso, shoulders loose, and hands lightly closed. Let the foot land near the body rather than reaching far forward. Cadence does not need to match a universal target. Listen for quiet, repeatable contact and avoid deliberately lengthening the stride to run faster.</p>
+<p>If anxiety rises with heart rate or breathing sensations, reduce pace before symptoms escalate. Do not force long inhalations or breath holds. The final breathing block should be quiet and comfortable; return to normal breathing if you feel lightheaded or air-hungry.</p></article><article id="panel-routine-wednesday-strength-b" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-wednesday-strength-b" data-routine-panel="routine-wednesday-strength-b" hidden><h1 id="wednesday--full-body-strength-b">Wednesday — Full-Body Strength B</h1>
+<p><img src="/assets/a/img/routine/cards/wednesday.webp" alt="Wednesday Full-Body Strength B workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Warm up with one minute of marching or jogging, arm circles for 30 seconds each way, 10 unloaded hip hinges, six reverse lunges per side, and six scapular pull-ups. Then complete two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Complete three rounds of:</p>
+<ol>
+<li>Barbell deadlift — 6 repetitions</li>
+<li>Overhead press — 6–8 repetitions</li>
+<li>Pull-up or assisted pull-up — 5–8 repetitions</li>
+<li>Bulgarian split squat — 8 repetitions per side</li>
+<li>Ring row — 8–10 repetitions</li>
+<li>Side plank — 30 seconds per side</li>
+</ol>
+<p>Rest 60–90 seconds as needed, walk easily for five minutes, stretch gently for three minutes, and finish with five minutes of slow, comfortable nasal breathing.</p>
+<h2 id="deadlift-setup-and-execution">Deadlift setup and execution</h2>
+<p>Place the bar over the middle of the foot. Hinge down, take your grip, bring the shins to the bar, and create tension before the plates leave the floor. Think of pushing the floor away while the shoulders and hips rise together. Keep the bar close and finish by standing tall—not by leaning backward.</p>
+<p>Each repetition should begin from a stable setup. If the back position changes, the bar drifts away, or the pull becomes a grind, reduce the load. Six repeatable repetitions are the target.</p>
+<h2 id="pressing-pulling-and-unilateral-legs">Pressing, pulling, and unilateral legs</h2>
+<p>For the overhead press, squeeze the glutes, keep the rib cage from flaring, and move the head slightly out of the bar path before pressing. Finish with the bar balanced over the middle of the foot. Use a load that does not require leaning backward.</p>
+<p>In a Bulgarian split squat, choose a stance that lets the front foot remain planted. Descend under control and drive through the front leg; the rear leg provides balance rather than most of the force. Hold a support if balance limits the leg stimulus.</p>
+<p>Pull-ups and ring rows provide two angles of upper-back work. Keep the neck long and avoid turning the final repetitions into a shrug. During the side plank, keep the pelvis from rotating and shorten the lever by bending the lower knee when needed.</p></article><article id="panel-routine-thursday-recovery-mobility" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-thursday-recovery-mobility" data-routine-panel="routine-thursday-recovery-mobility" hidden><h1 id="thursday--recovery-and-mobility">Thursday — Recovery and Mobility</h1>
+<p><img src="/assets/a/img/routine/cards/thursday.webp" alt="Thursday Recovery and Mobility workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Warm up with a three-minute easy walk, 10 shoulder rolls, eight cat-cow repetitions, and 10 bodyweight squats. Follow with two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Walk briskly or jog very easily for 25 minutes. Keep the effort light and steady; this session should reduce stiffness without adding meaningful fatigue. Then perform:</p>
+<ol>
+<li>Thoracic rotation — 8 repetitions per side</li>
+<li>Couch stretch — 45 seconds per side</li>
+<li>Hamstring stretch — 45 seconds per side</li>
+<li>Child’s pose — 60 seconds</li>
+<li>Pec doorway stretch — 45 seconds per side</li>
+</ol>
+<p>Finish with five minutes of quiet breathing, approximately four seconds in and six seconds out, while relaxing the jaw and shoulders.</p>
+<h2 id="mobility-without-forcing-range">Mobility without forcing range</h2>
+<p>For cat-cow, move one spinal segment at a time and keep the range comfortable. During thoracic rotation, begin on hands and knees, keep the hips relatively still, and rotate through the upper back as one arm reaches toward the ceiling. The goal is controlled rotation, not the largest possible reach.</p>
+<p>In the couch stretch, lightly squeeze the glute of the kneeling leg and keep the pelvis from tipping forward. Move the torso upright only until the front of the hip and thigh stretch. Place the rear foot farther from the wall when the standard position is too intense.</p>
+<p>For the hamstring stretch, hinge from the hip with a long spine instead of rounding the back to reach the foot. Child’s pose can be widened or supported with a pillow. At the doorway, position the forearm on the frame and turn the body away gently; do not force the shoulder forward.</p>
+<p>Recovery day is successful when Friday begins with less stiffness and normal energy. If the easy cardio gradually becomes a hard workout, reduce the pace or duration.</p></article><article id="panel-routine-friday-strength-c" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-friday-strength-c" data-routine-panel="routine-friday-strength-c" hidden><h1 id="friday--full-body-strength-c">Friday — Full-Body Strength C</h1>
+<p><img src="/assets/a/img/routine/cards/friday.webp" alt="Friday Full-Body Strength C workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Warm up with one minute of marching or jogging, arm circles for 30 seconds each way, hip circles for 30 seconds each way, 10 bodyweight squats, and 10 unloaded hip hinges. Follow with the standard posture block: two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Complete three rounds of:</p>
+<ol>
+<li>Barbell squat — 6–8 repetitions</li>
+<li>Ring row — 8–10 repetitions</li>
+<li>Push-up — 10–12 repetitions</li>
+<li>Romanian deadlift — 8 repetitions</li>
+<li>Ring face pull — 10–12 repetitions</li>
+<li>Hollow hold — 30 seconds</li>
+</ol>
+<p>Rest 60–90 seconds as needed. Cool down with an easy five-minute walk and three minutes of gentle stretching, then breathe quietly for five minutes with a slightly longer exhale.</p>
+<h2 id="rows-face-pulls-and-shoulder-control">Rows, face pulls, and shoulder control</h2>
+<p>Set the rings so every row can finish with the chest moving toward the hands without the shoulders rolling forward. Keep the body straight and make the movement easier by stepping backward into a more upright angle. A ring face pull uses a lighter angle: pull the rings toward eye level while rotating the hands apart. The upper arms should not be forced behind the torso.</p>
+<p>These movements do not mechanically “correct posture.” They strengthen upper-back and shoulder-control patterns that can make an upright position easier to sustain. Range and load should remain comfortable at the shoulder.</p>
+<h2 id="managing-the-third-strength-day">Managing the third strength day</h2>
+<p>Monday and Friday share a squat and hinge pattern, so Friday’s load should reflect the week’s accumulated fatigue. Use the lower end of the repetition range or reduce the bar weight when warm-ups feel slow. Preserve two or three repetitions in reserve rather than testing a maximum.</p>
+<p>For the hollow hold, flatten the lower back gently toward the floor before extending the legs or arms. Bend the knees or keep the arms beside the body when the back begins to arch. Thirty seconds is a ceiling, not a requirement.</p></article><article id="panel-routine-saturday-run-light-speed" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-saturday-run-light-speed" data-routine-panel="routine-saturday-run-light-speed" hidden><h1 id="saturday--run-and-light-speed">Saturday — Run and Light Speed</h1>
+<p><img src="/assets/a/img/routine/cards/saturday.webp" alt="Saturday Run and Light Speed workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Walk easily for two minutes, perform 10 ankle circles and 10 leg swings per side, then jog lightly for two minutes. Complete two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 30-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Run easily for 25 minutes. Only after this aerobic base, complete four rounds of:</p>
+<ol>
+<li>Brisk pickup — 30 seconds</li>
+<li>Easy walk or jog — 90 seconds</li>
+</ol>
+<p>The pickup is controlled, not all-out. Finish with eight minutes of slow walking and a final breathing block: inhale quietly through the nose for roughly four seconds, exhale slowly for roughly six seconds, and keep the shoulders and jaw relaxed.</p>
+<h2 id="what-a-controlled-pickup-should-feel-like">What a controlled pickup should feel like</h2>
+<p>Increase speed smoothly over several strides. Run tall, let the arms move a little faster, and keep the foot landing close to the body. You should finish each 30-second segment in control, without straining, sprint mechanics, or a desperate final few seconds. The 90-second recovery should restore calm breathing before the next round.</p>
+<p>The first pickup is diagnostic. If the legs feel heavy, coordination feels poor, or heart rate and breathing feel unusually reactive, keep the entire run easy and omit the faster work. Speed is optional; consistent running is the priority.</p>
+<h2 id="adjusting-the-session">Adjusting the session</h2>
+<p>Beginners can use 15 seconds brisk and 105 seconds easy. Experienced runners can keep the prescribed timing and slightly improve pace, but should not shorten recovery merely to make the workout harder. Perform the pickups on a flat, predictable surface rather than a steep descent or crowded path.</p>
+<p>Stop if you feel chest discomfort, dizziness, a sharp musculoskeletal pain, or breathing that does not settle during recovery. If rising heart rate triggers anxiety, replace each pickup with a short brisk walk and keep breathing unforced.</p></article><article id="panel-routine-sunday-recovery-day" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-sunday-recovery-day" data-routine-panel="routine-sunday-recovery-day" hidden><h1 id="sunday--recovery-day">Sunday — Recovery Day</h1>
+<p><img src="/assets/a/img/routine/cards/sunday.webp" alt="Sunday Recovery Day workout card"></p>
+<h2 id="the-60-minute-sequence">The 60-minute sequence</h2>
+<p>Walk easily for three minutes, roll the shoulders 10 times, perform eight gentle cat-cow repetitions, and hold a comfortable deep squat for up to 30 seconds. The posture block is two 30-second dead hangs, 10 chin tucks, 10 wall angels, a 45-second hip-flexor stretch per side, 15 glute bridges, and six dead bugs per side.</p>
+<p>Take a relaxed 30-minute walk. Keep the pace easy enough that it feels restorative. Then complete a 10-minute mobility block:</p>
+<ol>
+<li>Hamstring stretch — 45 seconds per side</li>
+<li>Child’s pose — 60 seconds</li>
+<li>Thoracic rotation — 8 repetitions per side</li>
+<li>Pec stretch — 45 seconds per side</li>
+</ol>
+<p>Finish with five minutes of quiet breathing, using an easy four-second inhale and a six- to eight-second exhale only when comfortable.</p>
+<h2 id="recovery-is-a-training-input">Recovery is a training input</h2>
+<p>Sunday is not a missed workout. It creates space between the Saturday run and Monday strength session. Keep the walk genuinely relaxed, especially when the previous week included poor sleep, unusual soreness, or higher life stress.</p>
+<p>Mobility should reduce the sense of stiffness without chasing extreme range. In the hamstring stretch, hinge from the hips and keep the knee softly unlocked. During thoracic rotation, keep the hips quiet and rotate through the upper back. A pec stretch should be felt across the chest, not as pressure at the front of the shoulder.</p>
+<p>Slow breathing is optional if counting makes you tense. The useful pattern is quiet breathing with a comfortable, slightly longer exhale—not maximally deep breaths. Return to normal breathing if you feel lightheaded or air-hungry.</p>
+<p>Use the session to notice readiness: persistent localized pain, unusual exhaustion, or symptoms that worsen with easy movement are reasons to modify the coming week and seek appropriate professional guidance when needed.</p></article><article id="panel-routine-night-reset" class="routine-content prose" role="tabpanel" aria-labelledby="tab-routine-night-reset" data-routine-panel="routine-night-reset" hidden><h1 id="night-reset--full-body-release">Night Reset — Full-Body Release</h1>
+<p><img src="/assets/a/img/routine/cards/night-reset.webp" alt="Night Reset full-body release card"></p>
+<h2 id="lower-body-release">Lower-body release</h2>
+<p>Move through the lower body with moderate pressure:</p>
+<ol>
+<li>Foot roll — one minute per side. Roll a massage ball from heel through the arch toward the ball of the foot. Avoid sharp pressure on one point.</li>
+<li>Calf foam roll — one minute per side. Travel from above the ankle to below the knee. Pause briefly on a tight area and move the ankle rather than pressing harder.</li>
+<li>Glute ball release — one minute per side. Shift gently over the upper and outer glute. Do not place the ball directly under the lower back.</li>
+<li>Hip-flexor stretch — 45 seconds per side. In a half-kneeling stance, squeeze the kneeling-side glute and slightly tuck the pelvis before moving forward.</li>
+<li>Quad and hamstring roll — two minutes total. Roll the front and back of the thighs slowly; use lighter pressure near sensitive areas.</li>
+</ol>
+<p>Self-release should feel tolerable and should settle when pressure is removed. Stop if it causes sharp pain, numbness, tingling, or symptoms that travel down a limb.</p>
+<h2 id="spine-and-shoulder-reset">Spine and shoulder reset</h2>
+<p>Place the foam roller horizontally under the upper back for one minute of slow thoracic rolling. Stay above the lower back. For five to eight thoracic extensions, support the head and extend the upper back over the roller while keeping the lower ribs from flaring.</p>
+<p>Use a massage ball against a wall for the pec and upper-trap/levator areas, 45 seconds per side. Gentle wall pressure is easier to regulate than lying on the ball. For the sternocleidomastoid—the superficial band running from behind the ear toward the collarbone—use only a light pinch-and-roll with the fingers for 30–45 seconds. Do not press deeply into the front or side of the neck or anywhere a strong pulse is felt.</p>
+<p>For the suboccipital release, place one or two soft massage balls just below the base of the skull and rest for up to one minute. Pressure should remain mild. Very small nodding motions are optional.</p>
+<h2 id="posture-and-breathing">Posture and breathing</h2>
+<p>Repeat the posture reset five times: sit tall, let the chest open without flaring the ribs, gently draw the chin backward, and hold for five seconds. Do not force the neck into extension.</p>
+<p>Move into child’s pose and walk both hands slightly to one side to lengthen the opposite lat, then switch sides. Spend about one minute total.</p>
+<p>Finish lying comfortably for four to five minutes. Breathe quietly through the nose for about four seconds and let the exhale leave slowly for about six seconds. The breath does not need to be large. If timing feels uncomfortable, stop counting and return to an easy natural rhythm.</p>
+<p>The intended flow is feet, calves, glutes, hips, thighs, upper back, chest, shoulders, neck, posture, then breathing. The goal is to finish looser and calmer—not to overpower every tight sensation before bed.</p></article></div><section class="routine-common" aria-labelledby="shared-technique-heading"><p class="eyebrow">Used throughout the week</p><h2 id="shared-technique-heading">Shared movement reference</h2><div><article><h3>Dead hang</h3><p>Use a secure bar and keep the grip comfortable. Let the shoulders rise only as far as they tolerate; keep some foot support when a full hang strains the shoulders or grip.</p></article><article><h3>Chin tuck</h3><p>Keep the eyes level and glide the head straight backward, as if making a small double chin. Do not look down or force the neck against a wall.</p></article><article><h3>Wall angel</h3><p>Keep the ribs quiet and slide the arms only through a range that does not pinch the shoulder. The hands do not need to touch the wall.</p></article><article><h3>Hip-flexor stretch</h3><p>In a half-kneeling stance, lightly squeeze the glute on the kneeling side and tuck the pelvis before shifting forward. Avoid arching the lower back.</p></article><article><h3>Glute bridge</h3><p>Press through the whole foot, keep the lower ribs from flaring, and lift until the hips are extended. Stop before the movement transfers into the lower back.</p></article><article><h3>Dead bug</h3><p>Exhale gently, keep the ribs and pelvis stacked, then lower the opposite arm and leg only as far as the trunk remains still.</p></article><article><h3>Warm-up movements</h3><p>Circles and swings should gradually explore range rather than snap into it. Walk or jog easily enough that breathing remains settled before the main block.</p></article><article><h3>Slow breathing</h3><p>Use quiet, unforced breaths. Four seconds in and six seconds out is a starting rhythm, not a target to endure. Return to normal breathing if you feel lightheaded or air-hungry.</p></article></div></section><aside class="routine-safety"><strong>Use the cards as adjustable defaults.</strong>Reduce load, range, repetitions, or duration when form changes. Stop for sharp pain, numbness, unusual shortness of breath, chest discomfort, or dizziness. This library is not a diagnosis or a substitute for individual medical guidance.</aside></section><script type="module">var e=[...document.querySelectorAll(`[data-routine-target]`)],t=[...document.querySelectorAll(`[data-routine-panel]`)],n=document.querySelector(`[data-routine-detail]`);function r(r,{scroll:i=!1}={}){let a=e.find(e=>e.dataset.routineTarget===r),o=t.find(e=>e.dataset.routinePanel===r);if(!(a instanceof HTMLButtonElement)||!(o instanceof HTMLElement))return;for(let t of e){let e=t===a;t.classList.toggle(`active`,e),t.setAttribute(`aria-selected`,String(e))}for(let e of t)e.hidden=e!==o;let s=new URL(window.location.href);s.searchParams.set(`card`,r),window.history.replaceState({routine:r},``,s),i&&n instanceof HTMLElement&&n.scrollIntoView({behavior:`smooth`,block:`start`})}for(let t of e)t.addEventListener(`click`,()=>{r(t.dataset.routineTarget,{scroll:!0})}),t.addEventListener(`keydown`,n=>{if(![`ArrowLeft`,`ArrowRight`,`ArrowUp`,`ArrowDown`].includes(n.key))return;n.preventDefault();let i=[`ArrowRight`,`ArrowDown`].includes(n.key)?1:-1,a=e[(e.indexOf(t)+i+e.length)%e.length];a instanceof HTMLButtonElement&&(r(a.dataset.routineTarget),a.focus())});var i=new URL(window.location.href).searchParams.get(`card`);i&&r(i);</script></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read,existsSync,readdirSync} from 'node:fs';
+import edits from './editions.json' with {type:'json'};
+const all=readdirSync('baseline',{recursive:true});
+const file=p=>read(p,'utf8');
+let posts=0,figures=0,diagrams=0;
+const missing=new Set();
+for(const path of all){
+ assert(existsSync('dist/'+path),path);
+ if(!path.endsWith('.html'))continue;
+ const s=file('dist/'+path),orig=file('baseline/'+path);
+ for(const [,asset] of s.matchAll(/(?:src|href)="(\/(?!\/)[^"?#]*)/g)){
+  if(!existsSync('dist'+asset+(asset.endsWith('/')?'index.html':'')))missing.add(asset);
+ }
+ if(!path.startsWith('posts/'))continue;
+ posts++;
+ assert(s.includes('Notebook Tree')&&s.includes('class="note-actions"'),path);
+ const id=path.split('/')[1];
+ const before=orig.match(/<svg class="themed-diagram-svg".*?<\/svg>/gs)||[];
+ for(const svg of before)assert(s.includes(svg),'Altered diagram '+path);
+ diagrams+=before.length;
+ if(edits[id])assert(s.includes('class="worked"'),path);
+ if(edits[id]?.motion){assert(s.includes('data-motion="'+edits[id].motion+'"'));figures++}
+ assert(s.indexOf('class="note-actions"')>s.indexOf('</header>',s.indexOf('<article')));
+ assert.equal(s.match(/<button[^>]*data-like-button/g)?.length,1);
+}
+assert.equal(posts,68);
+assert.equal(Object.keys(edits).length,62);
+assert.equal(figures,12);
+assert.equal(missing.size,0,[...missing].join(', '));
+console.log({posts,figures,diagrams});

@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How performance, reliability, locality, and Amdahl's Law guide architecture decisions."><link rel="canonical" href="https://jonghoon.blog/posts/quantitative-computer-design/"><meta property="og:type" content="website"><meta property="og:title" content="Quantitative Computer Design · Jong Hoon"><meta property="og:description" content="How performance, reliability, locality, and Amdahl's Law guide architecture decisions."><meta property="og:url" content="https://jonghoon.blog/posts/quantitative-computer-design/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Quantitative Computer Design · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>July 24, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#begin-with-the-service-being-delivered">Begin with the service being delivered</a></li><li><a href="#cpi-and-ipc">CPI and IPC</a></li><li><a href="#benchmarks-are-models-of-use">Benchmarks are models of use</a></li><li><a href="#focus-on-the-common-case">Focus on the common case</a></li><li><a href="#locality">Locality</a></li><li><a href="#amdahls-law">Amdahl’s Law</a></li><li><a href="#dependability-is-quantitative-too">Dependability is quantitative too</a></li><li><a href="#compare-complete-alternatives">Compare complete alternatives</a></li><li><a href="#reference">Reference</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li></ul></section><section><h2>Links</h2><ul><li><a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a></li><li><a href="/posts/isa-microarchitecture-and-hardware/">ISA, Microarchitecture, and Hardware</a></li><li><a href="/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/">Why Computer Architecture Changed</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/isa-microarchitecture-and-hardware/">ISA, Microarchitecture, and Hardware</a></li><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li><li><a href="/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/">Why Computer Architecture Changed</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-ch1-quantitative-design"><figure class="article-cover"><img src="/assets/a/img/covers/quantitative-computer-design.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Computer Architecture Chapter 1 · Part 4</p><h1>Quantitative Computer Design</h1><p class="dek">How performance, reliability, locality, and Amdahl&#39;s Law guide architecture decisions.</p><ul class="tag-list"><li>computer-architecture</li><li>performance</li><li>amdahls-law</li><li>benchmarking</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="quantitative-computer-design" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="quantitative-computer-design">Quantitative Computer Design</h1>
+<p>Architecture is full of appealing ideas. Larger caches should reduce misses. More cores should increase throughput. A specialized engine should save energy. None of those statements is a decision until it is connected to a workload, a baseline, and a measurement.</p>
+<p>Quantitative design turns architectural intuition into comparisons that can be tested.</p>
+<h2 id="begin-with-the-service-being-delivered">Begin with the service being delivered</h2>
+<p>Performance has several meanings:</p>
+<ul>
+<li>latency is the time required to complete one task;</li>
+<li>throughput is the number of tasks completed in an interval;</li>
+<li>response time includes the delays visible to a user or service;</li>
+<li>tail latency describes unusually slow requests that may determine service quality.</li>
+</ul>
+<p>Improving one metric may harm another. Batching can increase throughput while making an individual request wait longer. A mobile processor may deliver impressive peak performance but quickly reduce frequency to remain within its thermal limit.</p>
+<p>The right metric follows from the class of computer and its goal. <a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a> provides that context.</p>
+<h2 id="cpi-and-ipc">CPI and IPC</h2>
+<p>For a processor, two common summaries are cycles per instruction and instructions per cycle.</p>
+<p>Execution time can be decomposed conceptually as:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Execution time</mtext><mo>=</mo><mtext>Instruction count</mtext><mo>×</mo><mtext>CPI</mtext><mo>×</mo><mtext>Clock cycle time</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\text{Execution time}
+= \text{Instruction count}
+\times \text{CPI}
+\times \text{Clock cycle time}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">Execution time</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">Instruction count</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">CPI</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Clock cycle time</span></span><span class="mord">.</span></span></span></span></span>
+<p>The decomposition is a product, not a pipeline:</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Quantitative design flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img"><title id="title">Quantitative design flow</title><desc id="desc">A design comparison starts with a workload and baseline, measures an objective under constraints, then informs the next choice.</desc><rect width="1100" height="470" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="550" y="65" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Turn an idea into a design decision</text><g font-family="sans-serif" font-size="23" fill="var(--diagram-fg, #1c332d)"><rect x="70" y="180" width="190" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="165" y="217" text-anchor="middle">Workload</text><text x="165" y="247" text-anchor="middle">+ input</text><rect x="330" y="180" width="190" height="90" rx="16" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="425" y="217" text-anchor="middle">Baseline</text><text x="425" y="247" text-anchor="middle">comparison</text><rect x="590" y="180" width="190" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="685" y="217" text-anchor="middle">Measure</text><text x="685" y="247" text-anchor="middle">objective</text><rect x="850" y="180" width="190" height="90" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="945" y="217" text-anchor="middle">Choose</text><text x="945" y="247" text-anchor="middle">under limits</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M260 225h70M520 225h70M780 225h70"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m330 225-16-10v20z"></path><path d="m590 225-16-10v20z"></path><path d="m850 225-16-10v20z"></path></g><text x="550" y="360" text-anchor="middle" font-family="sans-serif" font-size="21" fill="var(--diagram-fg, #1c332d)">latency | throughput | energy | dependability</text></svg>
+</div>
+<p>IPC is the reciprocal of CPI only when they are measured over the same interval and under compatible assumptions. Neither number is meaningful in isolation. A processor can execute more instructions because its ISA or compiler expresses the same work differently. A high clock frequency can be offset by more cycles per instruction.</p>
+<p>For this reason, elapsed time on a representative workload remains the most direct performance measure.</p>
+<h2 id="benchmarks-are-models-of-use">Benchmarks are models of use</h2>
+<p>A benchmark is not reality; it is a deliberately selected model of reality.</p>
+<p>Common forms include:</p>
+<ul>
+<li>kernels that isolate an important computational pattern;</li>
+<li>small programs chosen for convenience;</li>
+<li>synthetic programs constructed to stress a behavior;</li>
+<li>benchmark suites that cover a range of applications.</li>
+</ul>
+<p>Benchmarks become misleading when they are easy to optimize but poorly matched to actual use. A suite is more credible when its workloads, inputs, compilation, system configuration, and reporting rules are explicit.</p>
+<p>The same discipline applies to accelerator evaluation. A speedup measured against a weak baseline, without data-transfer cost, or on a narrow kernel may not predict application-level benefit.</p>
+<h2 id="focus-on-the-common-case">Focus on the common case</h2>
+<p>Resources should usually be spent where a system spends its time. This principle sounds obvious, but it requires measurement. An optimization to a rare event can be dramatic and still have little effect on total execution time.</p>
+<p>A common case can also change. A cache sized for yesterday’s working set may be ineffective for a new workload. A specialized instruction may be valuable only while software uses the operation frequently enough to justify its area and verification cost.</p>
+<h2 id="locality">Locality</h2>
+<p>Programs tend to reuse recently accessed data and instructions, and they often access nearby locations. Temporal and spatial locality make memory hierarchies effective.</p>
+<p>Caches work because a small, fast storage structure can hold the active portion of a much larger memory. Prefetchers and translation structures also exploit patterns in access behavior. When a workload lacks the assumed locality, these mechanisms can consume energy and bandwidth without providing the expected benefit.</p>
+<h2 id="amdahls-law">Amdahl’s Law</h2>
+<p>If a fraction <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> of execution time is improved by a factor <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span>, the total speedup is:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>Speedup</mtext><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy="false">)</mo><mo>+</mo><mi>F</mi><mi mathvariant="normal">/</mi><mi>S</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\text{Speedup}_{total}
+= \frac{1}{(1-F) + F/S}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mord"><span class="mord text"><span class="mord">Speedup</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.242em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span>
+<p>The formula expresses a hard limit: the unaffected portion remains. Even an infinitely fast optimization of one component cannot remove time spent elsewhere.</p>
+<p>For parallel processors, the serial fraction limits the value of adding cores. For accelerators, host computation and data movement can dominate after the accelerated kernel becomes fast. For storage, optimizing device latency may expose software overheads that were previously hidden.</p>
+<p>Amdahl’s Law is therefore not pessimism. It is a prompt to measure the whole system and look for the next bottleneck.</p>
+<h2 id="dependability-is-quantitative-too">Dependability is quantitative too</h2>
+<p>A system must deliver correct service, not merely complete work quickly.</p>
+<p>Two useful quantities are:</p>
+<ul>
+<li>mean time to failure, describing how long a module operates before failing;</li>
+<li>mean time to repair or restore, describing how long service takes to recover.</li>
+</ul>
+<p>Availability can be summarized as:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Availability</mtext><mo>=</mo><mfrac><mtext>MTTF</mtext><mrow><mtext>MTTF</mtext><mo>+</mo><mtext>MTTR</mtext></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\text{Availability}
+= \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Availability</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTTF</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">MTTR</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MTTF</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span>
+<p>At warehouse scale, component failures are routine rather than exceptional. Replication, error detection, failover, and repair procedures become architectural mechanisms. At smaller scales, reliability may instead be dominated by cost, environment, or safety requirements.</p>
+<h2 id="compare-complete-alternatives">Compare complete alternatives</h2>
+<p>A sound architecture comparison states:</p>
+<ol>
+<li>the workload and input;</li>
+<li>the baseline;</li>
+<li>the measured objective;</li>
+<li>the constraints;</li>
+<li>the parts of the system included in the measurement.</li>
+</ol>
+<p>This discipline connects the software-visible choices in <a href="/posts/isa-microarchitecture-and-hardware/">ISA Microarchitecture and Hardware</a> to real implementations. It also explains why the shift described in <a href="/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/">Why Computer Architecture Changed</a> produced heterogeneous systems rather than one universally superior processor.</p>
+<h2 id="reference">Reference</h2>
+<p>John L. Hennessy and David A. Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition, Chapter 1.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/computer-architecture-chapter-1/"><span>Series overview</span><strong>Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</strong></a><div class="series-neighbors"><a class="series-previous" href="/posts/isa-microarchitecture-and-hardware/"><span>← Previous</span><strong>ISA, Microarchitecture, and Hardware</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

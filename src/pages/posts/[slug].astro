@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ShareButton from "../../components/ShareButton.astro";
 import LikeButton from "../../components/LikeButton.astro";
-import graph from "../../../generated/graph.json";
+import graph from "../../../.publication/graph.json";
 import { relatedDocuments } from "../../scripts/graph-filter.js";
 import { seriesNavigation } from "../../scripts/content-order.js";
 
@@ -43,11 +44,11 @@ const relationGroups = [
 
 <BaseLayout title={entry.data.title} description={entry.data.summary}>
   <div class="article-shell">
-    <aside class="article-rail" aria-label="Article details">
+    <aside class="article-rail" aria-label="Article details" tabindex="0">
       <a href="/graph/" class="back-link">← Open in graph</a>
       <p class="eyebrow">Published</p>
       <p>{published}</p>
-      <p class="eyebrow">Reading map</p>
+      <p class="eyebrow">Table of Contents</p>
       <ol>
         {headings.filter((heading) => heading.depth === 2).map((heading) => (
           <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
@@ -93,9 +94,12 @@ const relationGroups = [
         <ul class="tag-list">
           {entry.data.tags.map((tag) => <li>{tag}</li>)}
         </ul>
-        <LikeButton slug={entry.data.slug} />
       </header>
       <Content />
+      <div class="note-actions">
+        <LikeButton slug={entry.data.slug} />
+        <ShareButton title={entry.data.title} />
+      </div>
       {series && (
         <nav class="series-navigation" aria-label="Series reading order">
           <a
@@ -130,3 +134,21 @@ const relationGroups = [
     </article>
   </div>
 </BaseLayout>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".article-rail");
+  const shell = rail?.parentElement;
+  if (rail && shell) {
+    // Before the rail sticks, the site header still occupies part of the viewport.
+    let previousTop = -1;
+    const fitRail = () => {
+      const top = Math.max(0, shell.getBoundingClientRect().top);
+      if (top === previousTop) return;
+      previousTop = top;
+      rail.style.setProperty("--shell-top", top + "px");
+    };
+    fitRail();
+    window.addEventListener("scroll", fitRail, { passive: true });
+    window.addEventListener("resize", fitRail);
+  }
+</script>

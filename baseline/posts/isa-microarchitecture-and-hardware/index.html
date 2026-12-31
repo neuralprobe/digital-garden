@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="A practical separation of the software-visible ISA from organization and physical design."><link rel="canonical" href="https://jonghoon.blog/posts/isa-microarchitecture-and-hardware/"><meta property="og:type" content="website"><meta property="og:title" content="ISA, Microarchitecture, and Hardware · Jong Hoon"><meta property="og:description" content="A practical separation of the software-visible ISA from organization and physical design."><meta property="og:url" content="https://jonghoon.blog/posts/isa-microarchitecture-and-hardware/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>ISA, Microarchitecture, and Hardware · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>July 24, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#the-instruction-set-as-a-contract">The instruction set as a contract</a></li><li><a href="#microarchitecture-how-the-contract-is-delivered">Microarchitecture: how the contract is delivered</a></li><li><a href="#hardware-the-physical-realization">Hardware: the physical realization</a></li><li><a href="#why-the-distinction-matters">Why the distinction matters</a></li><li><a href="#reference">Reference</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li></ul></section><section><h2>Links</h2><ul><li><a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a></li><li><a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a></li><li><a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a></li><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li><li><a href="/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/">Why Computer Architecture Changed</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-ch1-isa-microarchitecture-hardware"><figure class="article-cover"><img src="/assets/a/img/covers/isa-microarchitecture-and-hardware.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Computer Architecture Chapter 1 · Part 3</p><h1>ISA, Microarchitecture, and Hardware</h1><p class="dek">A practical separation of the software-visible ISA from organization and physical design.</p><ul class="tag-list"><li>computer-architecture</li><li>isa</li><li>microarchitecture</li><li>risc-v</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="isa-microarchitecture-and-hardware" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="isa-microarchitecture-and-hardware">ISA, Microarchitecture, and Hardware</h1>
+<p>The term <em>computer architecture</em> is often used as if it meant <em>instruction set</em>. An instruction set architecture is important, but it is only the software-visible portion of a larger design.</p>
+<p>A useful separation is:</p>
+<ol>
+<li>the instruction set architecture defines the contract;</li>
+<li>the microarchitecture organizes the machinery that fulfills the contract;</li>
+<li>the hardware implementation realizes that organization in circuits and physical structures.</li>
+</ol>
+<p>The boundaries are easier to see as a stack:</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="ISA, microarchitecture, and hardware layers" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img"><title id="title">ISA, microarchitecture, and hardware</title><desc id="desc">Software sees the ISA contract; microarchitecture organizes the implementation; circuits and physical design realize it.</desc><rect width="1000" height="560" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="500" y="60" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">One contract, many implementations</text><g font-family="sans-serif" font-size="25" fill="var(--diagram-fg, #1c332d)"><rect x="180" y="105" width="640" height="70" rx="14" fill="var(--diagram-green, #dcefe5)"></rect><text x="500" y="149" text-anchor="middle">Applications, compilers, operating systems</text><rect x="250" y="220" width="500" height="78" rx="14" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="500" y="269" text-anchor="middle">ISA: software-visible contract</text><rect x="300" y="343" width="400" height="78" rx="14" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="500" y="392" text-anchor="middle">Microarchitecture</text><rect x="350" y="466" width="300" height="55" rx="14" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="500" y="501" text-anchor="middle">Circuits + physical design</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5"><path d="M500 175v45M500 298v45M500 421v45"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m500 220-10-16h20z"></path><path d="m500 343-10-16h20z"></path><path d="m500 466-10-16h20z"></path></g></svg>
+</div>
+<p>Several processors can execute the same binaries while differing dramatically in performance, energy, area, and cost because they make different choices below the ISA boundary.</p>
+<h2 id="the-instruction-set-as-a-contract">The instruction set as a contract</h2>
+<p>The ISA specifies what software can rely on. It includes instructions, registers, data types, memory behavior, control flow, privilege rules, and the encoding of operations.</p>
+<p>Compilers target this contract. Operating systems use it to manage processes, memory, interrupts, and devices. Applications usually encounter it indirectly through compiled code and system libraries.</p>
+<p>Important ISA choices include the following.</p>
+<h3 id="register-and-memory-organization">Register and memory organization</h3>
+<p>Most modern instruction sets use general-purpose registers. A load-store ISA, such as RISC-V or AArch64, performs arithmetic on registers and uses explicit load and store instructions for memory. A register-memory ISA may allow some arithmetic operations to read an operand directly from memory.</p>
+<p>This choice shapes instruction decoding, compiler strategy, and the work required to execute an operation, but it does not dictate the complete internal processor.</p>
+<h3 id="addressing">Addressing</h3>
+<p>Memory is commonly byte-addressed. The ISA defines how an instruction computes an address and whether data must be aligned. Addressing modes may combine registers, immediate values, and displacements.</p>
+<p>Rich addressing modes can express more work in one instruction. Simpler modes can make instructions more regular. Whether one is faster depends on the implementation and workload, not merely the number of assembly instructions.</p>
+<h3 id="types-and-operations">Types and operations</h3>
+<p>An ISA identifies operand sizes and supported operations: integer arithmetic, logic, data transfer, control flow, floating point, vectors, and sometimes domain-specific extensions.</p>
+<p>The presence of an operation does not reveal its latency or throughput. One processor may implement it with dedicated hardware; another may decompose it into simpler internal operations.</p>
+<h3 id="control-flow-and-encoding">Control flow and encoding</h3>
+<p>Branches, jumps, calls, and returns determine how software changes the sequence of execution. Instruction encodings determine how operations and operands are represented as bits.</p>
+<p>Fixed-length encodings simplify some forms of fetching and decoding. Variable-length encodings can improve code density. Both involve tradeoffs that extend into caches, front-end bandwidth, and energy.</p>
+<h2 id="microarchitecture-how-the-contract-is-delivered">Microarchitecture: how the contract is delivered</h2>
+<p>Microarchitecture is the organization beneath the ISA. It includes:</p>
+<ul>
+<li>pipeline stages;</li>
+<li>execution units;</li>
+<li>instruction scheduling;</li>
+<li>branch prediction;</li>
+<li>register renaming;</li>
+<li>cache hierarchy;</li>
+<li>translation lookaside buffers;</li>
+<li>prefetchers;</li>
+<li>on-chip interconnects.</li>
+</ul>
+<p>Two processors implementing the same ISA may use in-order or out-of-order execution, shallow or deep pipelines, small or large caches, and very different branch predictors. Software compatibility does not imply equivalent behavior.</p>
+<p>This is where the forms of parallelism discussed in <a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a> become concrete mechanisms.</p>
+<h2 id="hardware-the-physical-realization">Hardware: the physical realization</h2>
+<p>The same microarchitectural idea can be implemented differently depending on fabrication technology, circuit design, frequency target, voltage, floorplan, and packaging.</p>
+<p>Wire delay, SRAM density, transistor variation, thermal limits, and clock distribution can change which organization is practical. A design that looks attractive in an abstract simulator may become too costly or power-hungry when realized physically.</p>
+<p>Architecture therefore connects goals to both organization and implementation. It asks not only whether a feature is possible, but whether it meets a measurable objective within constraints.</p>
+<h2 id="why-the-distinction-matters">Why the distinction matters</h2>
+<p>Suppose two processors run the same RISC-V program. One is a small in-order core in a sensor. The other is a wide out-of-order core in a server. Their software-visible instructions may be nearly identical, yet their intended workloads, power budgets, memory systems, and performance differ by orders of magnitude.</p>
+<p>Calling the ISA the entire architecture hides the decisions that create those differences. At the same time, ignoring the ISA hides the long-lived compatibility boundary that allows software and hardware to evolve independently.</p>
+<p>The final article, <a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a>, provides the vocabulary for evaluating these decisions without relying on labels such as “advanced” or “fast.”</p>
+<h2 id="reference">Reference</h2>
+<p>John L. Hennessy and David A. Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition, Chapter 1.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/computer-architecture-chapter-1/"><span>Series overview</span><strong>Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</strong></a><div class="series-neighbors"><a class="series-previous" href="/posts/classes-of-computers-and-parallelism/"><span>← Previous</span><strong>Classes of Computers and Their Parallelism</strong></a><a class="series-next" href="/posts/quantitative-computer-design/"><span>Next →</span><strong>Quantitative Computer Design</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

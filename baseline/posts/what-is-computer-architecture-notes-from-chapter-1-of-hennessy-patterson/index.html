@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How scaling limits moved processor design toward parallelism and specialized hardware."><link rel="canonical" href="https://jonghoon.blog/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/"><meta property="og:type" content="website"><meta property="og:title" content="Why Computer Architecture Changed · Jong Hoon"><meta property="og:description" content="How scaling limits moved processor design toward parallelism and specialized hardware."><meta property="og:url" content="https://jonghoon.blog/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Why Computer Architecture Changed · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><div class="article-shell"><aside class="article-rail" aria-label="Article details"><a href="/graph/" class="back-link">← Open in graph</a><p class="eyebrow">Published</p><p>July 24, 2026</p><p class="eyebrow">Reading map</p><ol><li><a href="#the-first-architectural-bargain">The first architectural bargain</a></li><li><a href="#why-frequency-stopped-being-the-easy-answer">Why frequency stopped being the easy answer</a></li><li><a href="#parallelism-is-necessary-but-not-magical">Parallelism is necessary, but not magical</a></li><li><a href="#specialization-as-the-next-bargain">Specialization as the next bargain</a></li><li><a href="#a-changed-definition-of-progress">A changed definition of progress</a></li><li><a href="#reference">Reference</a></li></ol><div class="article-relations" aria-label="Related documents"><section><h2>Parent</h2><ul><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li></ul></section><section><h2>Links</h2><ul><li><a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a></li><li><a href="/posts/isa-microarchitecture-and-hardware/">ISA, Microarchitecture, and Hardware</a></li><li><a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a></li></ul></section><section><h2>Backlinks</h2><ul><li><a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a></li><li><a href="/posts/computer-architecture-chapter-1/">Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</a></li></ul></section></div></aside><article class="prose" data-article data-document-id="ca-ch1-why-architecture-changed"><figure class="article-cover"><img src="/assets/a/img/covers/why-computer-architecture-changed.webp" alt="" width="1536" height="512" decoding="async" fetchpriority="high"></figure><header class="article-header"><p class="eyebrow">Computer Architecture Chapter 1 · Part 1</p><h1>Why Computer Architecture Changed</h1><p class="dek">How scaling limits moved processor design toward parallelism and specialized hardware.</p><ul class="tag-list"><li>computer-architecture</li><li>specialization</li><li>parallelism</li><li>scaling</li></ul><div class="article-like"><button type="button" class="like-button" data-like-button data-slug="what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson" aria-pressed="false"><span class="like-heart" aria-hidden="true">♡</span><span data-like-label>Like</span><span class="like-count" data-like-count aria-label="Like count">—</span></button><span class="like-status" data-like-status role="status" aria-live="polite"></span></div><script type="module">var e=`jonghoon-blog:like-voter`;function t(e){try{return localStorage.getItem(e)}catch{return null}}function n(e,t){try{localStorage.setItem(e,t)}catch{}}function r(){let r=t(e);if(r)return r;let i=globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;return n(e,i),i}function i(e,t,n){let r=e.querySelector(`[data-like-label]`),i=e.querySelector(`.like-heart`),a=e.querySelector(`[data-like-count]`);e.setAttribute(`aria-pressed`,String(n)),r&&(r.textContent=n?`Liked`:`Like`),i&&(i.textContent=n?`♥`:`♡`),a&&(a.textContent=new Intl.NumberFormat(`en`).format(t),a.setAttribute(`aria-label`,`${t} ${t===1?`like`:`likes`}`))}for(let e of document.querySelectorAll(`[data-like-button]`)){let a=e.dataset.slug,o=e.parentElement?.querySelector(`[data-like-status]`),s=`jonghoon-blog:liked:${a}`,c=t(s)===`true`,l=0;i(e,l,c),fetch(`/api/likes/${encodeURIComponent(a)}`,{headers:{Accept:`application/json`}}).then(async t=>{if(!t.ok)throw Error(`HTTP ${t.status}`);let n=await t.json();l=Number(n.count??0),i(e,l,c)}).catch(()=>{o&&(o.textContent=`Likes are temporarily unavailable.`)}),e.addEventListener(`click`,async()=>{e.disabled=!0,o&&(o.textContent=`Saving…`);let t=!c;try{let u=await fetch(`/api/likes/${encodeURIComponent(a)}`,{method:`POST`,headers:{Accept:`application/json`,"Content-Type":`application/json`},body:JSON.stringify({voterId:r(),liked:t})});if(!u.ok)throw Error(`HTTP ${u.status}`);let d=await u.json();c=!!d.liked,l=Number(d.count??l),n(s,String(c)),i(e,l,c),o&&(o.textContent=``)}catch{o&&(o.textContent=`Like could not be saved. Try again later.`)}finally{e.disabled=!1}})}</script></header><h1 id="why-computer-architecture-changed">Why Computer Architecture Changed</h1>
+<p>For a long time, computer users received faster machines without changing how they wrote software. Semiconductor improvements increased transistor counts, designers raised clock frequencies, and increasingly sophisticated processors extracted more work from an ordinary instruction stream. The software interface remained familiar while the hardware underneath became faster.</p>
+<p>That arrangement was extraordinarily productive, but it was not permanent.</p>
+<h2 id="the-first-architectural-bargain">The first architectural bargain</h2>
+<p>The rise of standardized operating systems and high-level languages reduced the importance of programming directly in assembly. This gave architects freedom to change the internal organization of a processor while preserving the contract seen by compilers and applications.</p>
+<p>Reduced instruction set computing sharpened that bargain. A regular instruction set, a large register file, and operations suited to pipelining made it easier for hardware and compilers to cooperate. Caches exploited locality, while pipelining and speculation found instruction-level parallelism without asking every application programmer to manage it.</p>
+<p>The result was a virtuous cycle:</p>
+<ul>
+<li>better fabrication delivered more transistors;</li>
+<li>architects invested those transistors in caches and execution machinery;</li>
+<li>software reused a stable instruction set;</li>
+<li>users observed better performance from the same programs.</li>
+</ul>
+<p>The old bargain and its replacement can be summarized as two paths:</p>
+<div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="The shift from frequency to parallelism" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img"><title id="title">The shift from frequency to parallelism</title><desc id="desc">Power limits redirect transistor scaling from higher clock frequency toward multicore, vectors, GPUs, and accelerators.</desc><rect width="1200" height="520" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="600" y="65" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">When frequency stopped being the easy answer</text><g font-family="sans-serif" font-size="23" fill="var(--diagram-fg, #1c332d)"><rect x="80" y="160" width="250" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="205" y="195" text-anchor="middle">Transistor scaling</text><text x="205" y="228" text-anchor="middle">more devices</text><rect x="470" y="160" width="250" height="90" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="595" y="195" text-anchor="middle">Power limits</text><text x="595" y="228" text-anchor="middle">heat + voltage</text><rect x="860" y="160" width="250" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="985" y="195" text-anchor="middle">Parallel hardware</text><text x="985" y="228" text-anchor="middle">more work at once</text><text x="985" y="340" text-anchor="middle">multicore | vectors | GPUs | accelerators</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M330 205h130M720 205h130M985 250v55"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m460 205-16-10v20z"></path><path d="m850 205-16-10v20z"></path><path d="m985 305-10-16h20z"></path></g></svg>
+</div>
+<h2 id="why-frequency-stopped-being-the-easy-answer">Why frequency stopped being the easy answer</h2>
+<p>Dennard scaling described an era in which shrinking transistors allowed voltage and current to scale in a way that kept power density manageable. Once voltage scaling slowed, raising frequency and activating ever more transistors became constrained by power and heat.</p>
+<p>Moore’s Law could still provide more transistors, but those transistors could no longer all be used in the same way at the same time. This is the intuition behind <em>dark silicon</em>: a chip may contain abundant hardware yet be unable to power every block simultaneously within its thermal budget.</p>
+<p>Designers therefore shifted from one increasingly aggressive core toward multiple forms of parallel execution:</p>
+<ul>
+<li>multicore processors expose thread-level parallelism;</li>
+<li>vector units and GPUs exploit data-level parallelism;</li>
+<li>warehouse-scale systems exploit request-level parallelism;</li>
+<li>domain-specific accelerators trade generality for efficiency.</li>
+</ul>
+<p><a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a> explains why different systems favor different forms of parallelism.</p>
+<h2 id="parallelism-is-necessary-but-not-magical">Parallelism is necessary, but not magical</h2>
+<p>Adding cores does not make every program proportionally faster. A program usually contains work that cannot be parallelized, and that serial portion eventually limits the benefit of additional processors. This is the practical lesson of Amdahl’s Law.</p>
+<p>Parallel hardware also moves responsibility upward. Compilers, runtimes, frameworks, and sometimes programmers must identify work that can happen concurrently and manage communication between tasks. The old expectation that hardware alone would discover all useful parallelism no longer scales across every workload.</p>
+<h2 id="specialization-as-the-next-bargain">Specialization as the next bargain</h2>
+<p>When a workload is important and regular enough, specialized hardware can spend silicon and energy only on the operations and data movement that matter. GPUs, video codecs, cryptographic engines, neural-network accelerators, and storage processors are all examples of this strategy.</p>
+<p>Specialization is not free. It introduces new programming models, additional data transfers, and the risk that hardware outlives the workload for which it was designed. The architectural question is therefore quantitative: does the gain in performance or efficiency justify the loss of flexibility and the cost of integration?</p>
+<p>That question leads naturally to <a href="/posts/quantitative-computer-design/">Quantitative Computer Design</a>, where performance, energy, dependability, and common-case behavior become tools for making choices rather than slogans.</p>
+<h2 id="a-changed-definition-of-progress">A changed definition of progress</h2>
+<p>Progress in computer architecture is no longer captured by clock frequency alone. Modern systems improve by combining general-purpose cores, memory hierarchies, parallel processors, accelerators, software frameworks, and large-scale services.</p>
+<p>Understanding that system requires more than studying an instruction set. <a href="/posts/isa-microarchitecture-and-hardware/">ISA Microarchitecture and Hardware</a> separates the visible contract from the organization and physical implementation that determine how well the contract is delivered.</p>
+<h2 id="reference">Reference</h2>
+<p>John L. Hennessy and David A. Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition, Chapter 1.</p><nav class="series-navigation" aria-label="Series reading order"><a class="series-overview" href="/posts/computer-architecture-chapter-1/"><span>Series overview</span><strong>Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</strong></a><div class="series-neighbors"><a class="series-next" href="/posts/classes-of-computers-and-parallelism/"><span>Next →</span><strong>Classes of Computers and Their Parallelism</strong></a></div></nav></article></div></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>

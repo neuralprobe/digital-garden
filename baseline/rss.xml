@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Jong Hoon&apos;s Blog</title>
+    <link>https://jonghoon.blog/</link>
+    <description>Notes on computer architecture, AI systems, and connected thinking.</description>
+    <language>en-us</language>
+    <item>
+        <title>Historical Perspectives and References</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-m-history/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-m-history/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:48:00 GMT</pubDate>
+        <description>A connected history of quantitative design, memory, ISAs, ILP, vectors, multiprocessors, and WSCs.</description>
+      </item>
+<item>
+        <title>Advanced Concepts on Address Translation</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-l-address-translation/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-l-address-translation/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:47:00 GMT</pubDate>
+        <description>A reference for multi-level TLBs, page sizes, page walks, MMU caches, and translation prefetching.</description>
+      </item>
+<item>
+        <title>Survey of Instruction Set Architectures</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-k-isa-survey/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-k-isa-survey/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:46:00 GMT</pubDate>
+        <description>A comparative reference for RISC-V, ARM, MIPS, SPARC, Power, x86, VAX, and System/360.</description>
+      </item>
+<item>
+        <title>Computer Arithmetic</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-j-computer-arithmetic/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-j-computer-arithmetic/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:45:00 GMT</pubDate>
+        <description>A reference for integer and floating-point addition, multiplication, division, rounding, and FMA.</description>
+      </item>
+<item>
+        <title>Large-Scale Multiprocessors and Scientific Applications</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-i-large-scale-multiprocessors/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-i-large-scale-multiprocessors/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:44:00 GMT</pubDate>
+        <description>A reference for scientific communication, barriers, shared memory, directories, and scaling.</description>
+      </item>
+<item>
+        <title>Hardware and Software for VLIW and EPIC</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-h-vliw-epic/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-h-vliw-epic/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:43:00 GMT</pubDate>
+        <description>A reference for software pipelining, global scheduling, predication, speculation, and IA-64.</description>
+      </item>
+<item>
+        <title>Vector Processors in More Depth</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-g-vector-processors/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-g-vector-processors/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:42:00 GMT</pubDate>
+        <description>A deeper reference for vector timing, memory systems, chaining, sparse data, and performance.</description>
+      </item>
+<item>
+        <title>Interconnection Networks</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-f-interconnection-networks/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-f-interconnection-networks/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:41:00 GMT</pubDate>
+        <description>A reference for topology, routing, flow control, switching, buffering, and network performance.</description>
+      </item>
+<item>
+        <title>Embedded Systems</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-e-embedded-systems/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-e-embedded-systems/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:40:00 GMT</pubDate>
+        <description>A reference for real-time constraints, DSPs, media extensions, energy, and embedded SoCs.</description>
+      </item>
+<item>
+        <title>Storage Systems</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-d-storage-systems/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-d-storage-systems/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:39:00 GMT</pubDate>
+        <description>A reference for disks, RAID, reliability, I/O benchmarks, queues, and storage-system design.</description>
+      </item>
+<item>
+        <title>Pipelining Basics and Intermediate Concepts</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-c-pipelining/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-c-pipelining/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:38:00 GMT</pubDate>
+        <description>A reference for five-stage pipelines, hazards, forwarding, branches, exceptions, and scoreboards.</description>
+      </item>
+<item>
+        <title>Review of Memory Hierarchy</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-b-memory-hierarchy/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-b-memory-hierarchy/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:37:00 GMT</pubDate>
+        <description>A reference for cache placement, lookup, replacement, writes, AMAT, and virtual memory.</description>
+      </item>
+<item>
+        <title>Instruction Set Principles</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendix-a-instruction-set-principles/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendix-a-instruction-set-principles/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:36:00 GMT</pubDate>
+        <description>A compact guide to ISA classification, addressing, encoding, compilers, and RISC-V.</description>
+      </item>
+<item>
+        <title>Computer Architecture Appendices: Reference Map</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-appendices/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-appendices/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:35:00 GMT</pubDate>
+        <description>A guide to the thirteen reference appendices behind the chapter series.</description>
+      </item>
+<item>
+        <title>Evaluating Heterogeneous Systems</title>
+        <link>https://jonghoon.blog/posts/evaluating-heterogeneous-systems/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/evaluating-heterogeneous-systems/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:34:00 GMT</pubDate>
+        <description>How Roofline, latency, throughput, utilization, and TCO compare CPUs, GPUs, and DSAs.</description>
+      </item>
+<item>
+        <title>Training Accelerators and the Pixel Visual Core</title>
+        <link>https://jonghoon.blog/posts/training-accelerators-and-pixel-visual-core/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/training-accelerators-and-pixel-visual-core/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:33:00 GMT</pubDate>
+        <description>How training chips and mobile image processors make different specialization choices.</description>
+      </item>
+<item>
+        <title>Catapult and Reconfigurable Acceleration</title>
+        <link>https://jonghoon.blog/posts/catapult-reconfigurable-acceleration/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/catapult-reconfigurable-acceleration/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:32:00 GMT</pubDate>
+        <description>How datacenter FPGAs trade fixed-function efficiency for deployable specialization.</description>
+      </item>
+<item>
+        <title>The TPU and Systolic Dataflow</title>
+        <link>https://jonghoon.blog/posts/tpu-systolic-dataflow/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/tpu-systolic-dataflow/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:31:00 GMT</pubDate>
+        <description>How the first TPU turns matrix multiplication into a predictable stream through a systolic array.</description>
+      </item>
+<item>
+        <title>Neural Networks as an Architecture Domain</title>
+        <link>https://jonghoon.blog/posts/neural-networks-architecture-domain/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/neural-networks-architecture-domain/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:30:00 GMT</pubDate>
+        <description>How layers, tensors, batching, and quantization create structured work for accelerators.</description>
+      </item>
+<item>
+        <title>Why Domain-Specific Architectures Work</title>
+        <link>https://jonghoon.blog/posts/why-domain-specific-architectures-work/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/why-domain-specific-architectures-work/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:29:00 GMT</pubDate>
+        <description>How domain restrictions buy efficiency without reducing a system to one fixed function.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 7: Domain-Specific Architectures</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-7/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-7/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:28:00 GMT</pubDate>
+        <description>A six-part guide to DSA principles, neural networks, TPU, Catapult, imaging, and evaluation.</description>
+      </item>
+<item>
+        <title>Inside a Google Warehouse-Scale Computer</title>
+        <link>https://jonghoon.blog/posts/inside-google-warehouse-scale-computer/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/inside-google-warehouse-scale-computer/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:27:00 GMT</pubDate>
+        <description>How power, cooling, racks, networking, and server design combine in a concrete WSC.</description>
+      </item>
+<item>
+        <title>Cloud Computing as Utility Computing</title>
+        <link>https://jonghoon.blog/posts/cloud-computing-utility-model/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/cloud-computing-utility-model/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:26:00 GMT</pubDate>
+        <description>How virtualization, elasticity, and resource pooling turn WSC capacity into a metered service.</description>
+      </item>
+<item>
+        <title>Energy Proportionality, PUE, and Total Cost</title>
+        <link>https://jonghoon.blog/posts/wsc-energy-pue-total-cost/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/wsc-energy-pue-total-cost/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:25:00 GMT</pubDate>
+        <description>How utilization, facility overhead, and total cost change warehouse-scale design decisions.</description>
+      </item>
+<item>
+        <title>The Network and Storage Hierarchy of a WSC</title>
+        <link>https://jonghoon.blog/posts/wsc-network-storage-hierarchy/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/wsc-network-storage-hierarchy/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:24:00 GMT</pubDate>
+        <description>How racks, fabrics, distributed storage, and locality form a warehouse-scale memory hierarchy.</description>
+      </item>
+<item>
+        <title>MapReduce, Stragglers, and Tail Latency</title>
+        <link>https://jonghoon.blog/posts/mapreduce-stragglers-tail-latency/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/mapreduce-stragglers-tail-latency/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:23:00 GMT</pubDate>
+        <description>How distributed runtimes turn independent records into reliable work despite slow and failed.</description>
+      </item>
+<item>
+        <title>A Warehouse-Scale Computer Is One Machine</title>
+        <link>https://jonghoon.blog/posts/warehouse-scale-computer-one-machine/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/warehouse-scale-computer-one-machine/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:22:00 GMT</pubDate>
+        <description>Why a data center must be designed as one computer rather than a room full of servers.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 6: Warehouse-Scale Computers to Exploit Request-Level and Data-Level Parallelism</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-6/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-6/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:21:00 GMT</pubDate>
+        <description>A six-part guide to WSC workloads, networks, storage, energy, cost, cloud, and reliability.</description>
+      </item>
+<item>
+        <title>NUMA, Multicore Performance, and Energy</title>
+        <link>https://jonghoon.blog/posts/numa-multicore-performance-energy/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/numa-multicore-performance-energy/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:20:00 GMT</pubDate>
+        <description>How placement, shared resources, SMT, and serial work shape real multicore scaling.</description>
+      </item>
+<item>
+        <title>Memory Consistency Models</title>
+        <link>https://jonghoon.blog/posts/memory-consistency-models/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/memory-consistency-models/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:19:00 GMT</pubDate>
+        <description>How consistency models constrain the visible order of loads and stores across processors.</description>
+      </item>
+<item>
+        <title>Atomic Operations and Scalable Locks</title>
+        <link>https://jonghoon.blog/posts/atomic-operations-and-scalable-locks/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/atomic-operations-and-scalable-locks/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:18:00 GMT</pubDate>
+        <description>How atomic primitives become locks, barriers, and synchronization without coherence storms.</description>
+      </item>
+<item>
+        <title>Directory Coherence for Distributed Memory</title>
+        <link>https://jonghoon.blog/posts/directory-coherence-distributed-memory/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/directory-coherence-distributed-memory/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:17:00 GMT</pubDate>
+        <description>How directories track sharers and route coherence messages without global broadcast.</description>
+      </item>
+<item>
+        <title>Snooping Cache Coherence</title>
+        <link>https://jonghoon.blog/posts/snooping-cache-coherence/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/snooping-cache-coherence/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:16:00 GMT</pubDate>
+        <description>How write-invalidate protocols use a shared order to keep private caches coherent.</description>
+      </item>
+<item>
+        <title>Why Parallel Programs Stop Scaling</title>
+        <link>https://jonghoon.blog/posts/why-parallel-programs-stop-scaling/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/why-parallel-programs-stop-scaling/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:15:00 GMT</pubDate>
+        <description>How serial work, communication, load imbalance, and memory behavior limit multiprocessors.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 5: Multiprocessors and Thread-Level Parallelism</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-5/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-5/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:14:00 GMT</pubDate>
+        <description>A six-part guide to coherence, synchronization, consistency, NUMA, and multicore scaling.</description>
+      </item>
+<item>
+        <title>Choosing Among Vector, SIMD, GPU, and Scalar Execution</title>
+        <link>https://jonghoon.blog/posts/choosing-vector-simd-gpu-scalar/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/choosing-vector-simd-gpu-scalar/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:13:00 GMT</pubDate>
+        <description>How dependence analysis and workload shape guide the choice of data-parallel architecture.</description>
+      </item>
+<item>
+        <title>GPU Divergence and Memory Hierarchy</title>
+        <link>https://jonghoon.blog/posts/gpu-divergence-and-memory-hierarchy/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/gpu-divergence-and-memory-hierarchy/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:12:00 GMT</pubDate>
+        <description>How divergence, coalescing, caches, shared memory, and registers shape GPU throughput.</description>
+      </item>
+<item>
+        <title>The GPU Execution Model</title>
+        <link>https://jonghoon.blog/posts/gpu-execution-model/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/gpu-execution-model/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:11:00 GMT</pubDate>
+        <description>How grids, blocks, warps, and many resident threads turn latency into throughput.</description>
+      </item>
+<item>
+        <title>SIMD Extensions and the Roofline Model</title>
+        <link>https://jonghoon.blog/posts/simd-extensions-and-roofline-model/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/simd-extensions-and-roofline-model/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:10:00 GMT</pubDate>
+        <description>How packed instructions accelerate media code and how Roofline reveals compute or bandwidth limits.</description>
+      </item>
+<item>
+        <title>Feeding Vector Lanes: Banks, Stride, and Gather-Scatter</title>
+        <link>https://jonghoon.blog/posts/vector-memory-banks-stride-gather-scatter/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/vector-memory-banks-stride-gather-scatter/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:09:00 GMT</pubDate>
+        <description>How banked memory serves contiguous, strided, masked, and sparse vector accesses.</description>
+      </item>
+<item>
+        <title>Vector Architecture: One Instruction, Many Elements</title>
+        <link>https://jonghoon.blog/posts/vector-architecture-one-instruction-many-elements/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/vector-architecture-one-instruction-many-elements/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:08:00 GMT</pubDate>
+        <description>How vector length, lanes, chaining, and convoys turn loops into compact parallel work.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 4: Data-Level Parallelism in Vector, SIMD, and GPU Architectures</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-4/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-4/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:07:00 GMT</pubDate>
+        <description>A six-part guide to vectors, SIMD, GPUs, memory behavior, and the Roofline model.</description>
+      </item>
+<item>
+        <title>Multiple Issue, Instruction Delivery, and SMT</title>
+        <link>https://jonghoon.blog/posts/multiple-issue-instruction-delivery-and-smt/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/multiple-issue-instruction-delivery-and-smt/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:06:00 GMT</pubDate>
+        <description>How wide issue, front-end bandwidth, and multithreading compete for the same core resources.</description>
+      </item>
+<item>
+        <title>Precise Speculation and the Reorder Buffer</title>
+        <link>https://jonghoon.blog/posts/precise-speculation-and-reorder-buffer/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/precise-speculation-and-reorder-buffer/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:05:00 GMT</pubDate>
+        <description>How reorder buffers preserve in-order architectural state around out-of-order execution.</description>
+      </item>
+<item>
+        <title>Tomasulo&apos;s Algorithm and Dynamic Scheduling</title>
+        <link>https://jonghoon.blog/posts/tomasulo-dynamic-scheduling/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/tomasulo-dynamic-scheduling/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:04:00 GMT</pubDate>
+        <description>How reservation stations and tags let ready instructions pass stalled instructions safely.</description>
+      </item>
+<item>
+        <title>Branch Prediction as History Compression</title>
+        <link>https://jonghoon.blog/posts/branch-prediction-as-history-compression/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/branch-prediction-as-history-compression/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:03:00 GMT</pubDate>
+        <description>How correlating, tournament, and tagged predictors spend state on useful branch history.</description>
+      </item>
+<item>
+        <title>Compiler Scheduling and Loop Unrolling</title>
+        <link>https://jonghoon.blog/posts/compiler-scheduling-and-loop-unrolling/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/compiler-scheduling-and-loop-unrolling/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:02:00 GMT</pubDate>
+        <description>How compilers expose ILP while controlling stalls, branches, code size, and register pressure.</description>
+      </item>
+<item>
+        <title>Finding Parallelism Between Instructions</title>
+        <link>https://jonghoon.blog/posts/finding-instruction-level-parallelism/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/finding-instruction-level-parallelism/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:01:00 GMT</pubDate>
+        <description>How dependencies and hazards determine the ILP a processor can safely exploit.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 3: Instruction-Level Parallelism and Its Exploitation</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-3/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-3/</guid>
+        <pubDate>Mon, 07 Sep 2026 19:00:00 GMT</pubDate>
+        <description>A six-part guide to dependencies, prediction, scheduling, speculation, and multiple issue.</description>
+      </item>
+<item>
+        <title>Memory Hierarchies as a Complete System</title>
+        <link>https://jonghoon.blog/posts/memory-hierarchies-complete-system/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/memory-hierarchies-complete-system/</guid>
+        <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
+        <description>How speculation, coherence, and processor constraints connect memory levels.</description>
+      </item>
+<item>
+        <title>Virtual Machines and Nested Translation</title>
+        <link>https://jonghoon.blog/posts/virtual-machines-nested-translation/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/virtual-machines-nested-translation/</guid>
+        <pubDate>Sun, 06 Sep 2026 23:00:00 GMT</pubDate>
+        <description>How hypervisors isolate guests and translate memory through two controlled layers.</description>
+      </item>
+<item>
+        <title>Virtual Memory as Protection</title>
+        <link>https://jonghoon.blog/posts/virtual-memory-as-protection/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/virtual-memory-as-protection/</guid>
+        <pubDate>Sun, 06 Sep 2026 22:00:00 GMT</pubDate>
+        <description>How translation gives each process a protected and efficient address space.</description>
+      </item>
+<item>
+        <title>Reducing Cache Miss Cost</title>
+        <link>https://jonghoon.blog/posts/reducing-cache-miss-cost/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/reducing-cache-miss-cost/</guid>
+        <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
+        <description>How restart, buffering, locality, and prefetching reduce cache-miss cost.</description>
+      </item>
+<item>
+        <title>Designing Caches for Fast Hits and High Bandwidth</title>
+        <link>https://jonghoon.blog/posts/designing-caches-fast-hits-high-bandwidth/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/designing-caches-fast-hits-high-bandwidth/</guid>
+        <pubDate>Sun, 06 Sep 2026 20:00:00 GMT</pubDate>
+        <description>How cache structure improves hit time, bandwidth, and overlap with misses.</description>
+      </item>
+<item>
+        <title>From SRAM and DRAM to HBM</title>
+        <link>https://jonghoon.blog/posts/memory-technologies-sram-dram-hbm/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/memory-technologies-sram-dram-hbm/</guid>
+        <pubDate>Sun, 06 Sep 2026 19:00:00 GMT</pubDate>
+        <description>How memory technologies trade latency, bandwidth, capacity, and reliability.</description>
+      </item>
+<item>
+        <title>Why Memory Hierarchies Work</title>
+        <link>https://jonghoon.blog/posts/why-memory-hierarchies-work/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/why-memory-hierarchies-work/</guid>
+        <pubDate>Sun, 06 Sep 2026 18:00:00 GMT</pubDate>
+        <description>How locality and layered storage turn slow, affordable memory into a fast working system.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 2: Memory Hierarchy Design</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-2/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-2/</guid>
+        <pubDate>Sun, 06 Sep 2026 17:00:00 GMT</pubDate>
+        <description>A seven-part guide to locality, caches, memory technologies, virtual memory, and virtualization.</description>
+      </item>
+<item>
+        <title>Hooni: Durable Memory and Coordination for Codex Agents</title>
+        <link>https://jonghoon.blog/posts/hooni-codex-plugin/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/hooni-codex-plugin/</guid>
+        <pubDate>Sun, 26 Jul 2026 04:25:00 GMT</pubDate>
+        <description>How Hooni gives Codex agents durable handoffs and a searchable Obsidian knowledge graph.</description>
+      </item>
+<item>
+        <title>What Is a Zettelkasten?</title>
+        <link>https://jonghoon.blog/posts/what-is-a-zettelkasten/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/what-is-a-zettelkasten/</guid>
+        <pubDate>Sun, 26 Jul 2026 04:20:00 GMT</pubDate>
+        <description>How Niklas Luhmann turned a paper slip-box into a partner for developing ideas.</description>
+      </item>
+<item>
+        <title>Quantitative Computer Design</title>
+        <link>https://jonghoon.blog/posts/quantitative-computer-design/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/quantitative-computer-design/</guid>
+        <pubDate>Fri, 24 Jul 2026 22:00:00 GMT</pubDate>
+        <description>How performance, reliability, locality, and Amdahl&apos;s Law guide architecture decisions.</description>
+      </item>
+<item>
+        <title>ISA, Microarchitecture, and Hardware</title>
+        <link>https://jonghoon.blog/posts/isa-microarchitecture-and-hardware/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/isa-microarchitecture-and-hardware/</guid>
+        <pubDate>Fri, 24 Jul 2026 21:00:00 GMT</pubDate>
+        <description>A practical separation of the software-visible ISA from organization and physical design.</description>
+      </item>
+<item>
+        <title>Classes of Computers and Their Parallelism</title>
+        <link>https://jonghoon.blog/posts/classes-of-computers-and-parallelism/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/classes-of-computers-and-parallelism/</guid>
+        <pubDate>Fri, 24 Jul 2026 20:00:00 GMT</pubDate>
+        <description>How system goals determine the useful forms of parallelism in modern computers.</description>
+      </item>
+<item>
+        <title>Why Computer Architecture Changed</title>
+        <link>https://jonghoon.blog/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson/</guid>
+        <pubDate>Fri, 24 Jul 2026 19:00:00 GMT</pubDate>
+        <description>How scaling limits moved processor design toward parallelism and specialized hardware.</description>
+      </item>
+<item>
+        <title>Computer Architecture Chapter 1: Fundamentals of Quantitative Design and Analysis</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-chapter-1/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-chapter-1/</guid>
+        <pubDate>Fri, 24 Jul 2026 18:00:00 GMT</pubDate>
+        <description>A four-part guide to the ideas and quantitative methods that shape computer architecture.</description>
+      </item>
+<item>
+        <title>Computer Architecture: A Quantitative Approach — Reading Map</title>
+        <link>https://jonghoon.blog/posts/computer-architecture-reading-map/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/computer-architecture-reading-map/</guid>
+        <pubDate>Fri, 24 Jul 2026 17:59:00 GMT</pubDate>
+        <description>A chapter-by-chapter path through quantitative computer architecture.</description>
+      </item>
+<item>
+        <title>Building My Digital Garden</title>
+        <link>https://jonghoon.blog/posts/building-my-digital-garden/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/building-my-digital-garden/</guid>
+        <pubDate>Fri, 24 Jul 2026 17:00:00 GMT</pubDate>
+        <description>A private Obsidian vault becomes a selective, connected, and maintainable public garden.</description>
+      </item>
+<item>
+        <title>Zettelkasten as a Writing Engine</title>
+        <link>https://jonghoon.blog/posts/zettelkasten-as-a-writing-engine/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/zettelkasten-as-a-writing-engine/</guid>
+        <pubDate>Fri, 24 Jul 2026 16:00:00 GMT</pubDate>
+        <description>How atomic notes, deliberate links, and indexes turn reading into reusable writing.</description>
+      </item>
+<item>
+        <title>Knowledge Systems</title>
+        <link>https://jonghoon.blog/posts/knowledge-systems/</link>
+        <guid isPermaLink="true">https://jonghoon.blog/posts/knowledge-systems/</guid>
+        <pubDate>Fri, 24 Jul 2026 15:00:00 GMT</pubDate>
+        <description>How connected notes become a durable writing practice and a selective public garden.</description>
+      </item>
+  </channel>
+</rss>

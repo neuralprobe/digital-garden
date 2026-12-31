@@ -1,14 +1,40 @@
-# Jong Hoon's Blog
+# Jong Hoon’s Digital Garden
 
-An Astro static site generated from a Hooni-managed Obsidian blog vault.
+## Production edition
 
-## Control flow
+Run `npm ci` and `npm run dev` to build and preview. Restart after edits.
+`npm run build` regenerates dist and checks the public pages, diagrams, assets and links.
+`npm run deploy` additionally checks live routes before deploying the Worker.
+Use Wrangler versions upload and versions deploy for staged releases.
+No D1 migration is needed for the reading UI.
+
+* `baseline/` preserves the public HTML, graph data, fonts, scripts and images from
+  the September 2026 deployment. The earlier Markdown export contains just ten
+  documents. The production build never replaces newer public pages with those.
+* Edit `release/editions.json` by slug. Each addition follows the first paragraph
+  of the selected section. For changes to existing text, edit the corresponding
+  public article HTML in baseline, or use a targeted transform in release/notes.mjs.
+  Preserve heading IDs and links. Review rendered math and inline SVGs after edits.
+* `notebooks/library.yaml` defines the manual order and nesting. The separate
+  reading guide links to the notebook. Routine pages use the graph card route.
+* `release/motion.js` supplies the lightweight diagrams. Shared styles and behavior
+  live in release/site.css and release/site.js. No media export is necessary.
+* `release/graph.mjs` targets the pinned graph bundle. Recheck its transforms
+  when changing that bundle. Avoid recapturing pages from the enhanced site.
+
+## Earlier Astro and Hooni workflow
+
+The following describes the partial Markdown workspace. It runs separately
+with `npm run dev:astro` and `npm run build:astro`. These commands use the same
+output folder. Always run the production build before deploying. Markdown
+overrides stay in this workspace until explicitly reconciled with the live edition.
+
 
 1. Write and link notes in Obsidian.
 2. Hooni indexes and validates the vault.
 3. `npm run export` asks Hooni to produce a public-only snapshot in
    `generated/`.
-4. Astro renders that snapshot as article pages, RSS, and a D3 knowledge
+4. The build merges repository edits into `.publication/`. Astro renders the result as article pages, RSS, and a D3 knowledge
    garden.
 5. `npm run privacy-check` rejects a build if private source paths or
    provenance fields leak into `dist/`.
@@ -56,7 +82,7 @@ From WSL:
 
 ```bash
 cd /home/jonghoon/code/jonghoon-blog
-npm run dev
+npm run dev:astro
 ```
 
 Open <http://localhost:4321>. The knowledge garden is at
@@ -71,7 +97,26 @@ npm run dev:full
 Open <http://localhost:8787>. Local Like data is persisted by Wrangler beneath
 `.wrangler/` and is never mixed with production data.
 
-After changing vault notes, restart `npm run dev` or run `npm run export`.
+Run `npm run export` explicitly on the vault computer after changing vault notes.
+Dev, check and build use the existing snapshot without accessing the vault.
+Review and explicitly stage new public files in the ignored generated directory.
+
+## Editing a published article
+
+Run `npm run edit:astro -- <slug>` once. Edit and commit `edits/<slug>.md`.
+The entire body takes precedence over future exports. Optional frontmatter
+fields `title`, `summary` and `updated` override the public metadata.
+Keep the ID and base hash. Maintain assets and graph relations in the vault.
+Run `npm run content` after edits during development. Removing an edit
+restores the exported version on the next build.
+
+A changed source prints its new base hash. Compare both Markdown files,
+merge any desired changes into the edit and replace its base hash only
+after review. Missing or non-public sources block the merge.
+Use `npm run deploy` for releases. It rejects stale edits and checks
+that live post and routine routes in sitemap-0.xml still exist before
+calling Wrangler. Direct Wrangler commands bypass these checks.
+
 Before publishing, run:
 
 ```bash

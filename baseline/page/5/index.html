@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Page 5 of notes on computer architecture, AI systems, and connected thinking."><link rel="canonical" href="https://jonghoon.blog/page/5/"><meta property="og:type" content="website"><meta property="og:title" content="Posts — Page 5 · Jong Hoon"><meta property="og:description" content="Page 5 of notes on computer architecture, AI systems, and connected thinking."><meta property="og:url" content="https://jonghoon.blog/page/5/"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Jong Hoon's Blog" href="/rss.xml"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23171917%22/&gt;&lt;path d=%22M18 16h8v13h12V16h8v32h-8V36H26v12h-8z%22 fill=%22%23f5f1e8%22/&gt;&lt;/svg&gt;"><title>Posts — Page 5 · Jong Hoon</title><script>
+      (() => {
+        const storageKey = "jonghoon-blog:theme";
+        const cookieKey = "jonghoon-blog-theme";
+        const isTheme = (value) => value === "dark" || value === "light";
+
+        const readCookieTheme = () => {
+          const value = document.cookie
+            .split("; ")
+            .find((item) => item.startsWith(cookieKey + "="))
+            ?.slice(cookieKey.length + 1);
+          return isTheme(value) ? value : null;
+        };
+
+        const readTheme = () => {
+          try {
+            const value = localStorage.getItem(storageKey);
+            return isTheme(value) ? value : readCookieTheme();
+          } catch {
+            return readCookieTheme();
+          }
+        };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const isDark = theme === "dark";
+          const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("aria-pressed", String(isDark));
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        };
+
+        const persistTheme = (theme) => {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {}
+          document.cookie = cookieKey + "=" + theme + "; Max-Age=31536000; Path=/; SameSite=Lax";
+        };
+
+        const initialTheme = readTheme() || "dark";
+        applyTheme(initialTheme);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const toggle = target.closest("[data-theme-toggle]");
+          if (!(toggle instanceof HTMLButtonElement)) return;
+
+          const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          persistTheme(nextTheme);
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => applyTheme(document.documentElement.dataset.theme || initialTheme),
+          { once: true }
+        );
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C9446rZQ.css"></head><body class><header class="site-header"><a class="brand" href="/" aria-label="Jong Hoon's Digital Garden home"><span class="brand-mark">JH</span><span><strong>Jong Hoon's</strong><small>Digital Garden</small></span></a><div class="header-actions"><nav aria-label="Primary navigation"><a href="/">Posts</a><a href="/graph/">Graph</a><a href="/topics/">Topics</a><a href="/routine/">Routine</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div></header><main><section class="post-section home-posts" id="recent"><div class="post-grid"><article class="post-card"><a href="/posts/gpu-execution-model/" aria-label="Read The GPU Execution Model"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/gpu-execution-model.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>The GPU Execution Model</h2><p>How grids, blocks, warps, and many resident threads turn latency into throughput.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-4</li><li>gpu</li></ul></div></a></article><article class="post-card"><a href="/posts/simd-extensions-and-roofline-model/" aria-label="Read SIMD Extensions and the Roofline Model"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/simd-extensions-and-roofline-model.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>SIMD Extensions and the Roofline Model</h2><p>How packed instructions accelerate media code and how Roofline reveals compute or bandwidth limits.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-4</li><li>simd</li></ul></div></a></article><article class="post-card"><a href="/posts/vector-memory-banks-stride-gather-scatter/" aria-label="Read Feeding Vector Lanes: Banks, Stride, and Gather-Scatter"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/vector-memory-banks-stride-gather-scatter.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Feeding Vector Lanes: Banks, Stride, and Gather-Scatter</h2><p>How banked memory serves contiguous, strided, masked, and sparse vector accesses.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-4</li><li>vector</li></ul></div></a></article><article class="post-card"><a href="/posts/vector-architecture-one-instruction-many-elements/" aria-label="Read Vector Architecture: One Instruction, Many Elements"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/vector-architecture-one-instruction-many-elements.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Vector Architecture: One Instruction, Many Elements</h2><p>How vector length, lanes, chaining, and convoys turn loops into compact parallel work.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-4</li><li>vector</li></ul></div></a></article><article class="post-card"><a href="/posts/computer-architecture-chapter-4/" aria-label="Read Computer Architecture Chapter 4: Data-Level Parallelism in Vector, SIMD, and GPU Architectures"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/computer-architecture-chapter-4.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Computer Architecture Chapter 4: Data-Level Parallelism in Vector, SIMD, and GPU Architectures</h2><p>A six-part guide to vectors, SIMD, GPUs, memory behavior, and the Roofline model.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-4</li><li>hennessy-patterson</li></ul></div></a></article><article class="post-card"><a href="/posts/multiple-issue-instruction-delivery-and-smt/" aria-label="Read Multiple Issue, Instruction Delivery, and SMT"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/multiple-issue-instruction-delivery-and-smt.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Multiple Issue, Instruction Delivery, and SMT</h2><p>How wide issue, front-end bandwidth, and multithreading compete for the same core resources.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>multiple</li></ul></div></a></article><article class="post-card"><a href="/posts/precise-speculation-and-reorder-buffer/" aria-label="Read Precise Speculation and the Reorder Buffer"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/precise-speculation-and-reorder-buffer.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Precise Speculation and the Reorder Buffer</h2><p>How reorder buffers preserve in-order architectural state around out-of-order execution.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>precise</li></ul></div></a></article><article class="post-card"><a href="/posts/tomasulo-dynamic-scheduling/" aria-label="Read Tomasulo's Algorithm and Dynamic Scheduling"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/tomasulo-dynamic-scheduling.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Tomasulo&#39;s Algorithm and Dynamic Scheduling</h2><p>How reservation stations and tags let ready instructions pass stalled instructions safely.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>tomasulo</li></ul></div></a></article><article class="post-card"><a href="/posts/branch-prediction-as-history-compression/" aria-label="Read Branch Prediction as History Compression"><div class="post-card-art has-cover" aria-hidden="true"><img src="/assets/a/img/covers/branch-prediction-as-history-compression.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="auto"></div><div class="post-card-copy"><p class="eyebrow">Sep 7, 2026</p><h2>Branch Prediction as History Compression</h2><p>How correlating, tournament, and tagged predictors spend state on useful branch history.</p><ul aria-label="Tags"><li>computer-architecture</li><li>chapter-3</li><li>branch</li></ul></div></a></article></div><nav class="post-pagination" aria-label="Post pages"><a href="/page/4/#recent">Previous</a><ol><li><a href="/#recent">1</a></li><li><a href="/page/2/#recent">2</a></li><li><a href="/page/3/#recent">3</a></li><li><a href="/page/4/#recent">4</a></li><li><a href="/page/5/#recent" aria-current="page">5</a></li><li><a href="/page/6/#recent">6</a></li><li><a href="/page/7/#recent">7</a></li><li><a href="/page/8/#recent">8</a></li></ol><a href="/page/6/#recent">Next</a></nav></section></main><footer class="site-footer"><span>© 2026 Jong Hoon</span><span>Built from an Obsidian vault with Hooni.</span></footer><script type="module">document.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`a[href]`);if(!(n instanceof HTMLAnchorElement))return;let r=new URL(n.href,window.location.href);[`http:`,`https:`].includes(r.protocol)&&r.origin!==window.location.origin&&(n.target=`_blank`,n.rel=`noopener noreferrer`)});</script></body></html>
