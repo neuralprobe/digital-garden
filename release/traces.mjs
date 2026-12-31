@@ -63,3 +63,10 @@ const routes={
  107:[[0],[1],[4],[2,3]]
 };
 for(const [id,frames] of Object.entries(routes))frames.forEach((paths,i)=>{if(paths)steps[id][i][2]=paths});
+
+trace(115,'1 3|Follow the index to a note about locality.|0','7|Use the idea to explain loop order.|1','5|Reuse it in a separate draft about caches.|2');
+trace(116,'1 5|Turn a slow loop into a question.|0','3 5|Connect the observation to the source.|1','7 5|Point the index back to the idea.|2','9|Use the idea in a draft about loop order.|3');
+trace(117,'1 3|Select a draft for publication.|0','7|Check the links before export.|1','5|A private target blocks the export.|2','7|Correct the link and validate again.|3','9|Publish the checked copy only.|4','11|The source vault stays private.');
+trace(118,'1 3|Cards 12 and 13 keep their addresses.|0','5|Branch from 12 by adding card 12a.|1','7|Cross-reference card 37 without moving it.|2');
+trace(119,'5|Store the request before notification.|0','9|Acknowledge it after handling the task.|1','7|Preserve the idea in a linked note.|2','11|Find the note again through the index.|3');
+trace(120,'4|Agent 1 searches for relevant notes.|0','5|Delegate a focused task if needed.|1','6|Agent 2 returns its findings.|2','7|Agent 1 validates and returns the draft.|3');

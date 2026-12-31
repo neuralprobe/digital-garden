@@ -4,10 +4,11 @@ const fs=require('node:fs'),{chromium}=require('playwright-core');
 const ink=require('../release/ink.json');
 (async()=>{const b=await chromium.launch({channel:'chrome'});try{
 const p=await b.newPage({viewport:{width:1440,height:900}});
+const {knowledge}=await import('../release/knowledge.mjs');
 const post=id=>fs.readFileSync('dist/posts/'+id+'/index.html','utf8');
 const css=fs.readdirSync('dist/_astro').filter(s=>s.endsWith('.css')).map(s=>fs.readFileSync('dist/_astro/'+s,'utf8')).join('')+fs.readFileSync('release/site.css','utf8');
-const svgs=Object.keys(ink).flatMap(id=>post(id).match(/<svg class="themed-diagram-svg".*?<\/svg>/gs));
-if(svgs.length!==115)throw Error('Diagram count changed');
+const svgs=Object.keys({...ink,...knowledge}).flatMap(id=>post(id).match(/<svg class="themed-diagram-svg".*?<\/svg>/gs)??[]);
+if(svgs.length!==121)throw Error('Diagram count changed');
 await p.setContent('<style>'+css+'</style><style>body{display:grid;grid-template-columns:repeat(4,360px);width:1440px;max-width:none;margin:0}.diagram-figure{margin:0!important;border:none;border-radius:0}.diagram-figure svg{width:360px!important;min-width:0!important}section{background:var(--paper);color:var(--ink);font:12px system-ui}</style>'+svgs.map((s,i)=>'<section>'+i+'<div class="diagram-figure atlas">'+s+'</div></section>').join(''));
 for(let theme of ['light','dark']){
 await p.evaluate(t=>document.documentElement.dataset.theme=t,theme);

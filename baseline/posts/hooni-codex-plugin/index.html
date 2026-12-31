@@ -77,13 +77,12 @@ searchable graph rather than a directory to scan indiscriminately.</p>
 <p>Hooni joins two systems that are usually separate:</p>
 <div class="diagram-figure"><svg class="themed-diagram-svg" aria-label="Hooni continuity loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img"><title id="title">Hooni continuity loop</title><desc id="desc">Codex sessions use durable mailboxes and Hooni commands to read and validate an Obsidian graph, which can be reused by people and agents.</desc><rect width="1100" height="520" rx="28" fill="var(--diagram-bg, #fbf7ef)"></rect><text x="550" y="60" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="var(--diagram-fg, #1c332d)">Durable coordination and knowledge continuity</text><g font-family="sans-serif" font-size="22" fill="var(--diagram-fg, #1c332d)"><rect x="70" y="130" width="250" height="90" rx="16" fill="var(--diagram-green, #dcefe5)"></rect><text x="195" y="166" text-anchor="middle">Codex sessions</text><text x="195" y="198" text-anchor="middle">+ mailboxes</text><rect x="425" y="130" width="250" height="90" rx="16" fill="var(--diagram-amber, #f4d7a8)"></rect><text x="550" y="166" text-anchor="middle">Hooni commands</text><text x="550" y="198" text-anchor="middle">search + validate</text><rect x="780" y="130" width="250" height="90" rx="16" fill="var(--diagram-blue, #b8d8ee)"></rect><text x="905" y="166" text-anchor="middle">Obsidian graph</text><text x="905" y="198" text-anchor="middle">Markdown + links</text><rect x="250" y="350" width="600" height="90" rx="16" fill="var(--diagram-coral, #e8c4c4)"></rect><text x="550" y="386" text-anchor="middle">Human reuse and agent reuse</text><text x="550" y="418" text-anchor="middle">new questions feed the next cycle</text></g><g stroke="var(--diagram-fg, #1c332d)" stroke-width="5" fill="none"><path d="M320 175h105M675 175h105M905 220v85H195v-85"></path></g><g fill="var(--diagram-fg, #1c332d)"><path d="m425 175-16-10v20z"></path><path d="m780 175-16-10v20z"></path><path d="m195 305-10 16h20z"></path></g></svg>
 </div>
-<p>The first is <em><mark>agent continuity</mark></em>. Messages are stored in durable, at-least-once
-mailboxes before an idle agent receives a short notification. An agent can
+<p>The first is <em><mark>agent continuity</mark></em>. The mailbox provides <mark>at-least-once delivery</mark>. It stores the full message before an idle agent receives a short notification. An agent can
 inspect pending messages, reply to the exact message that prompted the work,
 and acknowledge it only after the request is handled. The substantive context
 survives even when a terminal notification does not.</p>
 <p>The second is <em><mark>knowledge continuity</mark></em>. Hooni incrementally indexes an Obsidian
-vault into SQLite FTS5 outside the vault. An agent can search first, inspect the
+vault into <mark>SQLite FTS5</mark> outside the vault. An agent can search first, inspect the
 most likely note, and traverse bounded relationships such as parents,
 dependencies, and wikilinks. That makes retrieval deliberate and keeps
 unrelated private notes out of the working context.</p>
@@ -101,7 +100,7 @@ validates the relationships encoded in frontmatter and wikilinks.</p>
 <p>The same knowledge then flows outward again. A person can read and follow links
 inside the private Obsidian vault or browse selected public notes through the
 Digital Garden. An agent can run a ranked FTS5 search, inspect only the likely
-documents, and traverse graph relations when neighboring context matters.
+documents, and use <mark>graph traversal</mark> when neighboring context matters.
 Those readings produce new questions, decisions, and edits that begin the next
 cycle. Publication remains a separate, explicit step after validation and
 human approval.</p>

@@ -1,3 +1,4 @@
+import {knowledge} from '../release/knowledge.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,9 +6,9 @@ import ink from '../release/ink.json' with {type:'json'};
 import {diagrams} from '../release/diagrams.mjs';
 import {steps} from '../release/traces.mjs';
 
-test('all architecture diagrams keep accessible labels and valid playback targets',()=>{
+test('all interactive diagrams keep accessible labels and valid playback targets',()=>{
  const seen=new Set();
- for(const [slug,records] of Object.entries(ink)){
+ for(const [slug,records] of Object.entries({...ink,...knowledge})){
   const body=diagrams(slug,readFileSync('baseline/posts/'+slug+'/index.html','utf8'));
   const svgs=body.match(/<svg class="themed-diagram-svg".*?<\/svg>/gs);
   assert.equal(svgs.length,records.length);
@@ -22,7 +23,7 @@ test('all architecture diagrams keep accessible labels and valid playback target
    }
   }
  }
- assert.equal(seen.size,115);
+ assert.equal(seen.size,121);
  assert(Object.keys(steps).every(id=>seen.has(+id)));
 });
 test('cache labels follow the background in both themes',()=>{

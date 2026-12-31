@@ -1,3 +1,4 @@
+import {knowledge} from './knowledge.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync as read,existsSync,readdirSync} from 'node:fs';
 import edits from './editions.json' with {type:'json'};
@@ -18,10 +19,14 @@ for(const path of all){
  const id=path.split('/')[1];
  const before=orig.match(/<svg class="themed-diagram-svg".*?<\/svg>/gs)||[];
  const count=(s.match(/<svg class="themed-diagram-svg"/g)||[]).length;
- assert.equal(count,before.length,path);
+ if(knowledge[id]){
+  assert.equal(count,knowledge[id].length,path);
+  for(const figure of knowledge[id])assert(s.includes('data-atlas="'+figure+'"'),path);
+  assert.equal((s.match(/data-trace>/g)||[]).length,count,path);
+ }else assert.equal(count,before.length,path);
  if(edits[id])assert.equal((s.match(/data-atlas="/g)||[]).length,count,path);
- else for(const svg of before)assert(s.includes(svg),path);
- diagrams+=before.length;
+ else if(!knowledge[id])for(const svg of before)assert(s.includes(svg),path);
+ diagrams+=count;
  if(edits[id])assert(s.includes('class="worked"'),path);
  if(edits[id]?.motion){assert(s.includes('data-motion="'+edits[id].motion+'"'));figures++}
  assert(s.indexOf('class="note-actions"')>s.indexOf('</header>',s.indexOf('<article')));

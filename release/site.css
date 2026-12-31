@@ -97,3 +97,7 @@ html:has(.atlas-dialog[open]){overflow:hidden}
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+/* Keep both branches visible on narrow screens. Expand retains zoom and pan. */
+.prose:not(.atlas-dialog) .atlas .drawing svg.themed-diagram-svg[data-knowledge] {
+  min-width: 0;
+}

@@ -1,3 +1,4 @@
+import {knowledge,knowledgeSVG} from './knowledge.mjs';
 import ink from './ink.json' with {type:'json'};
 import {redraw} from './plots.mjs';
 import {steps} from './traces.mjs';
@@ -35,11 +36,13 @@ function repair(svg,[id,title,light,dark]){
  return svg;
 }
 export function diagrams(slug,body){
- if(!ink[slug]) return body;
+ const custom=knowledge[slug];
+ if(!ink[slug]&&!custom) return body;
  let pos=0;
- const out=body.replace(/<div class="diagram-figure">(<svg class="themed-diagram-svg".*?<\/svg>)\s*<\/div>/gs,(_,original)=>{
-  const record=ink[slug][pos++],id=record[0];
-  const svg=(redraw(id)||repair(original,record))
+ const out=body.replace(/<!-- card-branch -->|<div class="diagram-figure">(<svg class="themed-diagram-svg".*?<\/svg>)\s*<\/div>/gs,(_,original)=>{
+  const record=ink[slug]?.[pos],id=custom?.[pos]??record[0];
+  pos++;
+  const svg=(custom?knowledgeSVG(id):redraw(id)||repair(original,record))
    .replace(/\bid="([^"]+)"/g,'id="d'+id+'-$1"').replace(/url\(#/g,'url(#d'+id+'-')
    .replace(/<style>.*?<\/style>/gs,'')
    .replace('role="img"','role="img" data-figure="'+id+'"');
@@ -51,6 +54,6 @@ export function diagrams(slug,body){
   }
   return '<div class="diagram-figure atlas" data-atlas="'+id+'"><div class="drawing">'+svg+'</div><div class="figure-controls">'+(trace?'<button type="button" data-play>▶ Play</button><button type="button" data-back aria-label="Previous step">←</button><button type="button" data-next aria-label="Next step">→</button><output></output>':'')+'<button type="button" data-expand aria-label="Enlarge diagram">⤢ Expand</button></div>'+(trace?'<div class="figure-caption" aria-live="polite"></div><script type="application/json" data-trace>'+JSON.stringify(trace).replaceAll('<','\\u003c')+'</script>':'')+'</div>';
  });
- if(pos!==ink[slug].length)throw Error('Missing figure '+slug+' '+pos);
+ if(pos!==(custom||ink[slug]).length)throw Error('Missing figure '+slug+' '+pos);
  return out;
 }
