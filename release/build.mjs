@@ -11,27 +11,33 @@ const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,10);
 const books=parse(read('notebooks/library.yaml'));
 const graph=JSON.parse(read('baseline/graph/index.html').match(/(\{"edges":.*?\})<\/script>/s)[1]);
 const docs=new Map(graph.nodes.filter(n=>n.type!=='page'&&n.visibility==='public').map(n=>[n.slug,n]));
+// Routine cards have stable tab URLs and remain separate from blog posts.
+const routines=new Map([['routine',{title:'Overview',summary:'How I balance engineering, learning, and my physical and mental health.',url:'/routine/'}]]);
+const routinePage=read('baseline/routine/index.html');
+for(const [,id,title,summary] of routinePage.matchAll(/data-routine-target="([^"]+)"[^>]*>.*?<strong>([^<]+)<\/strong><em>([^<]+)<\/em>/gs)){
+ routines.set(id,{title,summary,url:'/routine/?card='+id+'#routine-detail'});
+}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const flatten=x=>typeof x==='string'?[x]:Object.values(x)[0].flatMap(flatten);
 const locate=slug=>books.find(b=>flatten(b).includes(slug));
 const root='computer-architecture-reading-map';
 for(const b of books){
  const ids=flatten(b);
- if(new Set(ids).size!==ids.length||ids.some(id=>!docs.has(id))) throw Error('Invalid notebook '+Object.keys(b));
+ if(new Set(ids).size!==ids.length||ids.some(id=>!docs.has(id)&&!routines.has(id))) throw Error('Invalid notebook '+Object.keys(b));
 }
-for(const id of docs.keys())if(!locate(id))throw Error('Unassigned '+id);
-const url=id=>'/posts/'+id+'/';
+for(const id of [...docs.keys(),...routines.keys()])if(!locate(id))throw Error('Unassigned '+id);
+const url=id=>routines.get(id)?.url??'/posts/'+id+'/';
 function tree(item,here='',depth=0){
  if(typeof item==='string'){
- const n=docs.get(item), letter=item.match(/appendix-([a-m])-/)?.[1];
+ const n=routines.get(item)??docs.get(item), letter=item.match(/appendix-([a-m])-/)?.[1];
  const label=item===root?'Reading Map':n.type==='index'?'Overview':(letter?letter.toUpperCase()+' · ':'')+n.title;
  return '<a class="leaf" href="'+url(item)+'" '+(here===item?'aria-current="page"':'')+'>'+esc(label)+(!here?'<small>'+esc(n.summary)+'</small>':'')+'</a>';
  }
  const [title,children]=Object.entries(item)[0],ids=flatten(item);
  const active=ids.includes(here);
- return '<details data-group="'+esc(title)+'" '+(active?'data-path open':!here&&!depth&&item===books[0]?'open':'')+'><summary><span>'+esc(title)+'</span><i>'+ids.length+'</i></summary><div>'+children.map(x=>tree(x,here,depth+1)).join('')+'</div></details>';
+ return '<details data-group="'+esc(title)+'" '+(active?'data-path open':(here==='routine'||(!here&&!depth&&item===books[0]))?'open':'')+'><summary><span>'+esc(title)+'</span><i>'+ids.length+'</i></summary><div>'+children.map(x=>tree(x,here,depth+1)).join('')+'</div></details>';
 }
-const library='<section class="shelf"><p class="eyebrow">'+books.length+' notebooks · '+books.flatMap(flatten).length+' notes</p><h1>Library</h1><div class="tree">'+books.map(b=>tree(b)).join('')+'</div></section>';
+const library='<section class="shelf"><p class="eyebrow">'+books.length+' notebooks · '+docs.size+' notes · '+(routines.size-1)+' routines</p><h1>Library</h1><div class="tree">'+books.map(b=>tree(b)).join('')+'</div></section>';
 function panel(name,label,body){return '<details open data-panel="'+name+'"><summary>'+label+'</summary>'+body+'</details>'}
 function article(html,id){
  const n=docs.get(id),b=locate(id)||books[0],ids=flatten(b),pos=ids.indexOf(id);
@@ -65,6 +71,12 @@ const patched=patchGraph(read('baseline/_astro/'+file)),name='garden-'+hash(patc
 write('_astro/'+name,patched);
 for(const path of fs.readdirSync('baseline',{recursive:true}).filter(x=>x.endsWith('.html'))){
  let html=read('baseline/'+path).replace(/<a href="\/">Posts<\/a><a href="\/graph\/">Graph<\/a><a href="\/topics\/">Topics<\/a>/,'<a href="/">Notes</a><a href="/library/">Library</a><a href="/graph/">Graph</a>').replace('</head>','<link rel="stylesheet" href="/'+bundle+'.css"><script defer src="/'+bundle+'.js"></script></head>');
+ if(path==='routine/index.html'){
+  const body='<div class="tree">'+tree(locate('routine'),'routine')+'</div>';
+  const rail='<aside class="article-rail routine-rail" tabindex="0">'+panel('tree','Notebook Tree',body)+'</aside>';
+  html=html.replace('<section class="routine-page">','<div class="routine-layout">'+rail+'<section class="routine-page">')
+   .replace('</section><script type="module">','</section></div><script type="module">');
+ }
  if(path==='graph/index.html')html=html.replace(file,name);
  if(path.startsWith('posts/')&&!docs.has(path.split('/')[1]))throw Error(path);
  if(path.startsWith('posts/'))html=article(html,path.split('/')[1]);

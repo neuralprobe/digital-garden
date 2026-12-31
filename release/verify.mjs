@@ -45,3 +45,11 @@ for(const slug of [map,...Object.keys(edits)]){
  assert.equal(first[3],'Reading Map');
  assert.equal(first[2].includes('aria-current'),slug===map);
 }
+const library=file('dist/library/index.html'),routine=file('dist/routine/index.html');
+assert(library.includes('Sustainable Engineering: Health &amp; Routines'));
+assert(library.includes('href="/routine/" >Overview'));
+const cards=[...routine.matchAll(/data-routine-target="([^"]+)"/g)];
+assert.equal(cards.length,8);
+for(const [,id] of cards)assert(library.includes('href="/routine/?card='+id+'#routine-detail"'),id);
+assert(routine.includes('class="article-rail routine-rail"'));
+assert.equal((routine.match(/class="leaf"/g)||[]).length,9);

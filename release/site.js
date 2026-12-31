@@ -12,7 +12,7 @@
    const fit=()=>rail.style.setProperty('--top',Math.max(28,rail.parentElement.getBoundingClientRect().top)+'px');
    fit();addEventListener('scroll',fit,{passive:true});addEventListener('resize',fit);
    const toggle=document.createElement('button');
-   toggle.className='mobile-index';toggle.textContent='Contents & notebook';
+   toggle.className='mobile-index';toggle.textContent=rail.matches('.routine-rail')?'Notebook Tree':'Contents & notebook';
    rail.id='reading-panel';toggle.setAttribute('aria-controls',rail.id);
    toggle.setAttribute('aria-expanded','false');
    toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(rail.classList.toggle('expanded')));
@@ -24,9 +24,40 @@
    toggle.addEventListener('click',center);
    rail.querySelector('[data-panel="tree"]')?.addEventListener('toggle',center);
    if(!mobile.matches)requestAnimationFrame(center);
+   if(rail.matches('.routine-rail')){
+     const detail=document.querySelector('[data-routine-detail]');
+     const links=[...rail.querySelectorAll('.leaf')];
+     const tabs=[...document.querySelectorAll('[data-routine-target]')];
+     const targets=new Map(links.map(a=>[new URL(a.href).searchParams.get('card'),a]));
+     const update=()=>{
+       const tab=tabs.find(t=>t.getAttribute('aria-selected')==='true');
+       const next=targets.get(detail.getBoundingClientRect().top<innerHeight*.52?tab?.dataset.routineTarget:null);
+       if(!next||next.hasAttribute('aria-current'))return;
+       links.forEach(a=>a.removeAttribute('aria-current'));
+       next.setAttribute('aria-current','page');
+       for(let group=next.closest('[data-group]');group;group=group.parentElement.closest('[data-group]'))group.open=true;
+       center();
+     };
+     addEventListener('scroll',update,{passive:true});
+     addEventListener('pageshow',update);
+     new MutationObserver(update).observe(document.querySelector('.routine-picker'),{subtree:true,attributeFilter:['aria-selected']});
+     rail.addEventListener('click',e=>{
+       const a=e.target.closest('.leaf');
+       if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+       e.preventDefault();
+       if(mobile.matches&&rail.classList.contains('expanded'))toggle.click();
+       const id=new URL(a.href).searchParams.get('card');
+       if(id)tabs.find(t=>t.dataset.routineTarget===id)?.click();
+       else{
+         history.replaceState(null,'',a.href);
+         scrollTo({top:0,behavior:'smooth'});
+       }
+     });
+     update();
+   }
    rail.onclick=e=>{if(mobile.matches&&e.target.closest('a[href^="#"]'))toggle.click()};
  }
- const active=[...document.querySelectorAll('.shelf .leaf')].find(a=>a.pathname==='/posts/'+location.hash.slice(1)+'/');
+ const active=[...document.querySelectorAll('.shelf .leaf')].find(a=>location.hash==='#routine'?a.pathname==='/routine/'&&!a.search:a.pathname==='/posts/'+location.hash.slice(1)+'/');
  if(active){
    for(let p=active.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
    active.setAttribute('aria-current','page');requestAnimationFrame(()=>active.scrollIntoView({block:'center'}));
