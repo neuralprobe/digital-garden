@@ -6,14 +6,26 @@
  const menu=document.createElement('div'),button=document.createElement('button'),hint=document.createElement('span');
  menu.className='garden-selection';menu.hidden=true;
  button.type='button';hint.setAttribute('role','status');
- menu.append(button,hint);document.body.append(menu);
+ const palette=document.createElement('div');
+ palette.className='garden-palette';palette.setAttribute('role','group');
+ palette.setAttribute('aria-label','Highlight style');
+ for(const [style,label] of Object.entries({mint:'Mint',yellow:'Yellow',orange:'Orange',purple:'Purple',underline:'Red underline'})){
+  const option=document.createElement('button');
+  option.type='button';option.dataset.tint=style;option.title=label;
+  option.setAttribute('aria-label',label);
+  option.onclick=()=>save(style);
+  palette.append(option);
+ }
+ button.textContent='Remove';button.setAttribute('aria-label','Remove highlight');
+ palette.append(button);
+ menu.append(palette,hint);document.body.append(menu);
  let items=[],action,busy=false,ready=false,version=0,timeout;
  // Use the same inline boxes as editorial marks, keeping links and emphasis intact.
  function paint(rows){
   const changed=new Set();
-  const before=new Set(items.map(m=>m.id)),after=new Set(rows.map(m=>m.id));
+  const before=new Map(items.map(m=>[m.id,m.style])),after=new Set(rows.map(m=>m.id));
   for(const m of items)if(!after.has(m.id))changed.add(m.block);
-  for(const m of rows)if(!before.has(m.id))changed.add(m.block);
+  for(const m of rows)if(!before.has(m.id)||before.get(m.id)!==m.style)changed.add(m.block);
   items=rows;
   for(const block of changed){
    const el=blocks.get(block);if(!el)continue;
@@ -34,6 +46,7 @@
      const part=lo?node.splitText(lo):node;
      const mark=document.createElement('mark');
      mark.dataset.readerId=m.id;
+     mark.dataset.tint=m.style||'mint';
      part.replaceWith(mark);mark.append(part);
      if(!lo)break;
     }
@@ -50,15 +63,18 @@
   }catch{}
  }
  function hide(){if(!busy){menu.hidden=true;action=null;clearTimeout(timeout)}}
- function offer(rect,label,message,next){
-  clearTimeout(timeout);action=next;button.hidden=!next;button.textContent=label;
+ function offer(rect,message,next){
+  clearTimeout(timeout);action=next;palette.hidden=!next;button.hidden=!next?.edit;
+  for(const option of palette.querySelectorAll('[data-tint]')){
+   option.setAttribute('aria-pressed',String(option.dataset.tint===next?.style));
+  }
   hint.textContent=message;menu.hidden=false;
   menu.style.left=Math.max(6,Math.min(innerWidth-menu.offsetWidth-6,(rect.left+rect.right-menu.offsetWidth)/2))+'px';
   menu.style.top=Math.max(4,rect.top>menu.offsetHeight+12?rect.top-menu.offsetHeight-8:Math.min(innerHeight-menu.offsetHeight-4,rect.bottom+8))+'px';
   if(!next)timeout=setTimeout(hide,2600);
  }
  function existing(m,rect){
-  offer(rect,'Remove highlight',m.mine?'':'Shared by another reader',m.mine?{remove:m.id}:null);
+  offer(rect,m.mine?'':'Shared by another reader',m.mine?{edit:m.id,style:m.style}:null);
  }
  function selection(){
   if(busy)return;
@@ -72,25 +88,28 @@
   const block=el.dataset.anchor,lo=prefix.toString().length+text.indexOf(trim),hi=lo+trim.length;
   const rect=r.getBoundingClientRect();
   if(rect.bottom<0||rect.top>innerHeight)return;
-  if(!ready)return offer(rect,'','Highlights unavailable');
+  if(!ready)return offer(rect,'Highlights unavailable');
   const other=items.find(m=>m.block===block&&lo<m.hi&&m.lo<hi);
   if(other)return existing(other,rect);
-  if([...el.querySelectorAll('mark:not([data-reader-id])')].some(mark=>r.intersectsNode(mark)))return offer(rect,'','Author highlight');
-  if(trim.length>180)return offer(rect,'','Select up to 180 characters');
-  offer(rect,'Highlight','Visible to everyone',{block,lo,hi});
+  if([...el.querySelectorAll('mark:not([data-reader-id])')].some(mark=>r.intersectsNode(mark)))return offer(rect,'Author highlight');
+  if(trim.length>180)return offer(rect,'Select up to 180 characters');
+  offer(rect,'Visible to everyone',{block,lo,hi});
  }
- button.onpointerdown=e=>e.preventDefault();
- button.onclick=async()=>{
+ menu.onpointerdown=e=>e.preventDefault();
+ button.onclick=()=>save(null);
+ async function save(style){
   if(busy||!action)return;
-  const data=action,rect=menu.getBoundingClientRect();
+  if(style&&action.style===style)return hide();
+  const data=style?{...action,style}:{remove:action.edit},rect=menu.getBoundingClientRect();
   busy=true;button.disabled=true;version++;
   try{
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    if(!res.ok)throw Error(res.status===409?'Already marked or temporarily limited':'Could not save the change');
    const {id}=await res.json();
-   paint(data.remove?items.filter(m=>m.id!==id):items.concat({...data,id,mine:true}));
+   if(data.edit)paint(items.map(m=>m.id===id?{...m,style}:m));
+   else paint(data.remove?items.filter(m=>m.id!==id):items.concat({...data,id,mine:true}));
    getSelection().removeAllRanges();menu.hidden=true;action=null;
-  }catch(err){offer(rect,'',err.message)}
+  }catch(err){offer(rect,err.message)}
   finally{busy=false;button.disabled=false;load()}
  };
  let debounce;

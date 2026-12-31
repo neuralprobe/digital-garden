@@ -209,7 +209,7 @@ FROM garden_history h JOIN garden_marks m ON m.id=h.mark_id
 ORDER BY h.rowid DESC LIMIT 100;
 ```
 
-Generate two SQL statements with an inclusive start and exclusive end. Always
+Generate SQL statements with an inclusive start and exclusive end. Always
 supply an explicit timezone. Optional third and fourth arguments restrict by slug
 and full owner hash respectively. Use '*' to match all notes or all owners.
 
@@ -217,7 +217,7 @@ and full owner hash respectively. Use '*' to match all notes or all owners.
 node scripts/highlight-rollback.mjs 2027-01-01T12:00:00+09:00 2027-01-01T13:00:00+09:00
 ```
 
-Run the SELECT first, inspect the affected groups, then run the UPDATE to cancel
+Run both SELECTs first, inspect the affected groups, then run both UPDATEs to revert style changes, cancel
 additions and restore removals in that interval. The operation retains the audit
 trail. Later independent highlights are retained, including any overlaps.
 To pause reader changes while investigating, run
