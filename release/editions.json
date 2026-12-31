@@ -1,6 +1,6 @@
 {
   "computer-architecture-appendices": {
-    "text": "A stalled load can send you in three directions. Start with Appendix B to locate the data, L to translate the address, or C to see how the stall propagates through the pipeline.",
+    "text": "A <mark>stalled load</mark> can send you in three directions. Start with Appendix B to locate the data, L to translate the address, or C to see how the stall propagates through the pipeline.",
     "link": [
       "Appendix B",
       "computer-architecture-appendix-b-memory-hierarchy"
@@ -147,10 +147,10 @@
     ]
   },
   "computer-architecture-chapter-3": {
-    "text": "Track one instruction through three decisions. Its operands determine when it can run, the branch predictor determines whether it is on the right path, and retirement determines when its result becomes visible."
+    "text": "Track one instruction through three decisions. Its operands determine when it can run, the branch predictor determines whether it is on the right path, and <mark>retirement</mark> determines when its result becomes visible."
   },
   "finding-instruction-level-parallelism": {
-    "text": "Two independent multiplies feeding one add form a fork and a join. With three-cycle multipliers and a one-cycle adder, the critical path takes four cycles if both multiplies can start together. A single unpipelined multiplier stretches the schedule to seven.",
+    "text": "Two independent multiplies feeding one add form a fork and a join. With three-cycle multipliers and a one-cycle adder, the <mark>critical path</mark> takes four cycles if both multiplies can start together. A single unpipelined multiplier stretches the schedule to seven.",
     "section": "parallelism-begins-with-dependence",
     "link": [
       "pipeline",
@@ -158,7 +158,7 @@
     ]
   },
   "compiler-scheduling-and-loop-unrolling": {
-    "text": "Unroll a loop that accumulates a sum. Four copies of the same accumulator still form one chain. Four partial sums can run independently, provided the program permits the final regrouping. Floating-point rounding makes that proviso important.",
+    "text": "Unroll a loop that accumulates a sum. Four copies of the same accumulator still form one chain. Four <mark>partial sums</mark> can run independently, provided the program permits the final regrouping. Floating-point rounding makes that proviso important.",
     "section": "unrolling-enlarges-the-window",
     "link": [
       "loop",
@@ -186,14 +186,14 @@
     "section": "width-creates-coupled-constraints"
   },
   "computer-architecture-chapter-4": {
-    "text": "Use a single array addition as a running example. The arithmetic stays fixed as the chapter changes who chooses the vector length, how addresses are grouped and how the machine handles a partial final group."
+    "text": "Use a single array addition as a running example. The arithmetic stays fixed as the chapter changes who chooses the <mark>vector length</mark>, how addresses are grouped and how the machine handles a partial final group."
   },
   "vector-architecture-one-instruction-many-elements": {
     "text": "A 70-element array processed with a maximum vector length of 32 takes strips of 32, 32 and 6. The final instruction can describe just the six remaining elements on a variable-length vector machine.",
     "section": "length-separates-code-from-implementation"
   },
   "vector-memory-banks-stride-gather-scatter": {
-    "text": "With eight interleaved banks, stride two visits 0, 2, 4, 6 and then returns to 0. Stride three visits every bank before repeating. The key quantity is the greatest common divisor of the stride and the bank count.",
+    "text": "With eight interleaved banks, stride two visits 0, 2, 4, 6 and then returns to 0. Stride three visits every bank before repeating. The key quantity is the <mark>greatest common divisor</mark> of the stride and the bank count.",
     "motion": "banks",
     "section": "stride-changes-bank-conflicts"
   },
@@ -218,10 +218,10 @@
     "section": "match-the-data-movement"
   },
   "computer-architecture-chapter-5": {
-    "text": "Imagine two counters on one cache line. Even if different threads own the counters, writes can move permission for the whole line between cores. This example ties the coherence mechanism to the scaling curves that open the chapter."
+    "text": "Imagine two counters on one <mark>cache line</mark>. Even if different threads own the counters, writes can move permission for the whole line between cores. This example ties the coherence mechanism to the scaling curves that open the chapter."
   },
   "why-parallel-programs-stop-scaling": {
-    "text": "A program with a 5% serial fraction takes at least 0.05 + 0.95/16 of its original time on sixteen cores under ideal parallel scaling. That is about 9.14× speedup before communication costs.",
+    "text": "A program with a 5% <mark>serial fraction</mark> takes at least 0.05 + 0.95/16 of its original time on sixteen cores under ideal parallel scaling. That is about 9.14× speedup before communication costs.",
     "section": "parallelism-is-not-speedup"
   },
   "snooping-cache-coherence": {
@@ -250,7 +250,7 @@
     ]
   },
   "numa-multicore-performance-energy": {
-    "text": "A single initialization thread may place an entire array on its own NUMA node under first-touch allocation. Letting workers initialize their own partitions can change page placement without changing the computation at all.",
+    "text": "A single initialization thread may place an entire array on its own NUMA node under <mark>first-touch</mark> allocation. Letting workers initialize their own partitions can change page placement without changing the computation at all.",
     "section": "memory-is-often-nonuniform"
   },
   "computer-architecture-chapter-6": {
@@ -273,7 +273,7 @@
     "section": "oversubscription-is-an-economic-choice"
   },
   "wsc-energy-pue-total-cost": {
-    "text": "A facility drawing 12 MW for 10 MW of IT load has a PUE of 1.2. If the IT load falls to 8 MW and overhead stays at 2 MW, PUE rises to 1.25 while total power falls. Keep the absolute numbers beside the ratio.",
+    "text": "A facility drawing 12 MW for 10 MW of <mark>IT load</mark> has a PUE of 1.2. If the IT load falls to 8 MW and overhead stays at 2 MW, PUE rises to 1.25 while total power falls. Keep the absolute numbers beside the ratio.",
     "section": "pue-separates-facility-overhead"
   },
   "cloud-computing-utility-model": {
@@ -285,7 +285,7 @@
     "section": "power-distribution-is-part-of-the-datapath"
   },
   "computer-architecture-chapter-7": {
-    "text": "Start with a matrix tile small enough to draw. Across these machines the multiply is familiar. The differences lie in which operands remain local, which move on each cycle and who schedules that movement."
+    "text": "Start with a <mark>matrix tile</mark> small enough to draw. Across these machines the multiply is familiar. The differences lie in which operands remain local, which move on each cycle and who schedules that movement."
   },
   "why-domain-specific-architectures-work": {
     "text": "An accelerator that cuts arithmetic energy in half saves only 10% of total energy when arithmetic originally accounted for one fifth. Reducing off-chip transfers may offer a much larger opportunity.",
@@ -312,7 +312,7 @@
     "section": "training-demands-scale-and-precision"
   },
   "evaluating-heterogeneous-systems": {
-    "text": "A kernel that consumes 80 ms of a 100 ms request falls to 8 ms on a ten-times-faster accelerator. With 20 ms of other work and 5 ms of new transfer overhead, the request takes 33 ms. The user sees about a threefold improvement.",
+    "text": "A kernel that consumes 80 ms of a 100 ms request falls to 8 ms on a ten-times-faster accelerator. With 20 ms of other work and 5 ms of new <mark>transfer overhead</mark>, the request takes 33 ms. The user sees about a threefold improvement.",
     "section": "peak-throughput-is-only-one-roof"
   }
 }

@@ -78,17 +78,17 @@
 <p>These systems benefit from specialized peripherals and modest parallelism more often than from the widest possible out-of-order core.</p>
 <h2 id="personal-mobile-devices">Personal mobile devices</h2>
 <p>Phones and tablets must feel responsive while living within tight energy and thermal envelopes. They combine general-purpose CPUs with GPUs, media engines, image processors, neural accelerators, and radios.</p>
-<p>This is heterogeneous computing in everyday form. Each engine is efficient for a class of work, while software coordinates data movement and decides where operations should run. Peak benchmark performance matters, but sustained performance, battery life, and predictable interaction often matter more.</p>
+<p>This is <mark>heterogeneous computing</mark> in everyday form. Each engine is efficient for a class of work, while software coordinates data movement and decides where operations should run. Peak benchmark performance matters, but sustained performance, battery life, and predictable interaction often matter more.</p>
 <h2 id="desktop-and-interactive-computing">Desktop and interactive computing</h2>
 <p>Desktop systems serve a diverse workload: browsers, development tools, games, media processing, and local machine learning. Low latency remains visible to the user, while throughput matters for compilation, rendering, and content creation.</p>
 <p>The architecture must perform well across programs it was not designed specifically to run. This rewards strong general-purpose cores, capable caches, and accelerators that cover common but broad domains.</p>
 <h2 id="servers">Servers</h2>
 <p>Servers are evaluated as services rather than isolated chips. They must remain available, scale capacity, and deliver useful throughput across many users. Memory capacity, storage, networking, and I/O bandwidth can matter as much as arithmetic performance.</p>
-<p>A server also faces tail latency: an acceptable average response is not enough if a small fraction of requests become dramatically slower. Reliability mechanisms and operational visibility become part of the effective architecture.</p>
+<p>A server also faces <mark>tail latency</mark>: an acceptable average response is not enough if a small fraction of requests become dramatically slower. Reliability mechanisms and operational visibility become part of the effective architecture.</p>
 <h2 id="clusters-and-warehouse-scale-computers">Clusters and warehouse-scale computers</h2>
 <p>A cluster connects many independent machines so that they act as a larger computing resource. Each node runs its own operating system, and nodes communicate through a network.</p>
 <p>A warehouse-scale computer takes this idea to datacenter scale. It uses replication, partitioning, and large fleets of relatively inexpensive components to deliver a service. Individual failures are expected; the system remains available by routing around them.</p>
-<p>The natural parallelism here is often request-level parallelism. Search queries, recommendations, web requests, and storage operations can be distributed across machines even when one request cannot use every processor.</p>
+<p>The natural parallelism here is often <mark>request-level parallelism</mark>. Search queries, recommendations, web requests, and storage operations can be distributed across machines even when one request cannot use every processor.</p>
 <h2 id="four-useful-levels-of-parallelism">Four useful levels of parallelism</h2>
 <p>The same application can expose parallel work at several levels:</p>
 <h3 id="instruction-level-parallelism">Instruction-level parallelism</h3>

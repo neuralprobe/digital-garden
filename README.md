@@ -22,6 +22,12 @@ No D1 migration is needed for the reading UI.
 * `release/graph.mjs` targets the pinned graph bundle. Recheck its transforms
   when changing that bundle. Avoid recapturing pages from the enhanced site.
 
+### Highlights
+
+Select a term in the context of its own note. Wrap only that specific occurrence
+in `<mark>` and `</mark>` in the article HTML or the worked example. Markdown
+uses explicit `==term==` markers. Unmarked text stays unmarked.
+
 ## Earlier Astro and Hooni workflow
 
 The following describes the partial Markdown workspace. It runs separately
