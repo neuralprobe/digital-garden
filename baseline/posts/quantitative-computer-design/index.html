@@ -77,7 +77,7 @@
 <p>Improving one metric may harm another. Batching can increase throughput while making an individual request wait longer. A mobile processor may deliver impressive peak performance but quickly reduce frequency to remain within its thermal limit.</p>
 <p>The right metric follows from the class of computer and its goal. <a href="/posts/classes-of-computers-and-parallelism/">Classes of Computers and Their Parallelism</a> provides that context.</p>
 <h2 id="cpi-and-ipc">CPI and IPC</h2>
-<p>For a processor, two common summaries are <mark>cycles per instruction</mark> and instructions per cycle.</p>
+<p>For a processor, two common summaries are <mark>cycles per instruction</mark> and <mark>instructions per cycle</mark>.</p>
 <p><mark>Execution time</mark> can be decomposed conceptually as:</p>
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Execution time</mtext><mo>=</mo><mtext>Instruction count</mtext><mo>×</mo><mtext>CPI</mtext><mo>×</mo><mtext>Clock cycle time</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\text{Execution time}
 = \text{Instruction count}
@@ -101,7 +101,7 @@
 <p>The same discipline applies to accelerator evaluation. A speedup measured against a weak baseline, without data-transfer cost, or on a narrow kernel may not predict application-level benefit.</p>
 <h2 id="focus-on-the-common-case">Focus on the common case</h2>
 <p>Resources should usually be spent where a system spends its time. This principle sounds obvious, but it requires measurement. An optimization to a rare event can be dramatic and still have little effect on total execution time.</p>
-<p>A <mark>common case</mark> can also change. A cache sized for yesterday’s working set may be ineffective for a new workload. A specialized instruction may be valuable only while software uses the operation frequently enough to justify its area and verification cost.</p>
+<p>A common case can also change. A cache sized for yesterday’s working set may be ineffective for a new workload. A specialized instruction may be valuable only while software uses the operation frequently enough to justify its area and verification cost.</p>
 <h2 id="locality">Locality</h2>
 <p>Programs tend to reuse recently accessed data and instructions, and they often access nearby locations. Temporal and spatial locality make memory hierarchies effective.</p>
 <p>Caches work because a small, fast storage structure can hold the active portion of a much larger memory. Prefetchers and translation structures also exploit patterns in access behavior. When a workload lacks the assumed locality, these mechanisms can consume energy and bandwidth without providing the expected benefit.</p>

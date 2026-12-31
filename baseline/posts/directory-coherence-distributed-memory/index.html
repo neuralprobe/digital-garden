@@ -73,7 +73,7 @@
 <h2 id="a-home-node-holds-the-metadata">A home node holds the metadata</h2>
 <p>Each memory block has a <mark>directory entry</mark> at a designated home. The entry records whether the block is uncached, shared, or modified and identifies <mark>current sharers</mark> or an owner. Requests travel to the home, which orders conflicting operations.</p>
 <h2 id="reads-and-writes-become-message-sequences">Reads and writes become message sequences</h2>
-<p>A read can be supplied by memory or forwarded to the current owner. A writer asks the directory for exclusive permission; the directory sends invalidations and waits for <mark>acknowledgments</mark> before granting ownership. Intermediate states prevent overlapping transactions from violating order.</p>
+<p>A read can be supplied by memory or forwarded to the current owner. A writer asks the directory for exclusive permission; the directory sends invalidations and waits for <mark>invalidation acknowledgments</mark> before granting ownership. Intermediate states prevent overlapping transactions from violating order.</p>
 <h2 id="sharer-representation-is-a-design-choice">Sharer representation is a design choice</h2>
 <p>A full bit vector is fast but grows with processor count. Sparse pointers, coarse vectors, or limited directories reduce storage but may require extra invalidations or overflow handling. The right encoding depends on typical sharing patterns.</p>
 <h2 id="distribution-trades-bandwidth-for-latency">Distribution trades bandwidth for latency</h2>
