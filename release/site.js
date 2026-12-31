@@ -18,7 +18,7 @@
    toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(rail.classList.toggle('expanded')));
    rail.before(toggle);
    const center=()=>{
-     const a=rail.querySelector('[aria-current]');
+     const a=rail.querySelector('[aria-current=location]')||rail.querySelector('.tree [aria-current]');
      if(a?.offsetHeight)rail.scrollTop+=a.getBoundingClientRect().top-rail.getBoundingClientRect().top-rail.clientHeight*.52;
    };
    toggle.addEventListener('click',center);
@@ -39,4 +39,37 @@
    const menu=document.querySelector('.note-share[open]');
    if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
  });
+})();
+
+// Keep the location in the note separate from the current notebook page.
+(()=>{
+ const contents=document.querySelector('.article-rail [data-panel="contents"]');
+ if(!contents)return;
+ const rail=contents.closest('aside');
+ const entries=[...contents.querySelectorAll('a[href^="#"]')].map(link=>[link,document.getElementById(decodeURIComponent(link.hash.slice(1)))]).filter(([,h])=>h);
+ if(!entries.length)return;
+ let active,pending=false,manualUntil=0;
+ function reveal(){
+  if(!active||!contents.open||!active.offsetHeight||rail.matches(':hover,:focus-within')||performance.now()<manualUntil)return;
+  const a=active.getBoundingClientRect(),r=rail.getBoundingClientRect();
+  if(a.top<r.top+10||a.bottom>r.bottom-10)rail.scrollTop+=a.top-r.top-r.height*.28;
+ }
+ function read(){
+  pending=false;
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  const current=atEnd?entries.at(-1):entries.findLast(([,h])=>h.getBoundingClientRect().top<=Math.min(innerHeight*.28,180));
+  if(active===current?.[0])return;
+  active?.removeAttribute('aria-current');
+  active=current?.[0];
+  active?.setAttribute('aria-current','location');
+  reveal();
+ }
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(read)}};
+ rail.addEventListener('wheel',()=>manualUntil=performance.now()+1400,{passive:true});
+ contents.addEventListener('toggle',reveal);
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ addEventListener('pageshow',schedule);
+ new ResizeObserver(schedule).observe(document.querySelector('[data-article]'));
+ schedule();
 })();

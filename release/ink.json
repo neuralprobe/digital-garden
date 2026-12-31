@@ -1,0 +1,814 @@
+{
+ "computer-architecture-appendices": [
+  [
+   0,
+   "Architecture Reference Map",
+   "-b--bb-bb-bb-bb-bb---",
+   "---------------------"
+  ]
+ ],
+ "computer-architecture-appendix-a-instruction-set-principles": [
+  [
+   1,
+   "Instruction Encoding Is a Hardware Budget",
+   "-b--bb--bb-------b----",
+   "----------------------"
+  ],
+  [
+   2,
+   "Three ISA design pressures",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-appendix-b-memory-hierarchy": [
+  [
+   3,
+   "A Set-Associative Lookup Separates Placement from Identity",
+   "-b----b---b--b----",
+   "------------------"
+  ],
+  [
+   4,
+   "A layered memory system",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "computer-architecture-appendix-c-pipelining": [
+  [
+   5,
+   "Forwarding Removes Some Hazards, but Not a Load-Use Gap",
+   "-b------------b-b---b-b---b-b---b-b----",
+   "---------------------------------------"
+  ],
+  [
+   6,
+   "Instructions overlap across stages",
+   "-b--b-b---b---bbb-b",
+   "------------------b"
+  ]
+ ],
+ "computer-architecture-appendix-d-storage-systems": [
+  [
+   7,
+   "A Small RAID-5 Write Is a Read-Modify-Write Transaction",
+   "-b--bb-b-b--b--b--b---",
+   "----------------------"
+  ],
+  [
+   8,
+   "RAID organization trade-offs",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-appendix-e-embedded-systems": [
+  [
+   9,
+   "DMA Double Buffering Overlaps Transfer with Computation",
+   "-b-------b-b-b-b---b--",
+   "----------------------"
+  ],
+  [
+   10,
+   "Embedded design envelopes",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-appendix-f-interconnection-networks": [
+  [
+   11,
+   "A Wormhole Router Moves Flits Through Virtual Channels",
+   "-b----b-b-----",
+   "--------------"
+  ],
+  [
+   12,
+   "Router pipeline and contention",
+   "-b--b-b--b-b---bbb-b",
+   "-------------------b"
+  ]
+ ],
+ "computer-architecture-appendix-g-vector-processors": [
+  [
+   13,
+   "Vector Chaining Overlaps Dependent Convoys",
+   "-b-----------bww--bbbbb-bbbbw-bbbb-",
+   "-------------b----wbbb--bb----b----"
+  ],
+  [
+   14,
+   "Vector convoy timing",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "computer-architecture-appendix-h-vliw-epic": [
+  [
+   15,
+   "Modulo Scheduling Reuses One VLIW Kernel Every Initiation Interval",
+   "-b------b-b--b-b--b-b-",
+   "----------------------"
+  ],
+  [
+   16,
+   "Software-pipelined loop iterations",
+   "-b--b---b--bbb-",
+   "---------------"
+  ]
+ ],
+ "computer-architecture-appendix-i-large-scale-multiprocessors": [
+  [
+   17,
+   "Scientific Scaling Is Governed by Surface-to-Volume Ratio",
+   "-bbbbbb-bbbb-bbbbb---",
+   "--bwbbw--bb--bbbbw---"
+  ],
+  [
+   18,
+   "Scaling efficiency and communication",
+   "-b-----",
+   "-------"
+  ]
+ ],
+ "computer-architecture-appendix-j-computer-arithmetic": [
+  [
+   19,
+   "Fused Multiply-Add Rounds Only Once",
+   "-b--b---b---b--",
+   "---------------"
+  ],
+  [
+   20,
+   "Fused multiply-add datapath",
+   "-b--b-b-b-b--bb-",
+   "----------------"
+  ]
+ ],
+ "computer-architecture-appendix-k-isa-survey": [
+  [
+   21,
+   "Instruction Encoding Shapes the Front End",
+   "-b--b-b--b-bb-b--",
+   "-----------------"
+  ],
+  [
+   22,
+   "Representative ISA philosophies",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-appendix-l-address-translation": [
+  [
+   23,
+   "A TLB Miss Starts a Dependent Radix Walk",
+   "-b--b-----b---b--",
+   "-----------------"
+  ],
+  [
+   24,
+   "Modern translation hierarchy",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "computer-architecture-appendix-m-history": [
+  [
+   25,
+   "Architecture Evolves by Moving the Dominant Bottleneck",
+   "-b----------------",
+   "------------------"
+  ],
+  [
+   26,
+   "Recurring architectural themes",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "computer-architecture-chapter-1": [
+  [
+   27,
+   "Chapter one architecture path",
+   "-------",
+   "-------"
+  ]
+ ],
+ "what-is-computer-architecture-notes-from-chapter-1-of-hennessy-patterson": [
+  [
+   28,
+   "The shift from frequency to parallelism",
+   "--------",
+   "--------"
+  ]
+ ],
+ "classes-of-computers-and-parallelism": [
+  [
+   29,
+   "Nested levels of parallelism",
+   "-----",
+   "-----"
+  ]
+ ],
+ "isa-microarchitecture-and-hardware": [
+  [
+   30,
+   "ISA, microarchitecture, and hardware",
+   "-----",
+   "-----"
+  ]
+ ],
+ "quantitative-computer-design": [
+  [
+   31,
+   "Quantitative design flow",
+   "----------",
+   "----------"
+  ]
+ ],
+ "why-memory-hierarchies-work": [
+  [
+   32,
+   "The memory hierarchy trades latency for capacity",
+   "-bbb-w-w-w---b",
+   "---b-b-b-bw---"
+  ],
+  [
+   33,
+   "Average memory access time example",
+   "-b---bb",
+   "-------"
+  ]
+ ],
+ "memory-technologies-sram-dram-hbm": [
+  [
+   34,
+   "Memory technologies trade latency, capacity, and persistence",
+   "-bbbbbbb--------------------",
+   "----------------------------"
+  ],
+  [
+   35,
+   "Banks overlap DRAM work",
+   "-b--------b--b--",
+   "---------bbbbbb-"
+  ]
+ ],
+ "designing-caches-fast-hits-high-bandwidth": [
+  [
+   36,
+   "A cache hit follows index, tag, and data paths",
+   "--w--bb-b",
+   "-bbbbbb--"
+  ],
+  [
+   37,
+   "A nonblocking cache serves hits during misses",
+   "--bb-w-b-wb",
+   "-bbbbb--bb-"
+  ],
+  [
+   38,
+   "Cache address fields",
+   "-b--bb----bbwwbb-",
+   "-----------------"
+  ]
+ ],
+ "reducing-cache-miss-cost": [
+  [
+   39,
+   "Recovering from a cache miss",
+   "---------",
+   "---------"
+  ],
+  [
+   40,
+   "Prefetching and blocking",
+   "----------",
+   "----------"
+  ]
+ ],
+ "virtual-memory-as-protection": [
+  [
+   41,
+   "Virtual address translation",
+   "----------",
+   "----------"
+  ],
+  [
+   42,
+   "Virtual-memory protection boundary",
+   "----------",
+   "----------"
+  ]
+ ],
+ "virtual-machines-nested-translation": [
+  [
+   43,
+   "Nested address translation",
+   "----------",
+   "----------"
+  ],
+  [
+   44,
+   "Virtual-machine I/O paths",
+   "----------",
+   "----------"
+  ]
+ ],
+ "memory-hierarchies-complete-system": [
+  [
+   45,
+   "Cross-cutting memory concerns",
+   "---------",
+   "---------"
+  ],
+  [
+   46,
+   "Two processor memory hierarchies",
+   "-----------",
+   "-----------"
+  ]
+ ],
+ "computer-architecture-chapter-3": [
+  [
+   47,
+   "Chapter 3 Reading Path",
+   "-b--bb-bb-bb-bb-bb---",
+   "---------------------"
+  ]
+ ],
+ "finding-instruction-level-parallelism": [
+  [
+   48,
+   "A Dependence Graph Defines the Legal Schedule",
+   "-b--b---b---bbb--",
+   "-----------------"
+  ],
+  [
+   49,
+   "Dependence versus scheduling",
+   "-b--b-b-b-b--bbb",
+   "----------------"
+  ]
+ ],
+ "compiler-scheduling-and-loop-unrolling": [
+  [
+   50,
+   "Unrolling Creates a Larger Scheduling Window",
+   "-b---------b-bb-b----b--b-b----",
+   "-------------------------------"
+  ],
+  [
+   51,
+   "Before and after software scheduling",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "branch-prediction-as-history-compression": [
+  [
+   52,
+   "Gshare Folds Path History into a Table Index",
+   "-b----b--b---",
+   "-------------"
+  ],
+  [
+   53,
+   "A predictor with multiple history lengths",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "tomasulo-dynamic-scheduling": [
+  [
+   54,
+   "Tomasulo architecture",
+   "-b---b-----b----------------b---------bbbbbbbbbbbbb",
+   "---------------------------------------b-----------"
+  ],
+  [
+   55,
+   "Operand readiness through Tomasulo",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "precise-speculation-and-reorder-buffer": [
+  [
+   56,
+   "The Reorder Buffer Separates Completion from Commitment",
+   "-b----b---b------bbb----b----",
+   "-----------------------------"
+  ],
+  [
+   57,
+   "Commit and recovery boundary",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "multiple-issue-instruction-delivery-and-smt": [
+  [
+   58,
+   "A Wide Core Is a Chain of Bandwidth Contracts",
+   "-b--b---b-----------b-bb",
+   "------------------------"
+  ],
+  [
+   59,
+   "Where issue slots come from",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-chapter-4": [
+  [
+   60,
+   "Chapter 4 Reading Path",
+   "-b--bb-bb-bb-bb-bb---",
+   "---------------------"
+  ]
+ ],
+ "vector-architecture-one-instruction-many-elements": [
+  [
+   61,
+   "Vector Registers Are Sliced Across Parallel Lanes",
+   "-b--bbbb---bbbb-b--bbb-b---bb-bbb--",
+   "-----------------------------------"
+  ],
+  [
+   62,
+   "Elements distributed across vector lanes",
+   "-b-b-b",
+   "------"
+  ]
+ ],
+ "vector-memory-banks-stride-gather-scatter": [
+  [
+   63,
+   "Stride and Bank Count Determine Vector Memory Throughput",
+   "-b---bb--bb----bb---------bb------bb-bbbbbbwwwwww-----",
+   "-------------------------------------bbbbbb-----------"
+  ],
+  [
+   64,
+   "Bank mapping for two access patterns",
+   "-b-b-b",
+   "------"
+  ]
+ ],
+ "simd-extensions-and-roofline-model": [
+  [
+   65,
+   "Packed SIMD Executes One Opcode Across Fixed-Width Lanes",
+   "-b------------------b-bbbbbbbb-",
+   "---------------------------www-"
+  ],
+  [
+   66,
+   "Roofline: two ceilings",
+   "-b-----",
+   "-------"
+  ]
+ ],
+ "gpu-execution-model": [
+  [
+   67,
+   "An SM Trades Resident State for Latency Hiding",
+   "-b-------b---b-b---b--",
+   "----------------------"
+  ],
+  [
+   68,
+   "GPU work and residency hierarchy",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "gpu-divergence-and-memory-hierarchy": [
+  [
+   69,
+   "Active Masks and Memory Coalescing Multiply Together",
+   "-b---bb--bb----bb-----bb--bbbbbbbbbb----",
+   "----------------------------------------"
+  ],
+  [
+   70,
+   "Divergence and reconvergence",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "choosing-vector-simd-gpu-scalar": [
+  [
+   71,
+   "Choose an Execution Model from Dependence and Workload Shape",
+   "-b------b-b---",
+   "--------------"
+  ],
+  [
+   72,
+   "Execution models at a glance",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "computer-architecture-chapter-5": [
+  [
+   73,
+   "Chapter 5 Reading Path",
+   "-b--bb-bb-bb-bb-bb---",
+   "---------------------"
+  ]
+ ],
+ "why-parallel-programs-stop-scaling": [
+  [
+   74,
+   "Parallel scaling limits",
+   "-b-----------b---",
+   "-----------------"
+  ],
+  [
+   75,
+   "Strong scaling meets overhead",
+   "-b-----",
+   "-------"
+  ]
+ ],
+ "snooping-cache-coherence": [
+  [
+   76,
+   "MESI permission states",
+   "-b--bb--bb-----",
+   "---------------"
+  ],
+  [
+   77,
+   "Snooping coherence walkthrough",
+   "-b------ww--wwbbww--wwb-b-b-b--",
+   "-------------------------------"
+  ]
+ ],
+ "directory-coherence-distributed-memory": [
+  [
+   78,
+   "Directory write-miss message sequence",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ],
+  [
+   79,
+   "Directory coherence topology",
+   "-bb-b---------b-",
+   "----------------"
+  ]
+ ],
+ "atomic-operations-and-scalable-locks": [
+  [
+   80,
+   "LR/SC and lock traffic",
+   "-b------b-------",
+   "----------------"
+  ],
+  [
+   81,
+   "Three ways to wait for a lock",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "memory-consistency-models": [
+  [
+   82,
+   "Store-buffering litmus test",
+   "-b------b------b-b",
+   "--------w------w--"
+  ],
+  [
+   83,
+   "Store buffering litmus test",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "numa-multicore-performance-energy": [
+  [
+   84,
+   "Local and remote NUMA paths",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ],
+  [
+   85,
+   "NUMA topology",
+   "-b--------bb--------bb-b-",
+   "-------------------------"
+  ]
+ ],
+ "computer-architecture-chapter-6": [
+  [
+   86,
+   "Facility Power and Cooling Form a Physical Datapath",
+   "-b--b-----b-b-----b-",
+   "--------------------"
+  ]
+ ],
+ "warehouse-scale-computer-one-machine": [
+  [
+   87,
+   "One Service Spans the Entire Warehouse",
+   "-b----b---b-----b----",
+   "---------------------"
+  ],
+  [
+   88,
+   "Warehouse-scale containment hierarchy",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "mapreduce-stragglers-tail-latency": [
+  [
+   89,
+   "MapReduce Is a Dataflow Graph with a Tail Barrier",
+   "-b----------------------bb-",
+   "---------------------------"
+  ],
+  [
+   90,
+   "One straggler controls the job",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ]
+ ],
+ "wsc-network-storage-hierarchy": [
+  [
+   91,
+   "A Folded-Clos Fabric Creates Multiple Equal-Cost Paths",
+   "-b--b-------b---b--",
+   "-------------------"
+  ],
+  [
+   92,
+   "The WSC locality ladder",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "wsc-energy-pue-total-cost": [
+  [
+   93,
+   "Power Usage Effectiveness Separates IT Work from Facility Overhead",
+   "-b--b------b---",
+   "---------------"
+  ],
+  [
+   94,
+   "Power should track utilization",
+   "-b-----",
+   "-------"
+  ]
+ ],
+ "cloud-computing-utility-model": [
+  [
+   95,
+   "Pooling Turns Bursty Demand into Schedulable Capacity",
+   "-b------b-b---",
+   "--------------"
+  ],
+  [
+   96,
+   "From tenant API to physical capacity",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "inside-google-warehouse-scale-computer": [
+  [
+   97,
+   "Facility Power and Cooling Form a Physical Datapath",
+   "-b--b-----b-b-----b-",
+   "--------------------"
+  ],
+  [
+   98,
+   "Facility infrastructure around computation",
+   "-b--bbwwbbbbbb",
+   "----------bb-b"
+  ]
+ ],
+ "computer-architecture-chapter-7": [
+  [
+   99,
+   "Chapter 7 Reading Path",
+   "-b--bb-bb-bb-bb-bb---",
+   "---------------------"
+  ]
+ ],
+ "why-domain-specific-architectures-work": [
+  [
+   100,
+   "Relative energy of data movement",
+   "-bbbbbb---------b",
+   "-----------------"
+  ],
+  [
+   101,
+   "Where specialization saves work",
+   "-bb-------b---",
+   "--------------"
+  ]
+ ],
+ "neural-networks-architecture-domain": [
+  [
+   102,
+   "Tiled Matrix Multiplication Makes Reuse Explicit",
+   "-b----b-----",
+   "------------"
+  ],
+  [
+   103,
+   "Tiled matrix multiplication",
+   "-b-b-b",
+   "------"
+  ],
+  [
+   104,
+   "Neural network dataflow families",
+   "-b--bb---b-b--bb--b-b",
+   "---------------------"
+  ]
+ ],
+ "tpu-systolic-dataflow": [
+  [
+   105,
+   "TPU block diagram",
+   "-b--b---b-bbb------b-bbbb---bbb--",
+   "---------------------------------"
+  ],
+  [
+   106,
+   "Systolic wavefront through the array",
+   "-b-b-b",
+   "------"
+  ]
+ ],
+ "catapult-reconfigurable-acceleration": [
+  [
+   107,
+   "An FPGA Streaming Pipeline Needs Buffers and Backpressure",
+   "-b--b---b------",
+   "---------------"
+  ],
+  [
+   108,
+   "An FPGA streaming pipeline",
+   "-b--b-b-b-b--bbb-",
+   "-----------------"
+  ],
+  [
+   109,
+   "Catapult placement",
+   "-b---------------b--",
+   "--------------------"
+  ]
+ ],
+ "training-accelerators-and-pixel-visual-core": [
+  [
+   110,
+   "Data-Parallel Training Adds an All-Reduce to Every Step",
+   "-b---bbb---bbb-",
+   "---------------"
+  ],
+  [
+   111,
+   "Datacenter training versus mobile imaging",
+   "-bb-------b---",
+   "--------------"
+  ],
+  [
+   112,
+   "Pixel Visual Core PE array",
+   "-b---b--",
+   "--------"
+  ]
+ ],
+ "evaluating-heterogeneous-systems": [
+  [
+   113,
+   "Roofline and End-to-End Coverage Answer Different Questions",
+   "-bbb--b----------",
+   "------b----------"
+  ],
+  [
+   114,
+   "Peak, delivered, and service performance",
+   "-b-----",
+   "-------"
+  ]
+ ]
+}

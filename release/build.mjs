@@ -1,3 +1,4 @@
+import {diagrams} from './diagrams.mjs';
 import fs from 'node:fs';
 import {parse} from 'yaml';
 import {createHash} from 'node:crypto';
@@ -43,13 +44,13 @@ function article(html,id){
  const notebook=panel('tree','Notebook Tree','<div class="tree">'+tree(b,id)+'</div>');
  html=html.replace(like,'').replace('class="article-rail"','class="article-rail" tabindex="0"').replace(/<p class="eyebrow">Reading map<\/p><ol>(.*?)<\/ol>/s,(_,toc)=>(toc?panel('contents','Table of Contents','<ol>'+toc+'</ol>'):'')+notebook);
  if(!html.includes("Notebook Tree"))html=html.replace('</aside>',notebook+'</aside>');
- return html.replace(/(<article class="prose"[^>]*>[\s\S]*?<\/header>)([\s\S]*?)<\/article>/,(_,head,body)=>head+enhance(id,body.replace(/<nav class="series-navigation".*?<\/nav>/s,''))+actions+nav+'</article>');
+ return html.replace(/(<article class="prose"[^>]*>[\s\S]*?<\/header>)([\s\S]*?)<\/article>/,(_,head,body)=>head+diagrams(id,enhance(id,body.replace(/<nav class="series-navigation".*?<\/nav>/s,'')))+actions+nav+'</article>');
 }
 fs.rmSync('dist',{recursive:true,force:true});
 fs.cpSync('baseline','dist',{recursive:true});
 const sourceCSS=read('src/styles/global.css');
 const css=sourceCSS.slice(sourceCSS.indexOf('.note-actions {'),sourceCSS.indexOf('.like-button {'))+sourceCSS.slice(sourceCSS.lastIndexOf('.prose mark {'))+read('release/site.css');
-const script=read('release/site.js')+'\n'+read('release/motion.js');
+const script=read('release/site.js')+'\n'+read('release/motion.js')+'\n'+read('release/player.js');
 const bundle='garden-enhancements-'+hash(css+script);
 write(bundle+'.css',css);write(bundle+'.js',script);
 const file=fs.readdirSync('baseline/_astro').find(x=>x.startsWith('graph.')&&x.endsWith('.js'));

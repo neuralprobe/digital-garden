@@ -17,7 +17,10 @@ for(const path of all){
  assert(s.includes('Notebook Tree')&&s.includes('class="note-actions"'),path);
  const id=path.split('/')[1];
  const before=orig.match(/<svg class="themed-diagram-svg".*?<\/svg>/gs)||[];
- for(const svg of before)assert(s.includes(svg),'Altered diagram '+path);
+ const count=(s.match(/<svg class="themed-diagram-svg"/g)||[]).length;
+ assert.equal(count,before.length,path);
+ if(edits[id])assert.equal((s.match(/data-atlas="/g)||[]).length,count,path);
+ else for(const svg of before)assert(s.includes(svg),path);
  diagrams+=before.length;
  if(edits[id])assert(s.includes('class="worked"'),path);
  if(edits[id]?.motion){assert(s.includes('data-motion="'+edits[id].motion+'"'));figures++}
