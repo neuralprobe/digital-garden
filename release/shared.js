@@ -1,29 +1,43 @@
 ;(()=>{
  const slug=location.pathname.match(/^\/posts\/([a-z0-9-]+)\/?$/)?.[1];
- if(!slug||!window.CSS?.highlights||!window.Highlight)return;
+ if(!slug)return;
  const endpoint='/api/highlights/'+slug;
  const blocks=new Map([...document.querySelectorAll('article [data-anchor]')].map(el=>[el.dataset.anchor,el]));
- const ink=new Highlight();
- CSS.highlights.set('garden-readers',ink);
  const menu=document.createElement('div'),button=document.createElement('button'),hint=document.createElement('span');
  menu.className='garden-selection';menu.hidden=true;
  button.type='button';hint.setAttribute('role','status');
  menu.append(button,hint);document.body.append(menu);
  let items=[],action,busy=false,ready=false,version=0,timeout;
- function rangeFor({block,lo,hi}){
-  const el=blocks.get(block);if(!el)return;
-  const iterator=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-  const range=new Range();
-  for(let n,offset=0;(n=iterator.nextNode());offset+=n.length){
-   if(lo>=offset&&lo<offset+n.length)range.setStart(n,lo-offset);
-   if(hi<=offset+n.length){range.setEnd(n,hi-offset);return range}
-  }
- }
+ // Use the same inline boxes as editorial marks, keeping links and emphasis intact.
  function paint(rows){
-  ink.clear();items=[];
-  for(const m of rows){
-   const range=rangeFor(m);
-   if(range){ink.add(range);items.push({...m,range})}
+  const changed=new Set();
+  const before=new Set(items.map(m=>m.id)),after=new Set(rows.map(m=>m.id));
+  for(const m of items)if(!after.has(m.id))changed.add(m.block);
+  for(const m of rows)if(!before.has(m.id))changed.add(m.block);
+  items=rows;
+  for(const block of changed){
+   const el=blocks.get(block);if(!el)continue;
+   for(const mark of el.querySelectorAll('mark[data-reader-id]'))mark.replaceWith(...mark.childNodes);
+   el.normalize();
+   const spans=rows.filter(m=>m.block===block).sort((a,b)=>b.lo-a.lo);
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   const nodes=[];
+   while(walker.nextNode())nodes.push(walker.currentNode);
+   let offset=0;
+   for(const node of nodes){
+    const start=offset;offset+=node.length;
+    if(node.parentElement.closest('mark'))continue;
+    for(const m of spans){
+     const lo=Math.max(0,m.lo-start),hi=Math.min(node.length,m.hi-start);
+     if(lo>=hi)continue;
+     if(hi<node.length)node.splitText(hi);
+     const part=lo?node.splitText(lo):node;
+     const mark=document.createElement('mark');
+     mark.dataset.readerId=m.id;
+     part.replaceWith(mark);mark.append(part);
+     if(!lo)break;
+    }
+   }
   }
  }
  async function load(){
@@ -43,8 +57,8 @@
   menu.style.top=Math.max(4,rect.top>menu.offsetHeight+12?rect.top-menu.offsetHeight-8:Math.min(innerHeight-menu.offsetHeight-4,rect.bottom+8))+'px';
   if(!next)timeout=setTimeout(hide,2600);
  }
- function existing(m){
-  offer(m.range.getBoundingClientRect(),'Remove highlight',m.mine?'':'Shared by another reader',m.mine?{remove:m.id}:null);
+ function existing(m,rect){
+  offer(rect,'Remove highlight',m.mine?'':'Shared by another reader',m.mine?{remove:m.id}:null);
  }
  function selection(){
   if(busy)return;
@@ -60,8 +74,8 @@
   if(rect.bottom<0||rect.top>innerHeight)return;
   if(!ready)return offer(rect,'','Highlights unavailable');
   const other=items.find(m=>m.block===block&&lo<m.hi&&m.lo<hi);
-  if(other)return existing(other);
-  if([...el.querySelectorAll('mark')].some(mark=>r.intersectsNode(mark)))return offer(rect,'','Author highlight');
+  if(other)return existing(other,rect);
+  if([...el.querySelectorAll('mark:not([data-reader-id])')].some(mark=>r.intersectsNode(mark)))return offer(rect,'','Author highlight');
   if(trim.length>180)return offer(rect,'','Select up to 180 characters');
   offer(rect,'Highlight','Visible to everyone',{block,lo,hi});
  }
@@ -88,8 +102,9 @@
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))hide()});
  document.addEventListener('click',e=>{
   if(busy||!getSelection().isCollapsed||!e.target.closest('[data-anchor]')||e.target.closest('a'))return;
-  const hit=items.find(m=>[...m.range.getClientRects()].some(r=>r.left<=e.clientX&&r.right>=e.clientX&&r.top<=e.clientY&&r.bottom>=e.clientY));
-  if(hit)existing(hit);
+  const mark=e.target.closest('mark[data-reader-id]');
+  const hit=mark&&items.find(m=>m.id===mark.dataset.readerId);
+  if(hit)existing(hit,mark.getBoundingClientRect());
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
  addEventListener('scroll',hide,{passive:true});

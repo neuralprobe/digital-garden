@@ -196,7 +196,7 @@ The Worker installs the garden tables, view and audit triggers on the bound D1
 database on first use. Reader marks never edit published HTML. Only positions,
 timestamps and a hash of a random browser cookie are recorded. The cookie lasts
 one year. Loss of that cookie loses individual removal rights. Readers refresh
-on focus or every minute while visible. Selection requires CSS Custom Highlights.
+on focus or every minute while visible. Reader and editorial highlights share the same inline mark styling.
 
 ### Moderation
 
