@@ -7,7 +7,7 @@
   for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v);
   return obj;
  }
- let running;
+
  function setup(panel){
   if(players.has(panel))return;
   const select=key=>panel.querySelector('[data-'+key+']');
@@ -16,14 +16,8 @@
   const text=[...svg.querySelectorAll('text')],paths=[...svg.querySelectorAll('path')].filter(x=>!x.closest('defs'));
   const play=select('play'),expand=select('expand'),output=panel.querySelector('output');
   const layer=svgItem('g',{'aria-hidden':true,'pointer-events':'none'});svg.append(layer);
-  let at=-1,timer,dialog;
-  const stop=()=>{
-   clearTimeout(timer);timer=null;
-   if(running===stop)running=null;
-   if(play)play.textContent=at===frames.length-1?'↻ Replay':at<0?'▶ Play':'▶ Resume';
-   layer.getAnimations({subtree:true}).forEach(a=>a.finish());
-  };
-  players.set(panel,stop);
+  let at=-1,dialog;
+  players.set(panel,true);
   function show(idx){
    at=idx;layer.replaceChildren();
    panel.classList.toggle('tracing',idx>=0);
@@ -63,7 +57,7 @@
     layer.append(packet);
     const length=route.getTotalLength();
     const points=Array.from({length:65},(_,j)=>{const p=route.getPointAtLength(length*j/64);return {transform:'translate('+p.x+'px,'+p.y+'px)'}});
-    packet.animate(points,{duration:1250,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>packet.remove();
+    packet.animate(points,{duration:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>packet.remove();
    }
    if(ids.length&&drawing.scrollWidth>drawing.clientWidth+1){
     const rect=text[ids[0]].getBoundingClientRect(),view=drawing.getBoundingClientRect();
@@ -71,21 +65,11 @@
    }
   }
   if(play){
-   const tick=()=>{
-    if(!panel.isConnected||document.hidden)return stop();
-    if(at===frames.length-1){stop();return}
-    show(at+1);
-    timer=setTimeout(tick,Math.max(1950,frames[at][1].length*29));
-   };
-   play.onclick=()=>{
-    if(timer)return stop();
-    running?.();running=stop;
-    if(at===frames.length-1)at=-1;
-    play.textContent='Ⅱ Pause';tick();
-   };
-   select('next').onclick=()=>{stop();show(at+1);stop()};
-   select('back').onclick=()=>{stop();show(at-1);stop()};
    show(-1);
+   const stop=diagramPlayback(panel,play,()=>show((at+1)%frames.length),
+    ()=>Math.min(1750,Math.max(1400,frames[at][1].length*20))+(at===frames.length-1?400:0));
+   select('next').onclick=()=>{stop();show(at+1)};
+   select('back').onclick=()=>{stop();show(at-1)};
   }
   expand.onclick=()=>{
    if(dialog)return dialog.close();
@@ -96,7 +80,7 @@
    document.body.append(dialog);dialog.append(panel);
    expand.textContent='× Close';expand.setAttribute('aria-label','Close diagram');
    dialog.onclose=()=>{
-    stop();anchor.replaceWith(panel);dialog.remove();dialog=null;
+    anchor.replaceWith(panel);dialog.remove();dialog=null;
     expand.textContent='⤢ Expand';expand.setAttribute('aria-label','Enlarge diagram');expand.focus({preventScroll:true});
    };
    dialog.showModal();expand.focus();
@@ -106,5 +90,4 @@
  scan(document);
  const reader=document.querySelector('[data-reader-body]');
  if(reader)new MutationObserver(()=>scan(reader)).observe(reader,{childList:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)running?.()});
 })();

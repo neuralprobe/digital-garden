@@ -22,7 +22,7 @@ function mount(fig){
  field.oninput=()=>{const ok=/^(0x)?[0-9a-f]{1,12}$/i.test(field.value);field.setCustomValidity(ok?'':'Enter up to 12 hexadecimal digits');buttons.forEach(b=>b.disabled=!ok);if(ok)reset();else{pause();caption.textContent='Enter up to 12 hexadecimal digits.'}};
  select.onchange=()=>{field.value=select.value;field.oninput()};
  }else select.onchange=()=>reset();
- let step=0,last=-1,timer;
+ let step=0,last=-1;
  function render(){
  const v=select.value,n=parseInt(v),rows=[],say=[];
  const row=(name,cells,hot=[],done=[])=>rows.push([name,cells,hot,done]);
@@ -100,13 +100,11 @@ function mount(fig){
  fig.dataset.frame=step;
  caption.textContent=say[step];fig.querySelector('output').textContent=(step+1)+' / '+say.length;
  buttons[1].disabled=step===0;buttons[2].disabled=step===last;
- if(step===last)pause();else if(!timer)buttons[0].textContent='▶ Play';
  }
- function pause(){clearInterval(timer);timer=null;buttons[0].textContent=step===last?'↻ Replay':'▶ Play';fig.classList.remove('running')}
+ const pause=diagramPlayback(fig,buttons[0],()=>{step=(step+1)%(last+1);render()},()=>step===last?1700:1300);
  function reset(){step=0;pause();render()}
- buttons[0].onclick=()=>{if(timer)return pause();if(step===last)reset();fig.classList.add('running');buttons[0].textContent='Ⅱ Pause';timer=setInterval(()=>{if(!fig.isConnected||document.hidden)return pause();step++;render()},1700)};
  buttons[1].onclick=()=>{step--;pause();render()};buttons[2].onclick=()=>{step++;pause();render()};buttons[3].onclick=reset;
- reset();
+ render();
 }
 function hydrate(){document.querySelectorAll('[data-motion]:empty').forEach(mount)}
 hydrate();

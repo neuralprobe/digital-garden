@@ -32,3 +32,11 @@ assert.equal(Object.keys(edits).length,62);
 assert.equal(figures,12);
 assert.equal(missing.size,0,[...missing].join(', '));
 console.log({posts,figures,diagrams});
+const map='computer-architecture-reading-map';
+for(const slug of [map,...Object.keys(edits)]){
+ const page=file('dist/posts/'+slug+'/index.html');
+ const first=page.split('data-panel="tree"')[1].match(/<a class="leaf" href="([^"]+)" ([^>]*)>([^<]+)/);
+ assert.equal(first[1],'/posts/'+map+'/',slug);
+ assert.equal(first[3],'Reading Map');
+ assert.equal(first[2].includes('aria-current'),slug===map);
+}

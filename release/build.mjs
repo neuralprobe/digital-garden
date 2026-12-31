@@ -18,19 +18,19 @@ for(const b of books){
  const ids=flatten(b);
  if(new Set(ids).size!==ids.length||ids.some(id=>!docs.has(id))) throw Error('Invalid notebook '+Object.keys(b));
 }
-for(const id of docs.keys())if(!locate(id)&&id!==root)throw Error('Unassigned '+id);
+for(const id of docs.keys())if(!locate(id))throw Error('Unassigned '+id);
 const url=id=>'/posts/'+id+'/';
 function tree(item,here='',depth=0){
  if(typeof item==='string'){
  const n=docs.get(item), letter=item.match(/appendix-([a-m])-/)?.[1];
- const label=n.type==='index'?'Overview':(letter?letter.toUpperCase()+' · ':'')+n.title;
+ const label=item===root?'Reading Map':n.type==='index'?'Overview':(letter?letter.toUpperCase()+' · ':'')+n.title;
  return '<a class="leaf" href="'+url(item)+'" '+(here===item?'aria-current="page"':'')+'>'+esc(label)+(!here?'<small>'+esc(n.summary)+'</small>':'')+'</a>';
  }
  const [title,children]=Object.entries(item)[0],ids=flatten(item);
  const active=ids.includes(here);
  return '<details data-group="'+esc(title)+'" '+(active?'data-path open':!here&&!depth&&item===books[0]?'open':'')+'><summary><span>'+esc(title)+'</span><i>'+ids.length+'</i></summary><div>'+children.map(x=>tree(x,here,depth+1)).join('')+'</div></details>';
 }
-const library='<section class="shelf"><p class="eyebrow">'+books.length+' notebooks · '+books.flatMap(flatten).length+' notes</p><h1>Library</h1><a class="map-link" href="/posts/computer-architecture-reading-map/">Computer Architecture · Reading guide ↗</a><div class="tree">'+books.map(b=>tree(b)).join('')+'</div></section>';
+const library='<section class="shelf"><p class="eyebrow">'+books.length+' notebooks · '+books.flatMap(flatten).length+' notes</p><h1>Library</h1><div class="tree">'+books.map(b=>tree(b)).join('')+'</div></section>';
 function panel(name,label,body){return '<details open data-panel="'+name+'"><summary>'+label+'</summary>'+body+'</details>'}
 function article(html,id){
  const n=docs.get(id),b=locate(id)||books[0],ids=flatten(b),pos=ids.indexOf(id);
@@ -50,7 +50,7 @@ fs.rmSync('dist',{recursive:true,force:true});
 fs.cpSync('baseline','dist',{recursive:true});
 const sourceCSS=read('src/styles/global.css');
 const css=sourceCSS.slice(sourceCSS.indexOf('.note-actions {'),sourceCSS.indexOf('.like-button {'))+sourceCSS.slice(sourceCSS.lastIndexOf('.prose mark {'))+read('release/site.css');
-const script=read('release/site.js')+'\n'+read('release/motion.js')+'\n'+read('release/player.js');
+const script=read('release/site.js')+'\n'+read('release/autoplay.js')+'\n'+read('release/motion.js')+'\n'+read('release/player.js');
 const bundle='garden-enhancements-'+hash(css+script);
 write(bundle+'.css',css);write(bundle+'.js',script);
 const file=fs.readdirSync('baseline/_astro').find(x=>x.startsWith('graph.')&&x.endsWith('.js'));
