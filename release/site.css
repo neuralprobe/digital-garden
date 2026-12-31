@@ -90,3 +90,10 @@ html:has(.atlas-dialog[open]){overflow:hidden}
  .prose .atlas:not(.tracing) .drawing svg.themed-diagram-svg{min-width:0}
  .atlas-dialog.prose .atlas:not(.tracing) .drawing svg.themed-diagram-svg{min-width:1024px}
 }
+
+.article-header h1 {
+  font-size: clamp(28px, min(8.2vw, 3vw + 20px), 46px);
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
